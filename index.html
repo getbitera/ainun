@@ -252,6 +252,11 @@ div.feed-action{
   }
 }
 
+
+/* Kartu game ditanam langsung di HTML agar selalu terlihat sejak beranda dibuka. */
+.home-game-grid > .home-game-card { display:block; min-width:0; }
+.home-game-grid > .home-game-card:focus-visible { outline:3px solid #8b75df; outline-offset:3px; }
+
 </style>
 <style id="myainun-modern-refresh">
 
@@ -318,7 +323,7 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
-/* === HOME UTAMA: GAME ARCADE === */
+/* === HOME UTAMA: GAME GAME === */
 .game-home{max-width:1240px!important;padding-top:30px!important;padding-bottom:55px!important}
 .game-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:300px;padding:42px 48px;border-radius:28px;background:linear-gradient(125deg,#20134f 0%,#4935a5 52%,#8067e8 100%);color:#fff;box-shadow:0 20px 55px rgba(57,39,133,.2)}
 .game-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:8%;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
@@ -332,9 +337,9 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 .game-primary-btn:hover{transform:translateY(-2px)}
 .game-total{font-size:13px;color:rgba(255,255,255,.8)}.game-total strong{font-size:20px;color:#fff;margin-right:4px}
 .game-hero-art{position:relative;z-index:1;width:290px;height:220px;flex:0 0 290px}
-.arcade-console{position:absolute;left:62px;top:36px;width:165px;height:145px;border-radius:28px;background:linear-gradient(145deg,#fff,#d9d2ff);color:#35256e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:800;line-height:1.1;transform:rotate(-7deg);box-shadow:0 20px 35px rgba(0,0,0,.25);border:7px solid rgba(255,255,255,.35)}
-.arcade-console b{font-size:30px;color:#6d50ce}.arcade-console small{font-size:9px;letter-spacing:4px;margin-top:7px}
-.arcade-orb{position:absolute;z-index:2;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:28px;box-shadow:0 12px 22px rgba(0,0,0,.2)}
+.game-console{position:absolute;left:62px;top:36px;width:165px;height:145px;border-radius:28px;background:linear-gradient(145deg,#fff,#d9d2ff);color:#35256e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:800;line-height:1.1;transform:rotate(-7deg);box-shadow:0 20px 35px rgba(0,0,0,.25);border:7px solid rgba(255,255,255,.35)}
+.game-console b{font-size:30px;color:#6d50ce}.game-console small{font-size:9px;letter-spacing:4px;margin-top:7px}
+.game-orb{position:absolute;z-index:2;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:28px;box-shadow:0 12px 22px rgba(0,0,0,.2)}
 .orb-one{right:12px;top:28px;background:#ffd66b;transform:rotate(12deg)}.orb-two{left:12px;bottom:12px;background:#8de4d3;transform:rotate(-13deg)}.orb-three{right:20px;bottom:0;background:#ff9db5;transform:rotate(10deg)}
 .game-library{margin-top:38px}
 .game-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
@@ -353,7 +358,7 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 .home-game-empty{text-align:center;padding:35px;color:#817b94;background:#fff;border-radius:16px}
 .game-bottom-note{display:flex;align-items:center;gap:13px;margin-top:28px;padding:17px 20px;border-radius:17px;background:#f1efff;color:#44357d}
 .game-bottom-note>span{font-size:25px}.game-bottom-note b{font-size:13px}.game-bottom-note p{font-size:12px;color:#77708e;margin-top:3px}
-@media(max-width:700px){.game-home{padding:16px!important}.game-hero{padding:28px 23px;min-height:unset;border-radius:22px}.game-hero-art{width:125px;height:145px;flex:0 0 125px;transform:scale(.78);transform-origin:center right;margin-right:-12px}.arcade-console{left:0;top:22px;width:135px;height:120px}.orb-one{right:-8px;top:0}.orb-two{left:-10px;bottom:0}.orb-three{right:-12px;bottom:-10px}.game-hero h1{font-size:35px;letter-spacing:-1px}.game-hero p{font-size:13px}.game-section-heading{align-items:stretch;flex-direction:column}.game-search-wrap{width:100%}.home-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-game-card{padding:14px;min-height:138px}.home-game-icon{width:42px;height:42px;font-size:22px}.home-game-card strong{font-size:12px}.home-game-card small{font-size:10px}}
+@media(max-width:700px){.game-home{padding:16px!important}.game-hero{padding:28px 23px;min-height:unset;border-radius:22px}.game-hero-art{width:125px;height:145px;flex:0 0 125px;transform:scale(.78);transform-origin:center right;margin-right:-12px}.game-console{left:0;top:22px;width:135px;height:120px}.orb-one{right:-8px;top:0}.orb-two{left:-10px;bottom:0}.orb-three{right:-12px;bottom:-10px}.game-hero h1{font-size:35px;letter-spacing:-1px}.game-hero p{font-size:13px}.game-section-heading{align-items:stretch;flex-direction:column}.game-search-wrap{width:100%}.home-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-game-card{padding:14px;min-height:138px}.home-game-icon{width:42px;height:42px;font-size:22px}.home-game-card strong{font-size:12px}.home-game-card small{font-size:10px}}
 @media(max-width:390px){.game-hero-art{display:none}.home-game-grid{grid-template-columns:1fr 1fr}}
 
 </style>
@@ -417,19 +422,19 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 <div id="homePage" class="container game-home">
   <section class="game-hero">
     <div class="game-hero-copy">
-      <span class="game-eyebrow">MY AINUN ARCADE</span>
+      <span class="game-eyebrow">MY AINUN GAME</span>
       <h1>Play. Explore. <span>Have Fun.</span></h1>
       <p>Temukan game seru, tantang kemampuanmu, dan pilih permainan favoritmu.</p>
       <div class="game-hero-actions">
         <button class="game-primary-btn" onclick="document.getElementById('homeGameGrid').scrollIntoView({behavior:'smooth'})">🎮 Jelajahi Game</button>
-        <span class="game-total"><strong id="homeJumlahGame">0</strong> game tersedia</span>
+        <span class="game-total"><strong id="homeJumlahGame">34</strong> game tersedia</span>
       </div>
     </div>
     <div class="game-hero-art" aria-hidden="true">
-      <div class="arcade-orb orb-one">🎮</div>
-      <div class="arcade-orb orb-two">🧩</div>
-      <div class="arcade-orb orb-three">🏆</div>
-      <div class="arcade-console">MY<br><b>AINUN</b><small>ARCADE</small></div>
+      <div class="game-orb orb-one">🎮</div>
+      <div class="game-orb orb-two">🧩</div>
+      <div class="game-orb orb-three">🏆</div>
+      <div class="game-console">MY<br><b>AINUN</b><small>GAME</small></div>
     </div>
   </section>
 
@@ -438,7 +443,212 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
       <div><span class="game-eyebrow">GAME LIBRARY</span><h2>Pilih permainanmu</h2><p>Mulai bermain dari koleksi game My Ainun.</p></div>
       <div class="game-search-wrap"><span>⌕</span><input id="homeCariGame" type="search" placeholder="Cari nama game..." oninput="filterHomeGameList()"></div>
     </div>
-    <div id="homeGameGrid" class="home-game-grid"></div>
+    <div id="homeGameGrid" class="home-game-grid">
+    <a class="home-game-card" href="werewolf.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🐺</span>
+      <strong>my ainun werewolf</strong>
+      <small>werewolf game</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="game.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">📝</span>
+      <strong>game SAINS 1-10</strong>
+      <small>sains</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="karaoke.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🎤</span>
+      <strong>karaoke</strong>
+      <small>singing</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="/aritmatika.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🔢</span>
+      <strong>Runut Fokus</strong>
+      <small>memory</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="/imajinasi.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🎨</span>
+      <strong>Imajinasi Lucu</strong>
+      <small>what do you see</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="find.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">💚</span>
+      <strong>find the spot</strong>
+      <small>find the spot</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="drawinggame.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">✏️</span>
+      <strong>drawing game</strong>
+      <small>drawing</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="labiringame.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🧩</span>
+      <strong>labirin game</strong>
+      <small>labirin game</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="keyboard.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">⌨️</span>
+      <strong>game keyboard</strong>
+      <small>keyboard speed</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="color.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🎨</span>
+      <strong>game color</strong>
+      <small>looking the color</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="square.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🟦</span>
+      <strong>game square</strong>
+      <small>build the square</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="ainunfit.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🏃</span>
+      <strong>my ainun FIT</strong>
+      <small>fit</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="rock.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🏁</span>
+      <strong>ROCK PAPER</strong>
+      <small>rock paper championship</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="masak.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🍳</span>
+      <strong>game masak</strong>
+      <small>cooking</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="luck.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🍀</span>
+      <strong>luck test 50:50</strong>
+      <small>9 obstacles luck test</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="3dspacial.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🧠</span>
+      <strong>3D Spacial</strong>
+      <small>otak ruang 3D</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="direction.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🧭</span>
+      <strong>Direction Game</strong>
+      <small>tebak arah</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="myainuncard.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🔮</span>
+      <strong>My Ainun Card</strong>
+      <small>only game for entertaint not real</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="whoami.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🪞</span>
+      <strong>Game Who Am I</strong>
+      <small>Discover your inner pattern in 40 questions</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="poker.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🃏</span>
+      <strong>My Ainun Poker</strong>
+      <small>poker fun no real money</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="spin.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🎡</span>
+      <strong>My Ainun Spin Game</strong>
+      <small>spin song game</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="myainunstyle.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">💑</span>
+      <strong>My IDEAL COUPLE</strong>
+      <small>ideal type game</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="learnthai.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🇹🇭</span>
+      <strong>THAILAND LANGUAGE</strong>
+      <small>LEARN THAI</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="learnkorea.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🇰🇷</span>
+      <strong>KOREAN LANGUAGE</strong>
+      <small>LEARN KOREA</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="learnchinese.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🇨🇳</span>
+      <strong>学中文 - Learn Chinese</strong>
+      <small>LEARN CHINESE</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="myainunmart.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🛒</span>
+      <strong>myAinun Mart</strong>
+      <small>LEARN LANGUAGES</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="guessword.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🎯</span>
+      <strong>myAinun Guess Word</strong>
+      <small>Guess Word</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="maybe.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🔮</span>
+      <strong>myAinun</strong>
+      <small>Maybe GAME</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="chess.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">♟️</span>
+      <strong>myAinun CHESS</strong>
+      <small>CHESS GAME</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="go.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">⚫</span>
+      <strong>myAinun GO</strong>
+      <small>Ainun GO GAME</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="bowling.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🎳</span>
+      <strong>myAinun Bowling</strong>
+      <small>bowling GAME</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="myainunwyll.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">💑</span>
+      <strong>WHATS YOUR LL</strong>
+      <small>LOVE LANGUAGE</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="cc.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🃏</span>
+      <strong>My Ainun COUPLE CARDS</strong>
+      <small>QUESTION FOR COUPLE</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    <a class="home-game-card" href="com.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="home-game-icon">🃏</span>
+      <strong>My Ainun COMPATIBLE COUPLE</strong>
+      <small>ARE WE MATCH</small>
+      <span class="home-game-arrow">↗</span>
+    </a>
+    </div>
     <p id="homeGameEmpty" class="home-game-empty" style="display:none">Game tidak ditemukan. Coba kata kunci lain.</p>
   </section>
   <section class="game-bottom-note"><span>✨</span><div><b>Selamat bermain!</b><p>Pilih game di atas dan nikmati waktu bermainmu di My Ainun.</p></div></section>
