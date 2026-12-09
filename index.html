@@ -399,7 +399,7 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
         <button class="btn-sm btn-menu" onclick="window.location.href='musik.html'">🎵 </button>
    <button class="btn-sm btn-menu" onclick="showPage('feedPage',this)">📜</button>
    <button class="btn-sm btn-menu" onclick="showPage('groupsPage',this)">👥 </button>
-<button onclick="bukaGame()" style="padding:12px 20px;border:2px solid #000;border-radius:12px;font-weight:900;background:#004d40;color:#fff;cursor:pointer">🎮 </button>
+<button class="btn-sm btn-menu" onclick="showPage('homePage');document.getElementById('homeGameGrid')?.scrollIntoView({behavior:'smooth',block:'start'})" title="Lihat semua game">🎮</button>
       <button class="btn-sm btn-menu" onclick="showPage('videosPage',this)">📹</button>
       <button class="btn-sm btn-menu" onclick="showPage('friendsPage',this)">👥<span id="badgeTeman" class="notif-badge">0</span></button>
       <button class="btn-sm btn-menu" onclick="showPage('chatPage',this)">💬<span id="badgeChat" class="notif-badge">0</span></button>
@@ -2237,8 +2237,12 @@ function filterHomeGameList(){
 }
 
 
-// Halaman pembuka default adalah katalog game.
-if(document.getElementById('homePage')) showPage('homePage');
+// Tampilkan seluruh kartu game langsung saat halaman utama dibuka.
+// Tidak perlu menekan ikon 🎮 untuk memunculkan daftar game.
+if(document.getElementById('homePage')) {
+  renderHomeGameList();
+  showPage('homePage');
+}
 </script>
 </body>
 </html>
