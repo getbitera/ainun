@@ -132,7 +132,7 @@ button:focus-visible,.progress:focus-visible,.song:focus-visible{outline:3px sol
 <img id="cover" class="cover" src="[cover.jpg](https://myainun.vercel.app/cover.jpg)" onerror="this.src='https\://picsum.photos/seed/myainunpurple/400'">
 <div style="flex:1">
 <h1 id="topTitle" style="font-size:20px;font-weight:800;line-height:1.2">my ainun - money is enough มีเงินแล้วสบาย</h1>
-<div style="margin-top:6px;font-size:11px;opacity:.6">Upload mp3 lewat Github aja, file di folder yang sama, otomatis nyambung lirik</div>
+
 </div>
 </div>
 <div class="playlist" id="playlist"></div>
@@ -605,7 +605,7 @@ function renderPlaylist(){
 function parseLyrics(text){
   return text.split('\n').map(l=>{
     const t=l.trim();
-    if(!t) return '<div class="lyric-line">\ </div>';
+    if(!t) return '<div class="lyric-line">\ </div>';
     if(t.startsWith('[')) return `<div class="lyric-line section">${t}</div>`;
     return `<div class="lyric-line">${t}</div>`;
   }).join('');
