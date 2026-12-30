@@ -404,6 +404,10 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
         <button class="btn-sm btn-menu" onclick="window.location.href='musik.html'">🎵 </button>
    <button class="btn-sm btn-menu" onclick="showPage('feedPage',this)">📜</button>
    <button class="btn-sm btn-menu" onclick="showPage('groupsPage',this)">👥 </button>
+  <button class="btn-sm btn-menu" onclick="showPage('beliTiketPage',this)" title="Beli Tiket">🎟️</button>
+  <button class="btn-sm btn-menu" onclick="showPage('postJobPage',this)" title="Post Job">💼</button>
+  <button class="btn-sm btn-menu" onclick="showPage('lihatJobPage',this)" title="Lihat Job">🔍</button>
+  <button class="btn-sm btn-menu" onclick="showPage('katalogPage',this)" title="Katalog">🎁</button>
 <button class="btn-sm btn-menu" onclick="showPage('homePage');document.getElementById('homeGameGrid')?.scrollIntoView({behavior:'smooth',block:'start'})" title="Lihat semua game">🎮</button>
       <button class="btn-sm btn-menu" onclick="showPage('videosPage',this)">📹</button>
       <button class="btn-sm btn-menu" onclick="showPage('friendsPage',this)">👥<span id="badgeTeman" class="notif-badge">0</span></button>
@@ -453,12 +457,6 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
       <span class="home-game-icon">📝</span>
       <strong>game SAINS 1-10</strong>
       <small>sains</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="karaoke.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🎤</span>
-      <strong>karaoke</strong>
-      <small>singing</small>
       <span class="home-game-arrow">↗</span>
     </a>
     <a class="home-game-card" href="/aritmatika.html" style="display:block;text-decoration:none;color:inherit">
@@ -557,18 +555,7 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
       <small>Discover your inner pattern in 40 questions</small>
       <span class="home-game-arrow">↗</span>
     </a>
-    <a class="home-game-card" href="poker.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🃏</span>
-      <strong>My Ainun Poker</strong>
-      <small>poker fun no real money</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="spin.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🎡</span>
-      <strong>My Ainun Spin Game</strong>
-      <small>spin song game</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
+
     <a class="home-game-card" href="myainunstyle.html" style="display:block;text-decoration:none;color:inherit">
       <span class="home-game-icon">💑</span>
       <strong>My IDEAL COUPLE</strong>
@@ -822,6 +809,161 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 
 </div>
 </div>
+
+<div id="beliTiketPage" class="container" style="display:none">
+  <h2>🎟️ PAKET AKSES VC MY AINUN</h2>
+  <p style="color:gray;margin-bottom:20px">Paket akses bisa dipakai buat menukar 1 sesi VC dengan penyedia jasa. Setelah sesi selesai, penyedia jasa mendapat Poin Katalog dari My Ainun.</p>
+
+  <div class="grid">
+    <div class="card" style="text-align:center">
+      <div style="font-size:40px">🎟️</div>
+      <h3>Paket Akses 20rb</h3>
+      <p style="color:gray">Untuk 1 sesi VC senilai <b>Rp20.000</b></p>
+      <h2 style="color:var(--accent)">Rp22.500</h2>
+      <p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p>
+      <button class="btn" style="width:100%" onclick="beliTiket(20000,22500)">BELI PAKET</button>
+    </div>
+
+    <div class="card" style="text-align:center;border-color:var(--accent)">
+      <div style="background:var(--accent);color:#fff;display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold">PALING LARIS</div>
+      <div style="font-size:40px">🎟️</div>
+      <h3>Paket Akses 50rb</h3>
+      <p style="color:gray">Untuk sesi VC senilai <b>Rp50.000</b></p>
+      <h2 style="color:var(--accent)">Rp52.500</h2>
+      <p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p>
+      <button class="btn" style="width:100%" onclick="beliTiket(50000,52500)">BELI PAKET</button>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <div style="font-size:40px">🎟️</div>
+      <h3>Paket Akses 100rb</h3>
+      <p style="color:gray">Untuk sesi VC senilai <b>Rp100.000</b></p>
+      <h2 style="color:var(--accent)">Rp102.500</h2>
+      <p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p>
+      <button class="btn" style="width:100%" onclick="beliTiket(100000,102500)">BELI PAKET</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>💡 Cara Pakai</h3>
+    <p style="font-size:14px;line-height:1.6">1. Beli Paket Akses di sini<br>2. Paket aktif di akun kamu sendiri<br>3. Pakai paket buat menukar akses sesi VC, misalnya guru Bahasa Thailand 30 menit = Paket 20rb<br>4. Setelah VC selesai, penyedia jasa mendapat Poin Katalog dari My Ainun dan bisa menukarnya di Katalog</p>
+  </div>
+
+  <div class="card" style="margin-top:15px;background:#fff8e6;border-color:#ffe0a3">
+    <h3>ℹ️ Keterangan Penting</h3>
+    <p style="font-size:13px;line-height:1.6;color:#666">
+      Paket Akses My Ainun <b>bukan uang elektronik</b>, <b>bukan saldo</b>, <b>bukan alat pembayaran</b>, dan <b>tidak dapat diuangkan</b>.<br><br>
+      Paket hanya berfungsi sebagai <b>bukti akses pribadi</b> untuk menukar 1 sesi VC di My Ainun, terikat pada akun pembeli, <b>tidak dapat dipindah tangan</b>, <b>tidak dapat di-transfer</b> ke pengguna lain, dan tidak berlaku di luar My Ainun.<br><br>
+      Poin Katalog yang diterima penyedia jasa juga <b>bukan uang</b>, tidak dapat diuangkan, tidak dapat dipindah tangan, dan hanya dapat ditukar dengan hadiah yang tersedia di Katalog My Ainun.
+    </p>
+  </div>
+</div>
+
+
+<div id="postJobPage" class="container" style="display:none">
+  <h2>💼 POST JOB</h2>
+  <p style="color:gray;margin-bottom:20px">Posting lowongan VC kamu. Orang lain bisa lihat, melamar, dan VC sama kamu di Menu 3.</p>
+
+  <div class="card" style="border:2px solid var(--accent)">
+    <h3>📝 Buat Lowongan Baru</h3>
+    <input class="input" id="jobNama" placeholder="Nama job, contoh: Cari Guru Les Bahasa Thailand">
+    <input class="input" id="jobDurasi" type="number" placeholder="Durasi per sesi (menit), contoh: 30">
+    
+    <select class="input" id="jobReward">
+      <option value="20000">Nilai sesi: Rp20.000 - Paket Akses 20rb</option>
+      <option value="50000">Nilai sesi: Rp50.000 - Paket Akses 50rb</option>
+      <option value="100000">Nilai sesi: Rp100.000 - Paket Akses 100rb</option>
+    </select>
+
+    <textarea class="input" id="jobDeskripsi" rows="4" placeholder="Deskripsi job, contoh: Cari guru Thailand buat ngobrol santai 30 menit, fokus percakapan sehari-hari..."></textarea>
+
+    <label style="font-size:13px;font-weight:bold">Upload Banner Lowongan (opsional)</label>
+    <input type="file" id="jobGambar" accept="image/*" class="input" onchange="previewJob(event)">
+    <img id="previewJobImg" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px;display:none;margin-top:10px">
+    <p id="namaFileJob2" style="font-size:12px;color:gray"></p>
+
+    <button class="btn" style="width:100%" id="btnPostJob" onclick="postJob()">🚀 POSTING JOB</button>
+    <p style="font-size:12px;color:gray;text-align:center;margin-top:8px">Setelah VC selesai, kamu akan mendapat Poin Katalog dari My Ainun sesuai nilai sesi.</p>
+  </div>
+
+  <h3 style="margin:25px 0 15px">📋 Job yang Kamu Posting</h3>
+  <div id="daftarJobSaya" class="grid">
+    <p class="card">Belum ada job. Posting pertama kamu akan muncul di sini.</p>
+  </div>
+</div>
+
+<div id="lihatJobPage" class="container" style="display:none">
+  <h2>🔍 LOWONGAN KERJA VC</h2>
+  <p style="color:gray;margin-bottom:20px">Lihat iklan lowongan, lamar, lalu VC. Setelah VC selesai, penyedia jasa mendapat Poin Katalog dari My Ainun.</p>
+
+  <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+    <input class="input" id="cariJobInput" placeholder="Cari job, contoh: guru Thailand..." style="flex:1;margin:0">
+    <button class="btn" onclick="loadSemuaJob()">CARI</button>
+  </div>
+
+  <div id="daftarSemuaJob" class="grid">
+    <p class="card">⏳ Memuat lowongan...</p>
+  </div>
+
+  <h3 style="margin:30px 0 15px">📩 Lamaran Masuk (buat pemilik job)</h3>
+  <div id="daftarLamaranMasuk" class="grid">
+    <p class="card">Belum ada lamaran masuk.</p>
+  </div>
+
+  <h3 style="margin:30px 0 15px">📤 Lamaran Saya</h3>
+  <div id="daftarLamaranSaya" class="grid">
+    <p class="card">Kamu belum melamar job apapun.</p>
+  </div>
+</div>
+
+<!-- MODAL RATING -->
+<div class="modal" id="ratingModal">
+  <div class="modal-content" style="text-align:center">
+    <h2>⭐ Kasih Rating</h2>
+    <p id="ratingUntuk" style="color:gray;font-size:14px"></p>
+    <div id="bintangRating" style="font-size:35px;cursor:pointer;margin:15px 0">
+      <span onclick="pilihBintang(1)">☆</span><span onclick="pilihBintang(2)">☆</span><span onclick="pilihBintang(3)">☆</span><span onclick="pilihBintang(4)">☆</span><span onclick="pilihBintang(5)">☆</span>
+    </div>
+    <textarea class="input" id="ratingKomentar" rows="3" placeholder="Komentar kamu (opsional)..."></textarea>
+    <button class="btn" style="width:100%" onclick="kirimRating()">KIRIM RATING</button>
+    <button class="btn btn-batal" style="width:100%" onclick="closeModal('ratingModal')">BATAL</button>
+  </div>
+</div>
+
+<div id="katalogPage" class="container" style="display:none">
+  <h2>🎁 KATALOG MY AINUN</h2>
+  <p style="color:gray;margin-bottom:15px">Tukar Poin Katalog kamu dengan hadiah yang tersedia. Poin didapat setelah VC selesai.</p>
+
+  <div class="card" style="text-align:center;background:linear-gradient(135deg,#7465f1,#5142cf);color:#fff;border:none">
+    <p style="margin:0;font-size:14px;opacity:.9">Poin Katalog Kamu</p>
+    <h2 id="poinSaya" style="color:#fff;margin:5px 0;font-size:32px">0</h2>
+    <p style="font-size:12px;opacity:.8;margin:0">1 poin = Rp1.000 nilai sesi</p>
+  </div>
+
+  <div style="display:flex;gap:10px;margin:20px 0;flex-wrap:wrap">
+    <input class="input" id="cariKatalogInput" placeholder="Cari barang, contoh: mie, beras..." style="flex:1;margin:0">
+    <button class="btn" onclick="loadKatalog()">CARI</button>
+  </div>
+
+  <div id="daftarKatalog" class="grid">
+    <p class="card">⏳ Memuat katalog...</p>
+  </div>
+
+  <h3 style="margin:30px 0 15px">📦 Penukaran Saya</h3>
+  <div id="daftarPenukaranSaya" class="grid">
+    <p class="card">Belum ada penukaran.</p>
+  </div>
+
+  <div class="card" style="margin-top:20px;background:#fff8e6;border-color:#ffe0a3">
+    <h3>ℹ️ Keterangan</h3>
+    <p style="font-size:13px;line-height:1.6;color:#666">
+      Poin Katalog <b>bukan uang</b>, <b>bukan saldo</b>, dan <b>tidak dapat diuangkan</b>.<br>
+      Poin hanya dapat ditukar dengan hadiah yang tersedia di Katalog My Ainun.<br>
+      <b>Biaya ongkir ditanggung oleh penukar</b> dan dibayar langsung ke kurir / admin saat pengiriman.
+    </p>
+  </div>
+</div>
+
 <div class="modal" id="login">
   <div class="modal-content">
     <h2>LOGIN</h2>
@@ -1349,7 +1491,6 @@ const DAFTAR_GAME = [
   // GAME LAMA  
      { nama: 'my ainun werewolf', desc: 'werewolf game', icon: '🐺', link: 'werewolf.html' },
   { nama: 'game SAINS 1-10', desc: 'sains', icon: '📝', link: 'game.html' },
-  { nama: 'karaoke', desc: 'singing', icon: '🎤', link: 'karaoke.html' },
   { nama: 'Runut Fokus', desc: 'memory', icon: '🔢', link: '/aritmatika.html' },
   { nama: 'Imajinasi Lucu', desc: 'what do you see', icon: '🎨', link: '/imajinasi.html' },
   { nama: 'find the spot', desc: 'find the spot', icon: '💚', link: 'find.html' },
@@ -1368,8 +1509,6 @@ const DAFTAR_GAME = [
   { nama: 'Direction Game', desc: 'tebak arah ', icon: '🧭', link: 'direction.html' },
   { nama: 'My Ainun Card', desc: 'only game for entertaint not real', icon: '🔮', link: 'myainuncard.html' },
   { nama: 'Game Who Am I', desc: 'Discover your inner pattern in 40 questions', icon: '🪞', link: 'whoami.html' },
-   { nama: 'My Ainun Poker', desc: 'poker fun no real money', icon: '🃏', link: 'poker.html' },
-  { nama: 'My Ainun Spin Game', desc: 'spin song game', icon: '🎡', link: 'spin.html' },
   { nama: 'My IDEAL COUPLE', desc: 'ideal type game', icon: '💑', link: 'myainunstyle.html' },
   { nama: 'THAILAND LANGUAGE', desc: 'LEARN THAI', icon: '🇹🇭', link: 'learnthai.html' },
   { nama: 'KOREAN LANGUAGE', desc: 'LEARN KOREA', icon: '🇰🇷', link: 'learnkorea.html' },
@@ -1487,7 +1626,7 @@ window.showPage = async function(pageId, el){
   document.querySelectorAll('.btn-menu').forEach(i=>i.classList.remove('active'));
   if(clickedEl) clickedEl.classList.add('active');
 
-  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage'];
+  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage','beliTiketPage'];
   allPages.forEach(id=>{
     const page = document.getElementById(id);
     if(page) page.style.display='none';
@@ -1502,6 +1641,9 @@ window.showPage = async function(pageId, el){
   window.scrollTo(0,0);
 
   try{
+    if(pageId==='katalogPage'){ loadKatalog(); loadPoinSaya(); loadPenukaranSaya(); }
+    if(pageId==='lihatJobPage'){ loadSemuaJob(); loadLamaranMasuk(); loadLamaranSaya(); }
+    if(pageId==='postJobPage') loadJobSaya();
     if(pageId==='homePage') renderHomeGameList();
     if(pageId==='feedPage') loadFeed('semua');
     if(pageId==='groupsPage') loadGroups();
@@ -2217,7 +2359,7 @@ window.showPage = async function(pageId, el){
   if(popupGame) popupGame.style.display='none';
   document.body.style.overflow='';
 
-  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage'];
+  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage','postJobPage','lihatJobPage','katalogPage'];
   allPages.forEach(id=>{
     const page = document.getElementById(id);
     if(page) page.style.display='none';
@@ -2452,6 +2594,291 @@ if(document.getElementById('homePage')) {
   renderHomeGameList();
   showPage('homePage');
 }
+window.beliTiket = async function(nominal, hargaBayar){
+  if(!userLogin) return alert("Login dulu buat beli tiket");
+  if(!confirm(`Beli tiket senilai Rp${nominal.toLocaleString('id-ID')} dengan harga Rp${hargaBayar.toLocaleString('id-ID')}?`)) return;
+  alert(`Kamu pilih Tiket senilai Rp${nominal.toLocaleString('id-ID')} - Harga Rp${hargaBayar.toLocaleString('id-ID')}\n\nTiket akan aktif setelah pembayaran dikonfirmasi admin.`);
+}
+
+
+let fileJobBanner = null;
+
+window.previewJob = function(e){
+  fileJobBanner = e.target.files[0];
+  if(!fileJobBanner) return;
+  document.getElementById('namaFileJob2').innerText = "✅ " + fileJobBanner.name;
+  const r = new FileReader();
+  r.onload = ev => {
+    const el = document.getElementById('previewJobImg');
+    el.src = ev.target.result;
+    el.style.display = 'block';
+  };
+  r.readAsDataURL(fileJobBanner);
+}
+
+window.postJob = async function(){
+  if(!userLogin) return alert("Login dulu buat posting job");
+  const nama = document.getElementById('jobNama').value.trim();
+  const durasi = document.getElementById('jobDurasi').value.trim();
+  const reward = document.getElementById('jobReward').value;
+  const deskripsi = document.getElementById('jobDeskripsi').value.trim();
+  if(!nama || !durasi || !deskripsi) return alert("Isi nama job, durasi, dan deskripsi dulu");
+
+  const btn = document.getElementById('btnPostJob');
+  btn.innerText = "⏳ MENGPOSTING..."; btn.disabled = true;
+
+  try{
+    let urlGambar = null;
+    if(fileJobBanner){
+      const comp = await compressImageFeed(fileJobBanner, 720);
+      const path = `jobs/${userLogin.id}/${Date.now()}.jpg`;
+      const { error } = await supabase.storage.from('postingan').upload(path, comp, { contentType: 'image/jpeg' });
+      if(error) throw error;
+      const { data } = await supabase.storage.from('postingan').getPublicUrl(path);
+      urlGambar = data.publicUrl;
+    }
+
+    const { error } = await supabase.from('jobs').insert({
+      user_id: userLogin.id,
+      nama_job: nama,
+      durasi_menit: parseInt(durasi),
+      nilai_sesi: parseInt(reward),
+      deskripsi: deskripsi,
+      gambar_url: urlGambar,
+      status: 'aktif'
+    });
+    if(error) throw error;
+
+    alert("Job berhasil diposting! 🎉");
+    document.getElementById('jobNama').value='';
+    document.getElementById('jobDurasi').value='';
+    document.getElementById('jobDeskripsi').value='';
+    document.getElementById('jobGambar').value='';
+    document.getElementById('previewJobImg').style.display='none';
+    document.getElementById('namaFileJob2').innerText='';
+    fileJobBanner = null;
+    loadJobSaya();
+  }catch(err){
+    alert("Gagal posting: " + err.message + "\n\nPastikan tabel 'jobs' sudah dibuat di Supabase.");
+  }finally{
+    btn.innerText = "🚀 POSTING JOB"; btn.disabled = false;
+  }
+}
+
+async function loadJobSaya(){
+  if(!userLogin) return;
+  const container = document.getElementById('daftarJobSaya');
+  if(!container) return;
+  const { data, error } = await supabase.from('jobs').select('*').eq('user_id', userLogin.id).order('created_at',{ascending:false});
+  if(error || !data || !data.length){
+    container.innerHTML = '<p class="card">Belum ada job. Posting pertama kamu akan muncul di sini.</p>';
+    return;
+  }
+  container.innerHTML = '';
+  data.forEach(j=>{
+    container.innerHTML += `
+      <div class="card">
+        ${j.gambar_url ? `<img src="${j.gambar_url}" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : ''}
+        <h3>${escapeHtml(j.nama_job)}</h3>
+        <p style="font-size:13px;color:gray">⏱️ ${j.durasi_menit} menit • Nilai sesi Rp${parseInt(j.nilai_sesi).toLocaleString('id-ID')}</p>
+        <p style="font-size:14px;margin:10px 0">${escapeHtml(j.deskripsi)}</p>
+        <span style="background:#e8f8ef;color:#18834a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold">${j.status}</span>
+      </div>`;
+  });
+}
+
+let ratingTarget = null; // {penerimaId, jobId, lamaranId}
+let bintangDipilih = 0;
+
+window.loadSemuaJob = async function(){
+  const container = document.getElementById('daftarSemuaJob');
+  if(!container) return;
+  const keyword = document.getElementById('cariJobInput')?.value.toLowerCase() || '';
+  const { data, error } = await supabase.from('jobs').select('*, users!jobs_user_id_fkey(nama,foto)').eq('status','aktif').order('created_at',{ascending:false});
+  if(error || !data || !data.length){
+    container.innerHTML = '<p class="card">Belum ada lowongan.</p>'; return;
+  }
+  let hasil = data.filter(j => j.nama_job.toLowerCase().includes(keyword) || j.deskripsi.toLowerCase().includes(keyword));
+  container.innerHTML = '';
+  hasil.forEach(j=>{
+    const punyaSendiri = userLogin && j.user_id === userLogin.id;
+    container.innerHTML += `
+      <div class="card">
+        ${j.gambar_url ? `<img src="${j.gambar_url}" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : ''}
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <img src="${j.users?.foto || 'https://ui-avatars.com/api/?name='+encodeURIComponent(j.users?.nama||'User')}" style="width:35px;height:35px;border-radius:50%">
+          <b style="color:var(--accent)">${escapeHtml(j.users?.nama||'User')}</b>
+        </div>
+        <h3>${escapeHtml(j.nama_job)}</h3>
+        <p style="font-size:13px;color:gray">⏱️ ${j.durasi_menit} menit • Nilai sesi Rp${parseInt(j.nilai_sesi).toLocaleString('id-ID')}</p>
+        <p style="font-size:14px;margin:10px 0">${escapeHtml(j.deskripsi)}</p>
+        ${punyaSendiri 
+          ? `<span style="background:#fff3cd;color:#856404;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:bold">Job Kamu</span>`
+          : `<button class="btn" style="width:100%" onclick="lamarJob('${j.id}','${j.user_id}')">LAMAR BUAT VC</button>`}
+      </div>`;
+  });
+}
+
+window.lamarJob = async function(jobId, pemilikId){
+  if(!userLogin) return alert("Login dulu buat melamar");
+  if(userLogin.id === pemilikId) return alert("Ini job kamu sendiri");
+  const { error } = await supabase.from('lamaran_job').insert({ job_id: jobId, pelamar_id: userLogin.id, pemilik_id: pemilikId, status: 'menunggu' });
+  if(error) return alert("Gagal melamar: " + error.message);
+  alert("Lamaran terkirim! 🎉 Tunggu pemilik job memulai VC.");
+  loadLamaranSaya();
+}
+
+async function loadLamaranSaya(){
+  if(!userLogin) return;
+  const box = document.getElementById('daftarLamaranSaya');
+  const { data } = await supabase.from('lamaran_job').select('*, jobs!lamaran_job_job_id_fkey(nama_job,durasi_menit,nilai_sesi), pemilik:users!lamaran_job_pemilik_id_fkey(nama)').eq('pelamar_id', userLogin.id).order('created_at',{ascending:false});
+  if(!data || !data.length){ box.innerHTML = '<p class="card">Kamu belum melamar job apapun.</p>'; return; }
+  box.innerHTML = '';
+  data.forEach(l=>{
+    let tombol = '';
+    if(l.status === 'vc_mulai' && l.link_vc) tombol = `<a href="${l.link_vc}" target="_blank" class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px">📹 MASUK VC</a>`;
+    if(l.status === 'selesai') tombol = `<button class="btn btn-sukses" style="width:100%;margin-top:10px" onclick="bukaRating('${l.pemilik_id}','${l.job_id}','${l.id}')">⭐ KASIH RATING</button>`;
+    box.innerHTML += `<div class="card"><h3>${escapeHtml(l.jobs?.nama_job||'Job')}</h3><p style="font-size:13px;color:gray">Pemilik: ${escapeHtml(l.pemilik?.nama||'-')} • Status: <b>${l.status}</b></p>${tombol}</div>`;
+  });
+}
+
+async function loadLamaranMasuk(){
+  if(!userLogin) return;
+  const box = document.getElementById('daftarLamaranMasuk');
+  const { data } = await supabase.from('lamaran_job').select('*, jobs!lamaran_job_job_id_fkey(nama_job), pelamar:users!lamaran_job_pelamar_id_fkey(nama,foto)').eq('pemilik_id', userLogin.id).order('created_at',{ascending:false});
+  if(!data || !data.length){ box.innerHTML = '<p class="card">Belum ada lamaran masuk.</p>'; return; }
+  box.innerHTML = '';
+  data.forEach(l=>{
+    let aksi = '';
+    if(l.status === 'menunggu') aksi = `<button class="btn" style="width:100%;margin-top:10px" onclick="mulaiVC('${l.id}')">📹 MULAI VC</button>`;
+    if(l.status === 'vc_mulai') aksi = `<button class="btn btn-sukses" style="width:100%;margin-top:10px" onclick="selesaiVC('${l.id}')">✅ SELESAI VC</button>`;
+    if(l.status === 'selesai') aksi = `<p style="color:green;font-weight:bold;margin-top:10px">✅ VC Selesai - Poin Katalog akan masuk ke kamu</p>`;
+    box.innerHTML += `<div class="card"><div style="display:flex;gap:10px;align-items:center"><img src="${l.pelamar?.foto||''}" style="width:40px;height:40px;border-radius:50%"><b>${escapeHtml(l.pelamar?.nama||'Pelamar')}</b></div><p style="margin-top:8px">${escapeHtml(l.jobs?.nama_job||'Job')} • Status: <b>${l.status}</b></p>${aksi}</div>`;
+  });
+}
+
+window.mulaiVC = async function(lamaranId){
+  const link = prompt("Paste link VC kamu (Google Meet / Zoom / Jitsi):");
+  if(!link) return;
+  const { error } = await supabase.from('lamaran_job').update({ status:'vc_mulai', link_vc: link }).eq('id', lamaranId);
+  if(error) return alert(error.message);
+  alert("VC dimulai! Pelamar bisa masuk dari Lamaran Saya.");
+  loadLamaranMasuk(); loadLamaranSaya();
+}
+
+window.selesaiVC = async function(lamaranId){
+  if(!confirm("Yakin VC sudah selesai? Poin Katalog akan diberikan ke kamu.")) return;
+  const { error } = await supabase.from('lamaran_job').update({ status:'selesai' }).eq('id', lamaranId);
+  if(error) return alert(error.message);
+  alert("VC selesai! 🎉");
+  loadLamaranMasuk(); loadLamaranSaya();
+}
+
+window.bukaRating = function(penerimaId, jobId, lamaranId){
+  ratingTarget = { penerimaId, jobId, lamaranId };
+  bintangDipilih = 0;
+  document.querySelectorAll('#bintangRating span').forEach(s=>s.innerText='☆');
+  openModal('ratingModal');
+}
+window.pilihBintang = function(n){
+  bintangDipilih = n;
+  document.querySelectorAll('#bintangRating span').forEach((s,i)=>{ s.innerText = i < n ? '★' : '☆'; s.style.color = i < n ? '#f5a623' : '#ccc'; });
+}
+window.kirimRating = async function(){
+  if(!bintangDipilih) return alert("Pilih bintang dulu");
+  const komentar = document.getElementById('ratingKomentar').value.trim();
+  const { error } = await supabase.from('rating_job').insert({ job_id: ratingTarget.jobId, pemberi_id: userLogin.id, penerima_id: ratingTarget.penerimaId, bintang: bintangDipilih, komentar: komentar });
+  if(error) return alert(error.message);
+  alert("Rating terkirim! ⭐ Terima kasih");
+  closeModal('ratingModal');
+  loadLamaranSaya();
+}
+
+window.loadKatalog = async function(){
+  const container = document.getElementById('daftarKatalog');
+  if(!container) return;
+  const keyword = document.getElementById('cariKatalogInput')?.value.toLowerCase() || '';
+  const { data, error } = await supabase.from('katalog').select('*').order('poin_harga',{ascending:true});
+  if(error || !data || !data.length){
+    container.innerHTML = '<p class="card">Katalog masih kosong.</p>'; return;
+  }
+  let hasil = data.filter(k => k.nama_barang.toLowerCase().includes(keyword));
+  container.innerHTML = '';
+  hasil.forEach(k=>{
+    const habis = k.stok <= 0;
+    container.innerHTML += `
+      <div class="card" style="text-align:center">
+        ${k.gambar_url ? `<img src="${k.gambar_url}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : '<div style="font-size:50px">🎁</div>'}
+        <h3>${escapeHtml(k.nama_barang)}</h3>
+        <p style="font-size:13px;color:gray">${escapeHtml(k.deskripsi||'')}</p>
+        <h2 style="color:var(--accent)">${parseInt(k.poin_harga).toLocaleString('id-ID')} Poin</h2>
+        <p style="font-size:12px;color:${habis?'red':'green'};font-weight:bold">Stok: ${k.stok}</p>
+        <button class="btn" style="width:100%" ${habis?'disabled':''} onclick="tukarBarang('${k.id}','${escapeHtml(k.nama_barang)}',${k.poin_harga})">
+          ${habis ? 'STOK HABIS' : 'TUKAR SEKARANG'}
+        </button>
+      </div>`;
+  });
+}
+
+window.loadPoinSaya = async function(){
+  if(!userLogin) return;
+  const el = document.getElementById('poinSaya');
+  if(!el) return;
+  const { data } = await supabase.from('poin_katalog').select('total_poin').eq('user_id', userLogin.id).single();
+  el.innerText = data ? parseInt(data.total_poin).toLocaleString('id-ID') : '0';
+}
+
+window.tukarBarang = async function(katalogId, namaBarang, poinHarga){
+  if(!userLogin) return alert("Login dulu buat tukar hadiah");
+  const alamat = prompt(`Tukar "${namaBarang}" seharga ${poinHarga.toLocaleString('id-ID')} Poin?\n\nMasukkan alamat pengiriman kamu:\n(Ongkir ditanggung kamu ya)`);
+  if(!alamat) return;
+
+  // Cek poin cukup atau nggak
+  const { data: poinData } = await supabase.from('poin_katalog').select('total_poin').eq('user_id', userLogin.id).single();
+  const poinSekarang = poinData ? parseInt(poinData.total_poin) : 0;
+  if(poinSekarang < poinHarga) return alert(`Poin kamu belum cukup.\nPoin kamu: ${poinSekarang.toLocaleString('id-ID')}\nButuh: ${poinHarga.toLocaleString('id-ID')} Poin`);
+
+  if(!confirm(`Yakin tukar ${namaBarang}?\nPoin akan berkurang ${poinHarga.toLocaleString('id-ID')}.\nOngkir ditanggung kamu.`)) return;
+
+  try{
+    // 1. Kurangi poin
+    const poinBaru = poinSekarang - poinHarga;
+    const { error: e1 } = await supabase.from('poin_katalog').upsert({ user_id: userLogin.id, total_poin: poinBaru });
+    if(e1) throw e1;
+
+    // 2. Kurangi stok
+    const { data: katalog } = await supabase.from('katalog').select('stok').eq('id', katalogId).single();
+    await supabase.from('katalog').update({ stok: Math.max(0, (katalog?.stok||0)-1) }).eq('id', katalogId);
+
+    // 3. Catat penukaran
+    const { error: e2 } = await supabase.from('penukaran_katalog').insert({
+      user_id: userLogin.id,
+      katalog_id: katalogId,
+      poin_dipakai: poinHarga,
+      alamat: alamat,
+      status: 'menunggu_kirim'
+    });
+    if(e2) throw e2;
+
+    alert("Penukaran berhasil! 🎉\nAdmin akan hubungi kamu soal ongkir ya.");
+    loadPoinSaya(); loadKatalog(); loadPenukaranSaya();
+  }catch(err){
+    alert("Gagal tukar: " + err.message);
+  }
+}
+
+async function loadPenukaranSaya(){
+  if(!userLogin) return;
+  const box = document.getElementById('daftarPenukaranSaya');
+  if(!box) return;
+  const { data } = await supabase.from('penukaran_katalog').select('*, katalog!penukaran_katalog_katalog_id_fkey(nama_barang,gambar_url)').eq('user_id', userLogin.id).order('created_at',{ascending:false});
+  if(!data || !data.length){ box.innerHTML = '<p class="card">Belum ada penukaran.</p>'; return; }
+  box.innerHTML = '';
+  data.forEach(p=>{
+    box.innerHTML += `<div class="card"><h3>${escapeHtml(p.katalog?.nama_barang||'Hadiah')}</h3><p style="font-size:13px;color:gray">${parseInt(p.poin_dipakai).toLocaleString('id-ID')} Poin • ${new Date(p.created_at).toLocaleDateString('id-ID')}</p><p style="font-size:13px">📍 ${escapeHtml(p.alamat)}</p><span style="background:#e8f8ef;color:#18834a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold">${p.status}</span></div>`;
+  });
+}
+
 </script>
 </body>
 </html>
