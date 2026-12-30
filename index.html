@@ -7,7 +7,6 @@
 <title>아인운 AINUN - Myainun Job</title>
 <link rel="icon" type="image/png" href="solusiin.png">
 <link rel="apple-touch-icon" sizes="180x180" href="solusiin.png">
-
 <style>
 :root{--bg:#E8F0F4;--card:#FFF;--text:#2C3E50;--accent:#4A7C8A;--accent-dark:#3E6A77;--border:#D0E0E7;--shadow:0 4px 15px rgba(74,124,138,0.12);--chat-me:#DCF8C6}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
@@ -57,221 +56,47 @@ footer{background:var(--card);text-align:center;padding:20px;margin-top:50px;bor
 .chat-lawan{background:var(--card)}
 .chat-time{font-size:10px; color:gray; text-align:right; margin-top:3px}
 .permintaan-item{display:flex; align-items:center; justify-content:space-between; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px}
-
-#daftarVideo{
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
-}
-#daftarVideo .card{
-  padding: 15px;
-}
-#daftarVideo .card h3{
-  font-size: 15px;
-  margin: 10px 0 8px 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#daftarVideoOrang{
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
-}
-#daftarVideoOrang .card{
-  padding: 15px;
-}
-#daftarVideoOrang .card h4{
-  font-size: 15px;
-  margin: 10px 0 8px 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.modal-content { max-height: 90vh; overflow-y: auto; } /* BIAR BISA SCROLL */
-
-.notif-baru{position:fixed;top:20px;right:20px;background:#22c55e;color:white;padding:12px 16px;border-radius:12px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;}
-
-.chat-item{position:relative;} /* wajib biar badge bisa nempel */
-.badge-baru{
-  position:absolute; right:10px; top:15px;
-  background:red; color:white; font-size:11px; font-weight:bold;
-  padding:2px 6px; border-radius:50%;
-}
-.notif-baru{position:fixed;top:20px;right:20px;background:#22c55e;color:white;padding:12px 16px;border-radius:12px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;}
-
+#daftarVideo{grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));gap: 20px}
+#daftarVideo .card{padding: 15px}
+#daftarVideo .card h3{font-size: 15px;margin: 10px 0 8px 0;white-space: nowrap;overflow: hidden;text-overflow: ellipsis}
+#daftarVideoOrang{grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));gap: 20px}
+#daftarVideoOrang .card{padding: 15px}
+#daftarVideoOrang .card h4{font-size: 15px;margin: 10px 0 8px 0;white-space: nowrap;overflow: hidden;text-overflow: ellipsis}
+.modal-content { max-height: 90vh; overflow-y: auto; }
+.notif-baru{position:fixed;top:20px;right:20px;background:#22c55e;color:white;padding:12px 16px;border-radius:12px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer}
 .chat-item{position:relative}
-.badge-baru{position:absolute; right:10px; top:15px; background:red; color:white; font-size:11px; font-weight:bold; padding:2px 6px; border-radius:50%;}
-.notif-baru{position:fixed;top:20px;right:20px;background:#22c55e;color:white;padding:12px 16px;border-radius:12px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;}
-
-.gambar-feed {
-  width:100%;
-  max-width:400px; /* sama kayak.gambar-job */
-  aspect-ratio:4/5;
-  object-fit:cover;
-  object-position:center top; /* biar kepala gak kepotong */
-  border-radius:12px;
-  display:block;
-  margin:10px auto;
-  cursor:zoom-in;
-  background:#f2f2f2;
-}
-
+.badge-baru{position:absolute; right:10px; top:15px;background:red; color:white; font-size:11px; font-weight:bold; padding:2px 6px; border-radius:50%}
+.gambar-feed {width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:12px;display:block;margin:10px auto;cursor:zoom-in;background:#f2f2f2}
 .feed-action {display:flex; gap:10px; margin-top:10px; border-top:1px solid #eee; padding-top:10px}
 .btn-like.active {background: #ff4757; color:white; border-color:#ff4757}
 .komen-box {margin-top:10px; background:#f8f8f8; border-radius:10px; padding:10px}
 .komen-item {display:flex; gap:8px; margin-bottom:8px; font-size:13px}
 .komen-input-wrap {display:flex; gap:6px; margin-top:8px}
-
-
-@media (max-width: 800px){
-  .home-wrapper{ grid-template-columns: 1fr !important; }
-  .home-video div{ min-height:280px !important; }
-}
-
-
+@media (max-width: 800px){.home-wrapper{ grid-template-columns: 1fr !important; }.home-video div{ min-height:280px !important; }}
 #videoReelModal{display:none;position:fixed;inset:0;z-index:99999;background:#000;flex-direction:column}
 .reel-header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#000;color:#fff}
 .reel-stage{flex:1;display:flex;align-items:center;justify-content:center;background:#000;position:relative;overflow:hidden}
 .reel-video-box{width:100%;max-width:100%;aspect-ratio:16/9;background:#000;position:relative}
 .reel-video-box iframe{width:100%;height:100%;border:none}
 .reel-footer{display:flex;justify-content:space-between;padding:15px 20px 25px;background:#000}
-
-/* DESKTOP FULLSCREEN */
-@media(min-width:768px){
-  .reel-stage{padding:0 80px}
-  .reel-video-box{max-width:1280px;height:100%;max-height:calc(100vh - 120px);aspect-ratio:auto}
-  .reel-footer{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);background:transparent!important;pointer-events:none;padding:0 20px}
-  .reel-footer button{pointer-events:auto;background:rgba(255,255,255,0.2)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.4)!important;padding:15px 22px!important;font-size:16px;backdrop-filter:blur(10px)}
-  .reel-footer button:hover{background:#fff!important;color:#000!important}
-}
-
-/* HP - JANGAN TUTUPIN SUBTITLE */
-@media(max-width:767px){
-  .reel-video-box{max-width:100%;aspect-ratio:16/9}
-  /* swipe area cuma di tengah biar subtitle aman */
-  #reelSwipeArea{top:10%!important;bottom:30%!important}
-  .reel-footer{padding-bottom:35px}
-}
-
-
-/* === FEED ICON ONLY - TANPA KOTAK WARNA === */
-.feed-action{
-  display:flex !important;
-  gap:20px !important;
-  border-top:none !important;
-  padding-top:8px !important;
-  background:transparent !important;
-}
-.feed-action .btn,
-.feed-action .btn-sm,
-.feed-action .btn-like{
-  background:transparent !important;
-  background-color:transparent !important;
-  border:none !important;
-  box-shadow:none !important;
-  padding:4px !important;
-  color:#666 !important;
-  font-size:14px !important;
-  font-weight:600 !important;
-  width:auto !important;
-  min-width:auto !important;
-}
-.feed-action .btn-like.active{
-  color:#ff4757 !important;
-}
-.feed-action .btn:hover{
-  background:transparent !important;
-  transform:none !important;
-}
-
-/* biarin icon chat juga tanpa kotak */
-.chat-bubble .chat-time{
-  background:transparent !important;
-}
-
-
-/* === OVERRIDE HP FINAL - ICON ONLY === */
-.feed-action,
-.komen-box,
-div.feed-action{
-  display:flex !important;
-  gap:18px !important;
-  background:transparent !important;
-  border:none !important;
-  border-top:1px solid #eee !important;
-  padding:10px 0 0 0 !important;
-}
-
-.feed-action .btn,
-.feed-action .btn-sm,
-.feed-action .btn-like,
-.feed-action button,
-#daftarFeed .btn,
-#daftarFeed .btn-sm{
-  background:transparent !important;
-  background-color:transparent !important;
-  border:none !important;
-  box-shadow:none !important;
-  border-radius:0 !important;
-  padding:0 !important;
-  width:auto !important;
-  min-width:auto !important;
-  height:auto !important;
-  color:#666 !important;
-  font-size:14px !important;
-  font-weight:600 !important;
-  line-height:1 !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  gap:4px !important;
-}
-
-/* biar ❤️ aktif jadi merah */
-.feed-action .btn-like.active,
-.feed-action #likeBtn.active{
-  color:#ff3040 !important;
-  background:transparent !important;
-}
-
-/* hapus kotak oren hapus di feed */
-.feed-action span[onclick*="hapusFeed"]{
-  background:transparent !important;
-  border:none !important;
-  margin-left:auto !important;
-  font-size:16px !important;
-}
-
-/* KHUSUS HP */
-@media (max-width: 768px){
-  .feed-action .btn,
-  .feed-action .btn-sm,
-  .feed-action button{
-    background:transparent !important;
-    background-color:transparent !important;
-    border:none !important;
-    width:auto !important;
-  }
-}
-
-
-/* Kartu game ditanam langsung di HTML agar selalu terlihat sejak beranda dibuka. */
+@media(min-width:768px){.reel-stage{padding:0 80px}.reel-video-box{max-width:1280px;height:100%;max-height:calc(100vh - 120px);aspect-ratio:auto}.reel-footer{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);background:transparent!important;pointer-events:none;padding:0 20px}.reel-footer button{pointer-events:auto;background:rgba(255,255,255,0.2)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.4)!important;padding:15px 22px!important;font-size:16px;backdrop-filter:blur(10px)}.reel-footer button:hover{background:#fff!important;color:#000!important}}
+@media(max-width:767px){.reel-video-box{max-width:100%;aspect-ratio:16/9}#reelSwipeArea{top:10%!important;bottom:30%!important}.reel-footer{padding-bottom:35px}}
+.feed-action{display:flex !important;gap:20px !important;border-top:none !important;padding-top:8px !important;background:transparent !important}
+.feed-action .btn,.feed-action .btn-sm,.feed-action .btn-like{background:transparent !important;background-color:transparent !important;border:none !important;box-shadow:none !important;padding:4px !important;color:#666 !important;font-size:14px !important;font-weight:600 !important;width:auto !important;min-width:auto !important}
+.feed-action .btn-like.active{color:#ff4757 !important}
+.feed-action .btn:hover{background:transparent !important;transform:none !important}
+.chat-bubble .chat-time{background:transparent !important}
+.feed-action,.komen-box,div.feed-action{display:flex !important;gap:18px !important;background:transparent !important;border:none !important;border-top:1px solid #eee !important;padding:10px 0 0 0 !important}
+.feed-action .btn,.feed-action .btn-sm,.feed-action .btn-like,.feed-action button,#daftarFeed .btn,#daftarFeed .btn-sm{background:transparent !important;background-color:transparent !important;border:none !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;width:auto !important;min-width:auto !important;height:auto !important;color:#666 !important;font-size:14px !important;font-weight:600 !important;line-height:1 !important;display:inline-flex !important;align-items:center !important;gap:4px !important}
+.feed-action .btn-like.active,.feed-action #likeBtn.active{color:#ff3040 !important;background:transparent !important}
+.feed-action span[onclick*="hapusFeed"]{background:transparent !important;border:none !important;margin-left:auto !important;font-size:16px !important}
+@media (max-width: 768px){.feed-action .btn,.feed-action .btn-sm,.feed-action button{background:transparent !important;background-color:transparent !important;border:none !important;width:auto !important}}
 .home-game-grid > .home-game-card { display:block; min-width:0; }
 .home-game-grid > .home-game-card:focus-visible { outline:3px solid #8b75df; outline-offset:3px; }
-
 </style>
 <style id="myainun-modern-refresh">
-
-/* =========================================================
-   MY AINUN — MODERN UI REFRESH
-   Visual-only overrides. Existing HTML IDs, handlers and JS
-   are intentionally preserved so current features keep working.
-   ========================================================= */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-:root{
-  --bg:#f5f7fb;--card:#ffffff;--text:#182230;--muted:#718096;
-  --accent:#6758e8;--accent-dark:#5142cf;--border:#e7eaf2;
-  --shadow:0 10px 30px rgba(26,35,656,.07);--chat-me:#e9e6ff;
-  --radius:18px;
-}
+:root{--bg:#f5f7fb;--card:#ffffff;--text:#182230;--muted:#718096;--accent:#6758e8;--accent-dark:#5142cf;--border:#e7eaf2;--shadow:0 10px 30px rgba(26,35,656,.07);--chat-me:#e9e6ff;--radius:18px}
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',Arial,sans-serif!important;background:var(--bg)!important;color:var(--text)!important;line-height:1.55}
 button,input,textarea,select{font:inherit}
@@ -321,9 +146,6 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 @media(max-width:900px){.nav{padding:0 16px!important}.menu-atas{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:5px 0 2px;scrollbar-width:none}.menu-atas::-webkit-scrollbar{display:none}.menu-btn{margin-left:auto}.container{padding:24px 16px!important}.hero{margin:18px 12px!important;padding:52px 18px!important}}
 @media(max-width:600px){.logo-text{font-size:19px!important}.logo-img{width:38px;height:38px}.btn-sm{padding:9px 11px!important}.container>h2{font-size:22px!important;margin-bottom:16px}.card{padding:17px!important;border-radius:16px!important}.hero{border-radius:20px!important;padding:44px 16px!important}.hero h2{font-size:32px!important}.profil-cover{height:190px!important}.profil-info{align-items:center!important;flex-wrap:wrap;padding:0 16px!important;margin-top:-52px!important}.profil-foto{width:104px!important;height:104px!important}.profil-detail{padding:18px 16px!important}.profil-detail-item{width:100%!important}.profil-detail-item b{width:118px!important;flex-shrink:0}.modal-content{padding:22px!important}.feed-action{gap:16px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
-
-/* === HOME UTAMA: GAME GAME === */
 .game-home{max-width:1240px!important;padding-top:30px!important;padding-bottom:55px!important}
 .game-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:300px;padding:42px 48px;border-radius:28px;background:linear-gradient(125deg,#20134f 0%,#4935a5 52%,#8067e8 100%);color:#fff;box-shadow:0 20px 55px rgba(57,39,133,.2)}
 .game-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:8%;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
@@ -360,670 +182,64 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 .game-bottom-note>span{font-size:25px}.game-bottom-note b{font-size:13px}.game-bottom-note p{font-size:12px;color:#77708e;margin-top:3px}
 @media(max-width:700px){.game-home{padding:16px!important}.game-hero{padding:28px 23px;min-height:unset;border-radius:22px}.game-hero-art{width:125px;height:145px;flex:0 0 125px;transform:scale(.78);transform-origin:center right;margin-right:-12px}.game-console{left:0;top:22px;width:135px;height:120px}.orb-one{right:-8px;top:0}.orb-two{left:-10px;bottom:0}.orb-three{right:-12px;bottom:-10px}.game-hero h1{font-size:35px;letter-spacing:-1px}.game-hero p{font-size:13px}.game-section-heading{align-items:stretch;flex-direction:column}.game-search-wrap{width:100%}.home-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-game-card{padding:14px;min-height:138px}.home-game-icon{width:42px;height:42px;font-size:22px}.home-game-card strong{font-size:12px}.home-game-card small{font-size:10px}}
 @media(max-width:390px){.game-hero-art{display:none}.home-game-grid{grid-template-columns:1fr 1fr}}
-
 </style>
 </head>
 <body>
 <div class="main">
-<!-- MODAL SYARAT & KETENTUAN -->
-<!-- MODAL SYARAT & KETENTUAN -->
-<div class="modal" id="tos">
-  <div class="modal-content">
-    <h2>📄 SYARAT & KETENTUAN MY AINUN</h2>
-    <div style="max-height:400px; overflow-y:auto; text-align:left; font-size:14px; line-height:1.6; padding:10px;">
-
-      
-      <p style="margin-top:15px; font-style:italic; color:#888;">Dengan klik SAYA MENGERTI, kamu setuju dengan semua ketentuan di atas.</p>
-
-    </div>
-    <button class="btn btn-sukses" onclick="closeModal('tos')">SAYA MENGERTI</button>
-  </div>
-</div>
-
-<!-- MODAL KEBIJAKAN PRIVASI -->
-
-<div class="modal" id="resetPassModal"><div class="modal-content">
-  <h2>🔑 GANTI PASSWORD BARU</h2>
-  <input class="input" type="password" id="newPass" placeholder="Password baru min 6 huruf">
-  <button class="btn" style="width:100%" onclick="updatePasswordBaru()">SIMPAN PASSWORD BARU</button>
-</div></div>
-
-
-<div class="modal" id="privasi">
-  <div class="modal-content">
-    <h2>🔒 KEBIJAKAN PRIVASI</h2>
-    <div style="max-height:400px; overflow-y:auto; text-align:left; font-size:14px; line-height:1.6">
-    </div>
-    <button class="btn btn-sukses" onclick="closeModal('privasi')">SAYA MENGERTI</button>
-  </div>
-</div>
-<header>
-  <div class="nav">
-    <div class="logo" onclick="showPage('homePage')"><img src="solusiin.png" class="logo-img"><div class="logo-text">My <span>AINUN</span></div></div>
-    <div class="menu-atas">
-        <button class="btn-sm btn-menu" onclick="window.location.href='musik.html'">🎵 </button>
-   <button class="btn-sm btn-menu" onclick="showPage('feedPage',this)">📜</button>
-   <button class="btn-sm btn-menu" onclick="showPage('groupsPage',this)">👥 </button>
-  <button class="btn-sm btn-menu" onclick="showPage('beliTiketPage',this)" title="Beli Tiket">🎟️</button>
-  <button class="btn-sm btn-menu" onclick="showPage('postJobPage',this)" title="Post Job">💼</button>
-  <button class="btn-sm btn-menu" onclick="showPage('lihatJobPage',this)" title="Lihat Job">🔍</button>
-  <button class="btn-sm btn-menu" onclick="showPage('katalogPage',this)" title="Katalog">🎁</button>
-<button class="btn-sm btn-menu" onclick="showPage('homePage');document.getElementById('homeGameGrid')?.scrollIntoView({behavior:'smooth',block:'start'})" title="Lihat semua game">🎮</button>
-      <button class="btn-sm btn-menu" onclick="showPage('videosPage',this)">📹</button>
-      <button class="btn-sm btn-menu" onclick="showPage('friendsPage',this)">👥<span id="badgeTeman" class="notif-badge">0</span></button>
-      <button class="btn-sm btn-menu" onclick="showPage('chatPage',this)">💬<span id="badgeChat" class="notif-badge">0</span></button>
-      <button class="btn-sm btn-menu" onclick="showPage('myProfilePage',this)">👤</button>
-      <button class="btn-sm btn-cs" onclick="openModal('cs')">💬</button>
-    </div>
-   <div class="menu-btn" id="menuBtn">
-      <button class="btn-sm btn-login" onclick="openModal('login')">LOGIN</button>
-      <button class="btn-sm btn-daftar" onclick="openModal('daftar')">DAFTAR</button>
-    </div>
-</div>
-</header>
-
+<div class="modal" id="tos"><div class="modal-content"><h2>📄 SYARAT & KETENTUAN MY AINUN</h2><div style="max-height:400px; overflow-y:auto; text-align:left; font-size:14px; line-height:1.6; padding:10px;"><p style="margin-top:15px; font-style:italic; color:#888;">Dengan klik SAYA MENGERTI, kamu setuju dengan semua ketentuan di atas.</p></div><button class="btn btn-sukses" onclick="closeModal('tos')">SAYA MENGERTI</button></div></div>
+<div class="modal" id="resetPassModal"><div class="modal-content"><h2>🔑 GANTI PASSWORD BARU</h2><input class="input" type="password" id="newPass" placeholder="Password baru min 6 huruf"><button class="btn" style="width:100%" onclick="updatePasswordBaru()">SIMPAN PASSWORD BARU</button></div></div>
+<div class="modal" id="privasi"><div class="modal-content"><h2>🔒 KEBIJAKAN PRIVASI</h2><div style="max-height:400px; overflow-y:auto; text-align:left; font-size:14px; line-height:1.6"></div><button class="btn btn-sukses" onclick="closeModal('privasi')">SAYA MENGERTI</button></div></div>
+<header><div class="nav"><div class="logo" onclick="showPage('homePage')"><img src="solusiin.png" class="logo-img"><div class="logo-text">My <span>AINUN</span></div></div><div class="menu-atas"><button class="btn-sm btn-menu" onclick="window.location.href='musik.html'">🎵 </button><button class="btn-sm btn-menu" onclick="showPage('feedPage',this)">📜</button><button class="btn-sm btn-menu" onclick="showPage('groupsPage',this)">👥 </button><button class="btn-sm btn-menu" onclick="showPage('beliTiketPage',this)" title="Beli Tiket">🎟️</button><button class="btn-sm btn-menu" onclick="showPage('postJobPage',this)" title="Post Job">💼</button><button class="btn-sm btn-menu" onclick="showPage('lihatJobPage',this)" title="Lihat Job">🔍</button><button class="btn-sm btn-menu" onclick="showPage('katalogPage',this)" title="Katalog">🎁</button><button class="btn-sm btn-menu" onclick="showPage('homePage');document.getElementById('homeGameGrid')?.scrollIntoView({behavior:'smooth',block:'start'})" title="Lihat semua game">🎮</button><button class="btn-sm btn-menu" onclick="showPage('videosPage',this)">📹</button><button class="btn-sm btn-menu" onclick="showPage('friendsPage',this)">👥<span id="badgeTeman" class="notif-badge">0</span></button><button class="btn-sm btn-menu" onclick="showPage('chatPage',this)">💬<span id="badgeChat" class="notif-badge">0</span></button><button class="btn-sm btn-menu" onclick="showPage('myProfilePage',this)">👤</button><button class="btn-sm btn-cs" onclick="openModal('cs')">💬</button></div><div class="menu-btn" id="menuBtn"><button class="btn-sm btn-login" onclick="openModal('login')">LOGIN</button><button class="btn-sm btn-daftar" onclick="openModal('daftar')">DAFTAR</button></div></div></header>
 
 <div id="homePage" class="container game-home">
-  <section class="game-hero">
-    <div class="game-hero-copy">
-      <span class="game-eyebrow">MY AINUN GAME</span>
-      <h1>Play. Explore. <span>Have Fun.</span></h1>
-      <div class="game-hero-actions">
-        <button class="game-primary-btn" onclick="document.getElementById('homeGameGrid').scrollIntoView({behavior:'smooth'})">🎮 Jelajahi Game</button>
-        <span class="game-total"><strong id="homeJumlahGame">34</strong> game tersedia</span>
-      </div>
-    </div>
-    <div class="game-hero-art" aria-hidden="true">
-      <div class="game-orb orb-one">🎮</div>
-      <div class="game-orb orb-two">🧩</div>
-      <div class="game-orb orb-three">🏆</div>
-      <div class="game-console">MY<br><b>AINUN</b><small>GAME</small></div>
-    </div>
-  </section>
-
-  <section class="game-library">
-    <div class="game-section-heading">
-      <div><span class="game-eyebrow">GAME LIBRARY</span><h2>Pilih permainanmu</h2><p>Mulai bermain dari koleksi game My Ainun.</p></div>
-      <div class="game-search-wrap"><span>⌕</span><input id="homeCariGame" type="search" placeholder="Cari nama game..." oninput="filterHomeGameList()"></div>
-    </div>
-    <div id="homeGameGrid" class="home-game-grid">
-    <a class="home-game-card" href="werewolf.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🐺</span>
-      <strong>my ainun werewolf</strong>
-      <small>werewolf game</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="game.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">📝</span>
-      <strong>game SAINS 1-10</strong>
-      <small>sains</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="/aritmatika.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🔢</span>
-      <strong>Runut Fokus</strong>
-      <small>memory</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="/imajinasi.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🎨</span>
-      <strong>Imajinasi Lucu</strong>
-      <small>what do you see</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="find.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">💚</span>
-      <strong>find the spot</strong>
-      <small>find the spot</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="drawinggame.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">✏️</span>
-      <strong>drawing game</strong>
-      <small>drawing</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="labiringame.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🧩</span>
-      <strong>labirin game</strong>
-      <small>labirin game</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="keyboard.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">⌨️</span>
-      <strong>game keyboard</strong>
-      <small>keyboard speed</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="color.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🎨</span>
-      <strong>game color</strong>
-      <small>looking the color</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="square.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🟦</span>
-      <strong>game square</strong>
-      <small>build the square</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="ainunfit.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🏃</span>
-      <strong>my ainun FIT</strong>
-      <small>fit</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="rock.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🏁</span>
-      <strong>ROCK PAPER</strong>
-      <small>rock paper championship</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="masak.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🍳</span>
-      <strong>game masak</strong>
-      <small>cooking</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="luck.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🍀</span>
-      <strong>luck test 50:50</strong>
-      <small>9 obstacles luck test</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="3dspacial.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🧠</span>
-      <strong>3D Spacial</strong>
-      <small>otak ruang 3D</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="direction.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🧭</span>
-      <strong>Direction Game</strong>
-      <small>tebak arah</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="myainuncard.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🔮</span>
-      <strong>My Ainun Card</strong>
-      <small>only game for entertaint not real</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="whoami.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🪞</span>
-      <strong>Game Who Am I</strong>
-      <small>Discover your inner pattern in 40 questions</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-
-    <a class="home-game-card" href="myainunstyle.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">💑</span>
-      <strong>My IDEAL COUPLE</strong>
-      <small>ideal type game</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="learnthai.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🇹🇭</span>
-      <strong>THAILAND LANGUAGE</strong>
-      <small>LEARN THAI</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="learnkorea.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🇰🇷</span>
-      <strong>KOREAN LANGUAGE</strong>
-      <small>LEARN KOREA</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="learnchinese.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🇨🇳</span>
-      <strong>学中文 - Learn Chinese</strong>
-      <small>LEARN CHINESE</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="myainunmart.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🛒</span>
-      <strong>myAinun Mart</strong>
-      <small>LEARN LANGUAGES</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="guessword.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🎯</span>
-      <strong>myAinun Guess Word</strong>
-      <small>Guess Word</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="maybe.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🔮</span>
-      <strong>myAinun</strong>
-      <small>Maybe GAME</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="chess.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">♟️</span>
-      <strong>myAinun CHESS</strong>
-      <small>CHESS GAME</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="go.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">⚫</span>
-      <strong>myAinun GO</strong>
-      <small>Ainun GO GAME</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="bowling.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🎳</span>
-      <strong>myAinun Bowling</strong>
-      <small>bowling GAME</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="myainunwyll.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">💑</span>
-      <strong>WHATS YOUR LL</strong>
-      <small>LOVE LANGUAGE</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="cc.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🃏</span>
-      <strong>My Ainun COUPLE CARDS</strong>
-      <small>QUESTION FOR COUPLE</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    <a class="home-game-card" href="com.html" style="display:block;text-decoration:none;color:inherit">
-      <span class="home-game-icon">🃏</span>
-      <strong>My Ainun COMPATIBLE COUPLE</strong>
-      <small>ARE WE MATCH</small>
-      <span class="home-game-arrow">↗</span>
-    </a>
-    </div>
-    <p id="homeGameEmpty" class="home-game-empty" style="display:none">Game tidak ditemukan. Coba kata kunci lain.</p>
-  </section>
+  <section class="game-hero"><div class="game-hero-copy"><span class="game-eyebrow">MY AINUN GAME</span><h1>Play. Explore. <span>Have Fun.</span></h1><div class="game-hero-actions"><button class="game-primary-btn" onclick="document.getElementById('homeGameGrid').scrollIntoView({behavior:'smooth'})">🎮 Jelajahi Game</button><span class="game-total"><strong id="homeJumlahGame">34</strong> game tersedia</span></div></div><div class="game-hero-art" aria-hidden="true"><div class="game-orb orb-one">🎮</div><div class="game-orb orb-two">🧩</div><div class="game-orb orb-three">🏆</div><div class="game-console">MY<br><b>AINUN</b><small>GAME</small></div></div></section>
+  <section class="game-library"><div class="game-section-heading"><div><span class="game-eyebrow">GAME LIBRARY</span><h2>Pilih permainanmu</h2><p>Mulai bermain dari koleksi game My Ainun.</p></div><div class="game-search-wrap"><span>⌕</span><input id="homeCariGame" type="search" placeholder="Cari nama game..." oninput="filterHomeGameList()"></div></div>
+  <div id="homeGameGrid" class="home-game-grid"></div>
+  <p id="homeGameEmpty" class="home-game-empty" style="display:none">Game tidak ditemukan. Coba kata kunci lain.</p></section>
   <section class="game-bottom-note"><span>✨</span><div><b>Selamat bermain!</b><p>Pilih game di atas dan nikmati waktu bermainmu di My Ainun.</p></div></section>
 </div>
 
-<div id="popupGame" style="display:none; position:fixed; inset:0; background:#E8F0F4; z-index:100000; overflow-y:auto; padding:0;">
-  <div style="background:#fff; padding:15px; border-bottom:3px solid #000; position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center;">
-    <b>🎮 Pilih Game - <span id="jumlahGame">0</span> Game</b>
-    <button onclick="tutupGame()" style="border:none;background:#000;color:#fff;border-radius:50%;width:35px;height:35px;font-weight:900;cursor:pointer">X</button>
-  </div>
-  <div style="padding:15px;">
-    <div style="display:flex; gap:10px;">
-      <input id="cariGameInput" class="input" placeholder="Cari game..." style="margin:0" onkeydown="if(event.key==='Enter') filterGameList()">
-      <button class="btn" onclick="filterGameList()">CARI</button>
-    </div>
-  </div>
-  <div id="gridGameList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap:12px; padding:15px;"></div>
-</div>
+<div id="popupGame" style="display:none; position:fixed; inset:0; background:#E8F0F4; z-index:100000; overflow-y:auto; padding:0;"><div style="background:#fff; padding:15px; border-bottom:3px solid #000; position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center;"><b>🎮 Pilih Game - <span id="jumlahGame">0</span> Game</b><button onclick="tutupGame()" style="border:none;background:#000;color:#fff;border-radius:50%;width:35px;height:35px;font-weight:900;cursor:pointer">X</button></div><div style="padding:15px;"><div style="display:flex; gap:10px;"><input id="cariGameInput" class="input" placeholder="Cari game..." style="margin:0" onkeydown="if(event.key==='Enter') filterGameList()"><button class="btn" onclick="filterGameList()">CARI</button></div></div><div id="gridGameList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap:12px; padding:15px;"></div></div>
 
-<div id="groupsPage" class="container" style="display:none">
-  <h2>👥 GRUP AINUN - 5 GRUP</h2>
-  <style>
-   .grup-tabs-mendatar{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .grup-tabs-mendatar::-webkit-scrollbar{display:none}
-  .grup-tab-hp{min-width:155px;flex:0 0 155px;padding:14px;border-radius:16px;border:2px solid var(--border);background:#fff;cursor:pointer;transition:0.1s}
-  /* INI YANG BIKIN TETEP PUTIH - GAK ADA PERUBAHAN WARNA PAS KLIK */
-  .grup-tab-hp.aktif{border-color:var(--border);background:#fff;transform:none;box-shadow:none}
-  .grup-konten-bawah{margin-top:15px}
-  </style>
-  <div class="grup-tabs-mendatar" id="listGroups"></div>
-  <div class="grup-konten-bawah">
-    <div id="groupHeader" class="card" style="display:none"></div>
-    <div id="groupPostForm" class="card" style="display:none; border:2px solid var(--accent)">
-      <h4>📝 Posting di <span id="namaGrupAktif">Grup</span></h4>
-      <textarea id="grupIsi" class="input" rows="3" placeholder="Tulis sesuatu..."></textarea>
-      <input type="file" id="grupGambar" accept="image/*" class="input" onchange="previewGrupGambar(event)">
-      <img id="previewGrupImg" style="width:100%;max-height:220px;border-radius:10px;display:none;margin-top:10px">
-      <input id="grupYoutube" class="input" placeholder="Link YouTube opsional">
-      <button class="btn" style="width:100%" onclick="kirimPostGrup()">🚀 POST KE GRUP</button>
-    </div>
-    <div id="daftarPostGrup"></div>
-  </div>
-</div>
+<div id="groupsPage" class="container" style="display:none"><h2>👥 GRUP AINUN - 5 GRUP</h2><style>.grup-tabs-mendatar{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.grup-tabs-mendatar::-webkit-scrollbar{display:none}.grup-tab-hp{min-width:155px;flex:0 0 155px;padding:14px;border-radius:16px;border:2px solid var(--border);background:#fff;cursor:pointer;transition:0.1s}.grup-tab-hp.aktif{border-color:var(--border);background:#fff;transform:none;box-shadow:none}.grup-konten-bawah{margin-top:15px}</style><div class="grup-tabs-mendatar" id="listGroups"></div><div class="grup-konten-bawah"><div id="groupHeader" class="card" style="display:none"></div><div id="groupPostForm" class="card" style="display:none; border:2px solid var(--accent)"><h4>📝 Posting di <span id="namaGrupAktif">Grup</span></h4><textarea id="grupIsi" class="input" rows="3" placeholder="Tulis sesuatu..."></textarea><input type="file" id="grupGambar" accept="image/*" class="input" onchange="previewGrupGambar(event)"><img id="previewGrupImg" style="width:100%;max-height:220px;border-radius:10px;display:none;margin-top:10px"><input id="grupYoutube" class="input" placeholder="Link YouTube opsional"><button class="btn" style="width:100%" onclick="kirimPostGrup()">🚀 POST KE GRUP</button></div><div id="daftarPostGrup"></div></div></div>
 
-<div id="feedPage" class="container" style="display:none">
-  <h2>📜 FEED AINUN</h2>
+<div id="feedPage" class="container" style="display:none"><h2>📜 FEED AINUN</h2><div class="card" style="border:2px solid var(--accent)"><div style="display:flex; gap:10px; align-items:center; margin-bottom:10px"><img id="feedFoto" src="https://ui-avatars.com/api/?name=User" style="width:45px;height:45px;border-radius:50%"><b id="feedNama">Login dulu</b><select id="feedVisibilitas" class="input" style="width:auto; margin-left:auto; margin-top:0"><option value="public">🌍 Umum</option><option value="teman">👥 Teman</option><option value="privat">🔒 Privat</option></select></div><textarea id="feedIsi" class="input" rows="3" placeholder="Apa yang kamu pikirkan hari ini?"></textarea><input type="file" id="inputGambarFeed" accept="image/*" class="input" onchange="previewFeed(event)"><img id="previewFeedImg" style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; display:none; margin-top:10px"><p id="namaFileFeed" style="font-size:12px; color:gray"></p><button id="btnKirimFeed" class="btn" style="width:100%" onclick="kirimFeed()">🚀 POSTING KE FEED</button></div><div class="card" style="display:flex; gap:10px; flex-wrap:wrap"><button class="btn btn-sm active" onclick="loadFeed('semua', this)">Semua</button><button class="btn btn-sm" onclick="loadFeed('public', this)">🌍 Umum</button><button class="btn btn-sm" onclick="loadFeed('teman', this)">👥 Teman</button><button class="btn btn-sm" onclick="loadFeed('privat', this)">🔒 Punya Ku</button></div><div id="daftarFeed" class="grid" style="grid-template-columns:1fr; gap:15px"></div></div>
 
-  <div class="card" style="border:2px solid var(--accent)">
-    <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px">
-      <img id="feedFoto" src="https://ui-avatars.com/api/?name=User" style="width:45px;height:45px;border-radius:50%">
-      <b id="feedNama">Login dulu</b>
-      <select id="feedVisibilitas" class="input" style="width:auto; margin-left:auto; margin-top:0">
-        <option value="public">🌍 Umum</option>
-        <option value="teman">👥 Teman</option>
-        <option value="privat">🔒 Privat</option>
-      </select>
-    </div>
-    <textarea id="feedIsi" class="input" rows="3" placeholder="Apa yang kamu pikirkan hari ini?"></textarea>
-    <input type="file" id="inputGambarFeed" accept="image/*" class="input" onchange="previewFeed(event)">
-    <img id="previewFeedImg" style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; display:none; margin-top:10px">
-    <p id="namaFileFeed" style="font-size:12px; color:gray"></p>
-   <button id="btnKirimFeed" class="btn" style="width:100%" onclick="kirimFeed()">🚀 POSTING KE FEED</button>
-    </div> 
+<div id="videosPage" class="container" style="display:none"><h2>📹 VIDEO</h2><button class="btn" onclick="openModal('uploadVideo')">+ TAMBAH VIDEO</button><div class="card"><div style="display:flex; gap:10px; margin-bottom:15px"><input class="input" id="cariVideoInput" placeholder="Cari judul atau nama orang..." style="margin:0" onkeydown="if(event.key==='Enter') cariVideo()"><button class="btn" onclick="cariVideo()">CARI</button></div></div><div id="daftarVideo" class="grid"></div></div>
 
-  <div class="card" style="display:flex; gap:10px; flex-wrap:wrap">
-    <button class="btn btn-sm active" onclick="loadFeed('semua', this)">Semua</button>
-    <button class="btn btn-sm" onclick="loadFeed('public', this)">🌍 Umum</button>
-    <button class="btn btn-sm" onclick="loadFeed('teman', this)">👥 Teman</button>
-    <button class="btn btn-sm" onclick="loadFeed('privat', this)">🔒 Punya Ku</button>
-  </div>
+<div id="videoReelModal"><div class="reel-header"><button onclick="tutupReel()" style="background:#222;border:none;color:#fff;padding:8px 16px;border-radius:20px;font-weight:bold">✕ TUTUP</button><div id="reelInfo" style="font-size:12px;text-align:right;color:#fff;line-height:1.3"></div></div><div class="reel-stage" id="reelContainer"><div class="reel-video-box"><iframe id="reelIframe" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe><div id="reelSwipeArea" style="position:absolute;inset:0"></div></div></div><div class="reel-footer"><button onclick="prevReel()">⬆️ PREV</button><button onclick="nextReel()">NEXT ⬇️</button></div></div>
 
-  <div id="daftarFeed" class="grid" style="grid-template-columns:1fr; gap:15px"></div>
-</div>
-<div id="videosPage" class="container" style="display:none">
-  <h2>📹 VIDEO</h2>
-  <button class="btn" onclick="openModal('uploadVideo')">+ TAMBAH VIDEO</button>
-  <div class="card">
-    <div style="display:flex; gap:10px; margin-bottom:15px">
-      <input class="input" id="cariVideoInput" placeholder="Cari judul atau nama orang..." style="margin:0" onkeydown="if(event.key==='Enter') cariVideo()">
-      <button class="btn" onclick="cariVideo()">CARI</button>
-    </div>
-  </div>
-  <div id="daftarVideo" class="grid"></div>
-</div>
+<div id="friendsPage" class="container" style="display:none"><h2>👥 TEMAN & PERMINTAAN</h2><div class="card"><h3>📩 Permintaan Pertemanan</h3><div id="daftarPermintaan"></div></div><div class="card"><h3>👥 Daftar Teman</h3><div style="display:flex; gap:10px; margin-bottom:15px"><input class="input" id="cariTemanInput" placeholder="Cari nama teman..." style="margin:0" onkeydown="if(event.key==='Enter') cariTeman()"><button class="btn" onclick="cariTeman()">CARI</button></div><div id="daftarTeman" class="grid"></div></div></div>
 
-<!-- MODAL REEL VIDEO TIKTOK STYLE -->
-<div id="videoReelModal">
-  <div class="reel-header">
-    <button onclick="tutupReel()" style="background:#222;border:none;color:#fff;padding:8px 16px;border-radius:20px;font-weight:bold">✕ TUTUP</button>
-    <div id="reelInfo" style="font-size:12px;text-align:right;color:#fff;line-height:1.3"></div>
-  </div>
+<div id="chatPage" class="container" style="display:none"><h2>💬 PESAN</h2><style>.chat-layout{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}#daftarChat{background:var(--card);padding:15px;border-radius:15px;border:2px solid var(--border)}#listChatTeman{height:430px;overflow-y:auto;margin-top:10px}#boxChat{height:500px;display:flex;flex-direction:column;background:var(--card);padding:15px;border-radius:15px;border:2px solid var(--border)}@media(max-width:800px){.chat-layout{grid-template-columns:1fr!important}#daftarChat{order:1;height:auto!important}#listChatTeman{height:auto!important;max-height:150px;display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}#listChatTeman .chat-item{flex:0 0 110px;min-width:110px;flex-direction:column;text-align:center;border:2px solid var(--border);border-radius:12px;padding:10px;justify-content:center}#boxChat{order:2;height:68vh!important}}</style><div class="chat-layout"><div id="daftarChat"><h3 style="margin:0">Daftar Chat</h3><div id="listChatTeman"><p>Loading...</p></div></div><div id="boxChat"><div id="chatHeader" style="border-bottom:2px solid var(--border);padding-bottom:10px;margin-bottom:10px;font-weight:bold">Pilih teman untuk chat</div><div id="isiChat" style="flex:1;overflow-y:auto;border:2px solid var(--border);padding:10px;margin-bottom:10px;border-radius:10px;background:#E5DDD5"></div><div style="display:flex;gap:10px"><input class="input" id="inputPesan" placeholder="Ketik pesan..." style="margin:0" onkeydown="if(event.key==='Enter') kirimPesan()"><button class="btn" onclick="kirimPesan()">KIRIM</button></div></div></div></div>
 
-  <div class="reel-stage" id="reelContainer">
-    <div class="reel-video-box">
-      <iframe id="reelIframe" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-      <div id="reelSwipeArea" style="position:absolute;inset:0"></div>
-    </div>
-  </div>
+<div id="myProfilePage" class="container" style="display:none"><div class="profil-header"><img id="myCover" src="default-cover.jpg" class="profil-cover" style="background: linear-gradient(90deg, #4A7C8A, #3E6A77);"><button class="btn btn-sm" style="position:absolute; right:20px; margin-top:-50px" onclick="document.getElementById('uploadCover').click()">📷 Ganti Cover</button><input type="file" id="uploadCover" style="display:none" accept="image/*"><div class="profil-info"><img id="myFoto" src="https://ui-avatars.com/api/?name=User" class="profil-foto" onclick="document.getElementById('uploadFoto').click()"><input type="file" id="uploadFoto" style="display:none" accept="image/*"><div><h2 id="myNama">Nama Kamu</h2><p style="color:gray">📍 Status: <span style="color:#27AE60; font-weight:bold">Aktif</span></p></div><button class="btn btn-sm" style="margin-left:auto" onclick="openModal('editProfile')">✏️ EDIT PROFIL</button></div><div class="profil-detail"><div class="profil-detail-item"><b>📅 Tanggal Lahir:</b> <span id="myTgl">-</span></div><div class="profil-detail-item"><b>🎓 Sekolah/Kampus:</b> <span id="mySekolah">-</span></div><div class="profil-detail-item"><b>🛠️ Skill:</b> <span id="mySkill">-</span></div><div class="profil-detail-item"><b>📝 Bio:</b> <span id="myBio">-</span></div><div class="profil-detail-item"><b>📺 Youtube:</b> <span id="myYoutube">-</span></div><div class="profil-detail-item"><b>👥 Teman:</b> <span id="myJumlahTeman">0 Teman</span></div></div></div><div class="card"><h3>👥 Teman (<span id="myJumlahTeman2">0</span>)</h3><div id="daftarTemanProfil" class="teman-grid"><p>Belum ada teman</p></div></div></div>
 
-  <div class="reel-footer">
-    <button onclick="prevReel()">⬆️ PREV</button>
-    <button onclick="nextReel()">NEXT ⬇️</button>
-  </div>
-</div>
+<div id="beliTiketPage" class="container" style="display:none !important"><h2>🎟️ PAKET AKSES VC MY AINUN</h2><p style="color:gray;margin-bottom:20px">Paket akses bisa dipakai buat menukar 1 sesi VC dengan penyedia jasa. Setelah sesi selesai, penyedia jasa mendapat Poin Katalog dari My Ainun.</p><div class="grid"><div class="card" style="text-align:center"><div style="font-size:40px">🎟️</div><h3>Paket Akses 20rb</h3><p style="color:gray">Untuk 1 sesi VC senilai <b>Rp20.000</b></p><h2 style="color:var(--accent)">Rp22.500</h2><p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p><button class="btn" style="width:100%" onclick="beliTiket(20000,22500)">BELI PAKET</button></div><div class="card" style="text-align:center;border-color:var(--accent)"><div style="background:var(--accent);color:#fff;display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold">PALING LARIS</div><div style="font-size:40px">🎟️</div><h3>Paket Akses 50rb</h3><p style="color:gray">Untuk sesi VC senilai <b>Rp50.000</b></p><h2 style="color:var(--accent)">Rp52.500</h2><p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p><button class="btn" style="width:100%" onclick="beliTiket(50000,52500)">BELI PAKET</button></div><div class="card" style="text-align:center"><div style="font-size:40px">🎟️</div><h3>Paket Akses 100rb</h3><p style="color:gray">Untuk sesi VC senilai <b>Rp100.000</b></p><h2 style="color:var(--accent)">Rp102.500</h2><p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p><button class="btn" style="width:100%" onclick="beliTiket(100000,102500)">BELI PAKET</button></div></div><div class="card" style="margin-top:20px"><h3>💡 Cara Pakai</h3><p style="font-size:14px;line-height:1.6">1. Beli Paket Akses di sini<br>2. Paket aktif di akun kamu sendiri<br>3. Pakai paket buat menukar akses sesi VC, misalnya guru Bahasa Thailand 30 menit = Paket 20rb<br>4. Setelah VC selesai, penyedia jasa mendapat Poin Katalog dari My Ainun dan bisa menukarnya di Katalog</p></div><div class="card" style="margin-top:15px;background:#fff8e6;border-color:#ffe0a3"><h3>ℹ️ Keterangan Penting</h3><p style="font-size:13px;line-height:1.6;color:#666">Paket Akses My Ainun <b>bukan uang elektronik</b>, <b>bukan saldo</b>, <b>bukan alat pembayaran</b>, dan <b>tidak dapat diuangkan</b>.<br><br>Paket hanya berfungsi sebagai <b>bukti akses pribadi</b> untuk menukar 1 sesi VC di My Ainun, terikat pada akun pembeli, <b>tidak dapat dipindah tangan</b>, <b>tidak dapat di-transfer</b> ke pengguna lain, dan tidak berlaku di luar My Ainun.<br><br>Poin Katalog yang diterima penyedia jasa juga <b>bukan uang</b>, tidak dapat diuangkan, tidak dapat dipindah tangan, dan hanya dapat ditukar dengan hadiah yang tersedia di Katalog My Ainun.</p></div></div>
 
+<div id="postJobPage" class="container" style="display:none !important"><h2>💼 POST JOB</h2><p style="color:gray;margin-bottom:20px">Posting lowongan VC kamu. Orang lain bisa lihat, melamar, dan VC sama kamu di Menu 3.</p><div class="card" style="border:2px solid var(--accent)"><h3>📝 Buat Lowongan Baru</h3><input class="input" id="jobNama" placeholder="Nama job, contoh: Cari Guru Les Bahasa Thailand"><input class="input" id="jobDurasi" type="number" placeholder="Durasi per sesi (menit), contoh: 30"><select class="input" id="jobReward"><option value="20000">Nilai sesi: Rp20.000 - Paket Akses 20rb</option><option value="50000">Nilai sesi: Rp50.000 - Paket Akses 50rb</option><option value="100000">Nilai sesi: Rp100.000 - Paket Akses 100rb</option></select><textarea class="input" id="jobDeskripsi" rows="4" placeholder="Deskripsi job, contoh: Cari guru Thailand buat ngobrol santai 30 menit, fokus percakapan sehari-hari..."></textarea><label style="font-size:13px;font-weight:bold">Upload Banner Lowongan (opsional)</label><input type="file" id="jobGambar" accept="image/*" class="input" onchange="previewJob(event)"><img id="previewJobImg" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px;display:none;margin-top:10px"><p id="namaFileJob2" style="font-size:12px;color:gray"></p><button class="btn" style="width:100%" id="btnPostJob" onclick="postJob()">🚀 POSTING JOB</button><p style="font-size:12px;color:gray;text-align:center;margin-top:8px">Setelah VC selesai, kamu akan mendapat Poin Katalog dari My Ainun sesuai nilai sesi.</p></div><h3 style="margin:25px 0 15px">📋 Job yang Kamu Posting</h3><div id="daftarJobSaya" class="grid"><p class="card">Belum ada job. Posting pertama kamu akan muncul di sini.</p></div></div>
 
-<div id="friendsPage" class="container" style="display:none">
-  <h2>👥 TEMAN & PERMINTAAN</h2>
-  <div class="card"><h3>📩 Permintaan Pertemanan</h3><div id="daftarPermintaan"></div></div>
-  <div class="card">
-  <h3>👥 Daftar Teman</h3>
-  <div style="display:flex; gap:10px; margin-bottom:15px">
-    <input class="input" id="cariTemanInput" placeholder="Cari nama teman..." style="margin:0" onkeydown="if(event.key==='Enter') cariTeman()">
-    <button class="btn" onclick="cariTeman()">CARI</button>
-  </div>
-  <div id="daftarTeman" class="grid"></div>
-</div>
-</div>
+<div id="lihatJobPage" class="container" style="display:none !important"><h2>🔍 LOWONGAN KERJA VC</h2><p style="color:gray;margin-bottom:20px">Lihat iklan lowongan, lamar, lalu VC. Setelah VC selesai, penyedia jasa mendapat Poin Katalog dari My Ainun.</p><div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap"><input class="input" id="cariJobInput" placeholder="Cari job, contoh: guru Thailand..." style="flex:1;margin:0"><button class="btn" onclick="loadSemuaJob()">CARI</button></div><div id="daftarSemuaJob" class="grid"><p class="card">⏳ Memuat lowongan...</p></div><h3 style="margin:30px 0 15px">📩 Lamaran Masuk (buat pemilik job)</h3><div id="daftarLamaranMasuk" class="grid"><p class="card">Belum ada lamaran masuk.</p></div><h3 style="margin:30px 0 15px">📤 Lamaran Saya</h3><div id="daftarLamaranSaya" class="grid"><p class="card">Kamu belum melamar job apapun.</p></div></div>
 
-<div id="chatPage" class="container" style="display:none">
-  <h2>💬 PESAN</h2>
-  <style>
-    .chat-layout{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
-    #daftarChat{background:var(--card);padding:15px;border-radius:15px;border:2px solid var(--border);}
-    #listChatTeman{height:430px;overflow-y:auto;margin-top:10px}
-    #boxChat{height:500px;display:flex;flex-direction:column;background:var(--card);padding:15px;border-radius:15px;border:2px solid var(--border);}
-    @media(max-width:800px){
-      .chat-layout{grid-template-columns:1fr!important}
-      #daftarChat{order:1;height:auto!important}
-      #listChatTeman{height:auto!important;max-height:150px;display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
-      #listChatTeman .chat-item{flex:0 0 110px;min-width:110px;flex-direction:column;text-align:center;border:2px solid var(--border);border-radius:12px;padding:10px;justify-content:center}
-      #boxChat{order:2;height:68vh!important}
-    }
-  </style>
-  <div class="chat-layout">
-    <div id="daftarChat">
-      <h3 style="margin:0">Daftar Chat</h3>
-      <div id="listChatTeman"><p>Loading...</p></div>
-    </div>
-    <div id="boxChat">
-      <div id="chatHeader" style="border-bottom:2px solid var(--border);padding-bottom:10px;margin-bottom:10px;font-weight:bold">Pilih teman untuk chat</div>
-      <div id="isiChat" style="flex:1;overflow-y:auto;border:2px solid var(--border);padding:10px;margin-bottom:10px;border-radius:10px;background:#E5DDD5"></div>
-      <div style="display:flex;gap:10px">
-        <input class="input" id="inputPesan" placeholder="Ketik pesan..." style="margin:0" onkeydown="if(event.key==='Enter') kirimPesan()">
-        <button class="btn" onclick="kirimPesan()">KIRIM</button>
-      </div>
-    </div>
-  </div>
-</div>
-<div id="myProfilePage" class="container" style="display:none">
-  <div class="profil-header">
-   <img id="myCover" src="default-cover.jpg" class="profil-cover" style="background: linear-gradient(90deg, #4A7C8A, #3E6A77);">
-    <button class="btn btn-sm" style="position:absolute; right:20px; margin-top:-50px" onclick="document.getElementById('uploadCover').click()">📷 Ganti Cover</button>
-    <input type="file" id="uploadCover" style="display:none" accept="image/*">
-    <div class="profil-info">
-      <img id="myFoto" src="https://ui-avatars.com/api/?name=User" class="profil-foto" onclick="document.getElementById('uploadFoto').click()">
-      <input type="file" id="uploadFoto" style="display:none" accept="image/*">
-      <div><h2 id="myNama">Nama Kamu</h2><p style="color:gray">📍 Status: <span style="color:#27AE60; font-weight:bold">Aktif</span></p></div>
-      <button class="btn btn-sm" style="margin-left:auto" onclick="openModal('editProfile')">✏️ EDIT PROFIL</button>
-    </div>
-    <div class="profil-detail">
-      <div class="profil-detail-item"><b>📅 Tanggal Lahir:</b> <span id="myTgl">-</span></div>
-      <div class="profil-detail-item"><b>🎓 Sekolah/Kampus:</b> <span id="mySekolah">-</span></div>
-      <div class="profil-detail-item"><b>🛠️ Skill:</b> <span id="mySkill">-</span></div>
-      <div class="profil-detail-item"><b>📝 Bio:</b> <span id="myBio">-</span></div>
-      <div class="profil-detail-item"><b>📺 Youtube:</b> <span id="myYoutube">-</span></div>
-      <div class="profil-detail-item"><b>👥 Teman:</b> <span id="myJumlahTeman">0 Teman</span></div>
-    </div>
-  </div>
-  <div class="card"><h3>👥 Teman (<span id="myJumlahTeman2">0</span>)</h3><div id="daftarTemanProfil" class="teman-grid"><p>Belum ada teman</p></div></div>
-  <div class="card">
+<div class="modal" id="ratingModal"><div class="modal-content" style="text-align:center"><h2>⭐ Kasih Rating</h2><div id="bintangRating" style="font-size:35px;cursor:pointer;margin:15px 0"><span onclick="pilihBintang(1)">☆</span><span onclick="pilihBintang(2)">☆</span><span onclick="pilihBintang(3)">☆</span><span onclick="pilihBintang(4)">☆</span><span onclick="pilihBintang(5)">☆</span></div><textarea class="input" id="ratingKomentar" rows="3" placeholder="Komentar kamu (opsional)..."></textarea><button class="btn" style="width:100%" onclick="kirimRating()">KIRIM RATING</button><button class="btn btn-batal" style="width:100%" onclick="closeModal('ratingModal')">BATAL</button></div></div>
 
-</div>
-</div>
+<div id="katalogPage" class="container" style="display:none !important"><h2>🎁 KATALOG MY AINUN</h2><p style="color:gray;margin-bottom:15px">Tukar Poin Katalog kamu dengan hadiah yang tersedia. Poin didapat setelah VC selesai.</p><div class="card" style="text-align:center;background:linear-gradient(135deg,#7465f1,#5142cf);color:#fff;border:none"><p style="margin:0;font-size:14px;opacity:.9">Poin Katalog Kamu</p><h2 id="poinSaya" style="color:#fff;margin:5px 0;font-size:32px">0</h2><p style="font-size:12px;opacity:.8;margin:0">1 poin = Rp1.000 nilai sesi</p></div><div style="display:flex;gap:10px;margin:20px 0;flex-wrap:wrap"><input class="input" id="cariKatalogInput" placeholder="Cari barang, contoh: mie, beras..." style="flex:1;margin:0"><button class="btn" onclick="loadKatalog()">CARI</button></div><div id="daftarKatalog" class="grid"><p class="card">⏳ Memuat katalog...</p></div><h3 style="margin:30px 0 15px">📦 Penukaran Saya</h3><div id="daftarPenukaranSaya" class="grid"><p class="card">Belum ada penukaran.</p></div><div class="card" style="margin-top:20px;background:#fff8e6;border-color:#ffe0a3"><h3>ℹ️ Keterangan</h3><p style="font-size:13px;line-height:1.6;color:#666">Poin Katalog <b>bukan uang</b>, <b>bukan saldo</b>, dan <b>tidak dapat diuangkan</b>.<br>Poin hanya dapat ditukar dengan hadiah yang tersedia di Katalog My Ainun.<br><b>Biaya ongkir ditanggung oleh penukar</b> dan dibayar langsung ke kurir / admin saat pengiriman.</p></div></div>
 
-<div id="beliTiketPage" class="container" style="display:none">
-  <h2>🎟️ PAKET AKSES VC MY AINUN</h2>
-  <p style="color:gray;margin-bottom:20px">Paket akses bisa dipakai buat menukar 1 sesi VC dengan penyedia jasa. Setelah sesi selesai, penyedia jasa mendapat Poin Katalog dari My Ainun.</p>
-
-  <div class="grid">
-    <div class="card" style="text-align:center">
-      <div style="font-size:40px">🎟️</div>
-      <h3>Paket Akses 20rb</h3>
-      <p style="color:gray">Untuk 1 sesi VC senilai <b>Rp20.000</b></p>
-      <h2 style="color:var(--accent)">Rp22.500</h2>
-      <p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p>
-      <button class="btn" style="width:100%" onclick="beliTiket(20000,22500)">BELI PAKET</button>
-    </div>
-
-    <div class="card" style="text-align:center;border-color:var(--accent)">
-      <div style="background:var(--accent);color:#fff;display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold">PALING LARIS</div>
-      <div style="font-size:40px">🎟️</div>
-      <h3>Paket Akses 50rb</h3>
-      <p style="color:gray">Untuk sesi VC senilai <b>Rp50.000</b></p>
-      <h2 style="color:var(--accent)">Rp52.500</h2>
-      <p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p>
-      <button class="btn" style="width:100%" onclick="beliTiket(50000,52500)">BELI PAKET</button>
-    </div>
-
-    <div class="card" style="text-align:center">
-      <div style="font-size:40px">🎟️</div>
-      <h3>Paket Akses 100rb</h3>
-      <p style="color:gray">Untuk sesi VC senilai <b>Rp100.000</b></p>
-      <h2 style="color:var(--accent)">Rp102.500</h2>
-      <p style="font-size:12px;color:gray">Biaya layanan Rp2.500</p>
-      <button class="btn" style="width:100%" onclick="beliTiket(100000,102500)">BELI PAKET</button>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:20px">
-    <h3>💡 Cara Pakai</h3>
-    <p style="font-size:14px;line-height:1.6">1. Beli Paket Akses di sini<br>2. Paket aktif di akun kamu sendiri<br>3. Pakai paket buat menukar akses sesi VC, misalnya guru Bahasa Thailand 30 menit = Paket 20rb<br>4. Setelah VC selesai, penyedia jasa mendapat Poin Katalog dari My Ainun dan bisa menukarnya di Katalog</p>
-  </div>
-
-  <div class="card" style="margin-top:15px;background:#fff8e6;border-color:#ffe0a3">
-    <h3>ℹ️ Keterangan Penting</h3>
-    <p style="font-size:13px;line-height:1.6;color:#666">
-      Paket Akses My Ainun <b>bukan uang elektronik</b>, <b>bukan saldo</b>, <b>bukan alat pembayaran</b>, dan <b>tidak dapat diuangkan</b>.<br><br>
-      Paket hanya berfungsi sebagai <b>bukti akses pribadi</b> untuk menukar 1 sesi VC di My Ainun, terikat pada akun pembeli, <b>tidak dapat dipindah tangan</b>, <b>tidak dapat di-transfer</b> ke pengguna lain, dan tidak berlaku di luar My Ainun.<br><br>
-      Poin Katalog yang diterima penyedia jasa juga <b>bukan uang</b>, tidak dapat diuangkan, tidak dapat dipindah tangan, dan hanya dapat ditukar dengan hadiah yang tersedia di Katalog My Ainun.
-    </p>
-  </div>
-</div>
-
-
-<div id="postJobPage" class="container" style="display:none">
-  <h2>💼 POST JOB</h2>
-  <p style="color:gray;margin-bottom:20px">Posting lowongan VC kamu. Orang lain bisa lihat, melamar, dan VC sama kamu di Menu 3.</p>
-
-  <div class="card" style="border:2px solid var(--accent)">
-    <h3>📝 Buat Lowongan Baru</h3>
-    <input class="input" id="jobNama" placeholder="Nama job, contoh: Cari Guru Les Bahasa Thailand">
-    <input class="input" id="jobDurasi" type="number" placeholder="Durasi per sesi (menit), contoh: 30">
-    
-    <select class="input" id="jobReward">
-      <option value="20000">Nilai sesi: Rp20.000 - Paket Akses 20rb</option>
-      <option value="50000">Nilai sesi: Rp50.000 - Paket Akses 50rb</option>
-      <option value="100000">Nilai sesi: Rp100.000 - Paket Akses 100rb</option>
-    </select>
-
-    <textarea class="input" id="jobDeskripsi" rows="4" placeholder="Deskripsi job, contoh: Cari guru Thailand buat ngobrol santai 30 menit, fokus percakapan sehari-hari..."></textarea>
-
-    <label style="font-size:13px;font-weight:bold">Upload Banner Lowongan (opsional)</label>
-    <input type="file" id="jobGambar" accept="image/*" class="input" onchange="previewJob(event)">
-    <img id="previewJobImg" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px;display:none;margin-top:10px">
-    <p id="namaFileJob2" style="font-size:12px;color:gray"></p>
-
-    <button class="btn" style="width:100%" id="btnPostJob" onclick="postJob()">🚀 POSTING JOB</button>
-    <p style="font-size:12px;color:gray;text-align:center;margin-top:8px">Setelah VC selesai, kamu akan mendapat Poin Katalog dari My Ainun sesuai nilai sesi.</p>
-  </div>
-
-  <h3 style="margin:25px 0 15px">📋 Job yang Kamu Posting</h3>
-  <div id="daftarJobSaya" class="grid">
-    <p class="card">Belum ada job. Posting pertama kamu akan muncul di sini.</p>
-  </div>
-</div>
-
-<div id="lihatJobPage" class="container" style="display:none">
-  <h2>🔍 LOWONGAN KERJA VC</h2>
-  <p style="color:gray;margin-bottom:20px">Lihat iklan lowongan, lamar, lalu VC. Setelah VC selesai, penyedia jasa mendapat Poin Katalog dari My Ainun.</p>
-
-  <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
-    <input class="input" id="cariJobInput" placeholder="Cari job, contoh: guru Thailand..." style="flex:1;margin:0">
-    <button class="btn" onclick="loadSemuaJob()">CARI</button>
-  </div>
-
-  <div id="daftarSemuaJob" class="grid">
-    <p class="card">⏳ Memuat lowongan...</p>
-  </div>
-
-  <h3 style="margin:30px 0 15px">📩 Lamaran Masuk (buat pemilik job)</h3>
-  <div id="daftarLamaranMasuk" class="grid">
-    <p class="card">Belum ada lamaran masuk.</p>
-  </div>
-
-  <h3 style="margin:30px 0 15px">📤 Lamaran Saya</h3>
-  <div id="daftarLamaranSaya" class="grid">
-    <p class="card">Kamu belum melamar job apapun.</p>
-  </div>
-</div>
-
-<!-- MODAL RATING -->
-<div class="modal" id="ratingModal">
-  <div class="modal-content" style="text-align:center">
-    <h2>⭐ Kasih Rating</h2>
-    <p id="ratingUntuk" style="color:gray;font-size:14px"></p>
-    <div id="bintangRating" style="font-size:35px;cursor:pointer;margin:15px 0">
-      <span onclick="pilihBintang(1)">☆</span><span onclick="pilihBintang(2)">☆</span><span onclick="pilihBintang(3)">☆</span><span onclick="pilihBintang(4)">☆</span><span onclick="pilihBintang(5)">☆</span>
-    </div>
-    <textarea class="input" id="ratingKomentar" rows="3" placeholder="Komentar kamu (opsional)..."></textarea>
-    <button class="btn" style="width:100%" onclick="kirimRating()">KIRIM RATING</button>
-    <button class="btn btn-batal" style="width:100%" onclick="closeModal('ratingModal')">BATAL</button>
-  </div>
-</div>
-
-<div id="katalogPage" class="container" style="display:none">
-  <h2>🎁 KATALOG MY AINUN</h2>
-  <p style="color:gray;margin-bottom:15px">Tukar Poin Katalog kamu dengan hadiah yang tersedia. Poin didapat setelah VC selesai.</p>
-
-  <div class="card" style="text-align:center;background:linear-gradient(135deg,#7465f1,#5142cf);color:#fff;border:none">
-    <p style="margin:0;font-size:14px;opacity:.9">Poin Katalog Kamu</p>
-    <h2 id="poinSaya" style="color:#fff;margin:5px 0;font-size:32px">0</h2>
-    <p style="font-size:12px;opacity:.8;margin:0">1 poin = Rp1.000 nilai sesi</p>
-  </div>
-
-  <div style="display:flex;gap:10px;margin:20px 0;flex-wrap:wrap">
-    <input class="input" id="cariKatalogInput" placeholder="Cari barang, contoh: mie, beras..." style="flex:1;margin:0">
-    <button class="btn" onclick="loadKatalog()">CARI</button>
-  </div>
-
-  <div id="daftarKatalog" class="grid">
-    <p class="card">⏳ Memuat katalog...</p>
-  </div>
-
-  <h3 style="margin:30px 0 15px">📦 Penukaran Saya</h3>
-  <div id="daftarPenukaranSaya" class="grid">
-    <p class="card">Belum ada penukaran.</p>
-  </div>
-
-  <div class="card" style="margin-top:20px;background:#fff8e6;border-color:#ffe0a3">
-    <h3>ℹ️ Keterangan</h3>
-    <p style="font-size:13px;line-height:1.6;color:#666">
-      Poin Katalog <b>bukan uang</b>, <b>bukan saldo</b>, dan <b>tidak dapat diuangkan</b>.<br>
-      Poin hanya dapat ditukar dengan hadiah yang tersedia di Katalog My Ainun.<br>
-      <b>Biaya ongkir ditanggung oleh penukar</b> dan dibayar langsung ke kurir / admin saat pengiriman.
-    </p>
-  </div>
-</div>
-
-<div class="modal" id="login">
-  <div class="modal-content">
-    <h2>LOGIN</h2>
-    <input class="input" type="email" id="loginEmail" placeholder="Email">
-    <input class="input" type="password" id="loginPass" placeholder="Password">
-    <p style="text-align:right; font-size:13px; margin:-5px 0 10px 0">
-      <a href="#" onclick="lupaPassword()" style="color:var(--accent)">Lupa Password?</a>
-    </p>
-    <button class="btn" style="width:100%" onclick="loginUser()">MASUK</button>
-    <button class="btn btn-batal" onclick="closeModal('login')">TUTUP</button>
-  </div>
-</div>
-<div class="modal" id="daftar">
-  <div class="modal-content">
-    <h2>DAFTAR</h2>
-    <input class="input" type="text" id="daftarNama" placeholder="Nama">
-    <input class="input" type="email" id="daftarEmail" placeholder="Email">
-    <input class="input" type="password" id="daftarPass" placeholder="Password">
-    
-    <div style="text-align:left; margin:15px 0; font-size:13px">
-      <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:8px">
-        <input type="checkbox" id="setujuTOS"> 
-        <span>Saya setuju <a href="#" onclick="openModal('tos');return false" style="color:var(--accent); font-weight:bold">Syarat & Ketentuan</a></span>
-      </label>
-      <label style="display:flex; gap:8px; align-items:flex-start">
-        <input type="checkbox" id="setujuPrivasi"> 
-        <span>Saya setuju <a href="#" onclick="openModal('privasi');return false" style="color:var(--accent); font-weight:bold">Kebijakan Privasi</a></span>
-      </label>
-    </div>
-
-    <button class="btn" style="width:100%" onclick="daftarUser(event)">DAFTAR</button>
-    <button class="btn btn-batal" onclick="closeModal('daftar')">TUTUP</button>
-  </div>
-</div>
+<div class="modal" id="login"><div class="modal-content"><h2>LOGIN</h2><input class="input" type="email" id="loginEmail" placeholder="Email"><input class="input" type="password" id="loginPass" placeholder="Password"><p style="text-align:right; font-size:13px; margin:-5px 0 10px 0"><a href="#" onclick="lupaPassword()" style="color:var(--accent)">Lupa Password?</a></p><button class="btn" style="width:100%" onclick="loginUser()">MASUK</button><button class="btn btn-batal" onclick="closeModal('login')">TUTUP</button></div></div>
+<div class="modal" id="daftar"><div class="modal-content"><h2>DAFTAR</h2><input class="input" type="text" id="daftarNama" placeholder="Nama"><input class="input" type="email" id="daftarEmail" placeholder="Email"><input class="input" type="password" id="daftarPass" placeholder="Password"><div style="text-align:left; margin:15px 0; font-size:13px"><label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:8px"><input type="checkbox" id="setujuTOS"><span>Saya setuju <a href="#" onclick="openModal('tos');return false" style="color:var(--accent); font-weight:bold">Syarat & Ketentuan</a></span></label><label style="display:flex; gap:8px; align-items:flex-start"><input type="checkbox" id="setujuPrivasi"><span>Saya setuju <a href="#" onclick="openModal('privasi');return false" style="color:var(--accent); font-weight:bold">Kebijakan Privasi</a></span></label></div><button class="btn" style="width:100%" onclick="daftarUser(event)">DAFTAR</button><button class="btn btn-batal" onclick="closeModal('daftar')">TUTUP</button></div></div>
 <div class="modal" id="editProfile"><div class="modal-content"><h2>EDIT PROFIL</h2><input class="input" id="editNama" placeholder="Nama"><input class="input" id="editSkill" placeholder="Skill"><input class="input" id="editBio" placeholder="Bio"><input class="input" id="editNoWa" placeholder="No WA 628xxx"><input class="input" type="date" id="editTgl" placeholder="Tanggal Lahir"><input class="input" id="editSekolah" placeholder="Sekolah/Kampus"><input class="input" id="editYoutube" placeholder="Link Youtube"><button class="btn" style="width:100%" onclick="saveProfile(event)">SIMPAN</button><button class="btn btn-batal" onclick="closeModal('editProfile')">TUTUP</button></div></div>
 <div class="modal" id="cs"><div class="modal-content"><h2>💬 CUSTOMER SERVICE</h2><p>Butuh bantuan? Chat admin Ainun</p><a href="https://wa.me/62812xxxx" target="_blank" class="btn" style="width:100%;background:#25D366">CHAT WA ADMIN</a><button class="btn btn-batal" onclick="closeModal('cs')">TUTUP</button></div></div>
-<div class="modal" id="uploadVideo">
-  <div class="modal-content">
-    <h2>TAMBAH VIDEO</h2>
-    <input class="input" id="judulVideo" placeholder="Judul Video">
-    <input class="input" id="linkVideo" placeholder="Paste Link Youtube / Shorts">
-    <p style="font-size:12px;color:gray">Contoh: https://youtube.com/watch?v=xxx atau https://youtube.com/shorts/xxx</p>
-    <button class="btn" onclick="simpanVideo()">SIMPAN</button>
-    <button class="btn btn-batal" onclick="closeModal('uploadVideo')">TUTUP</button>
-  </div>
-</div>
-</div>
-  
-</div>
+<div class="modal" id="uploadVideo"><div class="modal-content"><h2>TAMBAH VIDEO</h2><input class="input" id="judulVideo" placeholder="Judul Video"><input class="input" id="linkVideo" placeholder="Paste Link Youtube / Shorts"><p style="font-size:12px;color:gray">Contoh: https://youtube.com/watch?v=xxx atau https://youtube.com/shorts/xxx</p><button class="btn" onclick="simpanVideo()">SIMPAN</button><button class="btn btn-batal" onclick="closeModal('uploadVideo')">TUTUP</button></div></div>
 <footer>myainun.vercel.app 2026</footer>
-</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 
-// ===== INIT SUPABASE LANGSUNG =====
 const SUPABASE_URL = "https://chzommcglipcoughsfzd.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNoem9tbWNnbGlwY291Z2hzZnpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNzQ0NzQsImV4cCI6MjEwMzk1MDQ3NH0.KGdiVr3C2QKNZF2tV8_DOBqu6knAb0pUbigE3IZzB0w";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.supabaseClient = supabase;
 
 async function compressImage(file, maxSize = 800) {
   return new Promise((resolve, reject) => {
@@ -1045,53 +261,54 @@ async function compressImage(file, maxSize = 800) {
   });
 }
 
-// <-- TARUH DI SINI
 async function getSignedUrl(bucket, filePath, expires = 3600) {
   if (!filePath) return null;
   let path = filePath;
-  if (filePath.includes(bucket)) {
-    path = filePath.split(bucket + '/')[1];
-  }
+  if (filePath.includes(bucket)) path = filePath.split(bucket + '/')[1];
   const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, expires);
   if (error) { console.error(error); return null; }
   return data.signedUrl;
 }
 
-// CUMA 1X DI SINI
-
 let userLogin = null;
+window.userLogin = null;
 let convAktif = null;
 let lawanChatAktif = null;
 let channelRealtime = null;
 let channelNotifGlobal = null;
+let jumlahNotifChat = 0;
+let jumlahNotifTeman = 0;
+let saldoSekarang = 0;
+let saldoBerseri = 0;
+let fileFeed = null;
+let isPostingFeed = false;
 
 window.openModal = function(id){ document.getElementById(id).style.display = 'flex'; }
-
 window.closeModal = function(id){ document.getElementById(id).style.display = 'none'; }
 
-function updateBadgeChat(){ const badge = document.getElementById('badgeChat'); badge.style.display = jumlahNotifChat > 0? 'flex' : 'none'; badge.innerText = jumlahNotifChat; }
-function updateBadgeTeman(){ const badge = document.getElementById('badgeTeman'); badge.style.display = jumlahNotifTeman > 0? 'flex' : 'none'; badge.innerText = jumlahNotifTeman; }
+function updateBadgeChat(){ const badge = document.getElementById('badgeChat'); if(!badge) return; badge.style.display = jumlahNotifChat > 0 ? 'flex' : 'none'; badge.innerText = jumlahNotifChat; }
+function updateBadgeTeman(){ const badge = document.getElementById('badgeTeman'); if(!badge) return; badge.style.display = jumlahNotifTeman > 0 ? 'flex' : 'none'; badge.innerText = jumlahNotifTeman; }
 function resetNotifChat(){ jumlahNotifChat = 0; updateBadgeChat(); }
 
-window.kirimRequest = async function(id){ await supabase.from('friendships').insert({requester_id: userLogin.id, addressee_id: id}); alert("Request terkirim"); loadPenyedia(); }
-window.batalRequest = async function(id){ await supabase.from('friendships').delete().match({requester_id: userLogin.id, addressee_id: id}); loadPenyedia(); loadPermintaan(); }
+window.kirimRequest = async function(id){ await supabase.from('friendships').insert({requester_id: userLogin.id, addressee_id: id}); alert("Request terkirim"); }
+window.batalRequest = async function(id){ await supabase.from('friendships').delete().match({requester_id: userLogin.id, addressee_id: id}); loadPermintaan(); }
 window.terimaRequest = async function(id){ await supabase.from('friendships').update({status: 'accepted'}).match({requester_id: id, addressee_id: userLogin.id}); alert("Berhasil jadi teman"); loadPermintaan(); loadDaftarTeman(); loadMyProfile(); }
-window.batalTeman = async function(id){ await supabase.from('friendships').delete().or(`and(requester_id.eq.${userLogin.id},addressee_id.eq.${id}),and(requester_id.eq.${id},addressee_id.eq.${userLogin.id})`); alert("Sudah bukan teman"); loadDaftarTeman(); loadPenyedia(); loadMyProfile(); }
+window.batalTeman = async function(id){ await supabase.from('friendships').delete().or(`and(requester_id.eq.${userLogin.id},addressee_id.eq.${id}),and(requester_id.eq.${id},addressee_id.eq.${userLogin.id})`); alert("Sudah bukan teman"); loadDaftarTeman(); loadMyProfile(); }
 
 async function loadPermintaan(){
   if(!userLogin) return;
   const { data } = await supabase.from('friendships').select('*, requester:users!requester_id(*)').eq('addressee_id', userLogin.id).eq('status','pending');
-  jumlahNotifTeman = data? data.length : 0; updateBadgeTeman();
-  const container = document.getElementById('daftarPermintaan'); container.innerHTML = '';
+  jumlahNotifTeman = data ? data.length : 0; updateBadgeTeman();
+  const container = document.getElementById('daftarPermintaan'); if(!container) return; container.innerHTML = '';
   if(!data || data.length === 0) return container.innerHTML = '<p>Tidak ada permintaan</p>';
   data.forEach(f => { container.innerHTML += `<div class="permintaan-item"><div><img src="${f.requester.foto||'https://ui-avatars.com/api/?name='+f.requester.nama}" style="width:40px;height:40px;border-radius:50%;vertical-align:middle"> ${f.requester.nama}</div><div><button class="btn btn-sukses" onclick="terimaRequest('${f.requester.id}')">Terima</button> <button class="btn btn-batal" onclick="batalRequest('${f.requester.id}')">Tolak</button></div></div>` })
 }
 async function loadDaftarTeman(){
   if(!userLogin) return;
   const { data } = await supabase.from('friendships').select('*, requester:users!requester_id(id,nama,foto), addressee:users!addressee_id(id,nama,foto)').eq('status','accepted').or(`requester_id.eq.${userLogin.id},addressee_id.eq.${userLogin.id}`);
-  const container = document.getElementById('daftarTeman'); container.innerHTML = '';
+  const container = document.getElementById('daftarTeman'); if(!container) return; container.innerHTML = '';
   if(!data || data.length === 0){ container.innerHTML = '<p>Belum ada teman</p>'; return; }
-  data.forEach(f => { const lawan = f.requester_id === userLogin.id? f.addressee : f.requester; container.innerHTML += `<div class="card"><img src="${lawan.foto||'https://ui-avatars.com/api/?name='+lawan.nama}" class="profil-foto" style="width:80px;height:80px; cursor:pointer" onclick="lihatProfilOrang('${lawan.id}')"><h3 style="cursor:pointer; color:var(--accent)" onclick="lihatProfilOrang('${lawan.id}')">${lawan.nama}</h3><button class="btn" onclick="bukaChat('${lawan.id}')">Chat</button> <button class="btn btn-batal" onclick="batalTeman('${lawan.id}')">Hapus</button></div>` })
+  data.forEach(f => { const lawan = f.requester_id === userLogin.id ? f.addressee : f.requester; container.innerHTML += `<div class="card"><img src="${lawan.foto||'https://ui-avatars.com/api/?name='+lawan.nama}" class="profil-foto" style="width:80px;height:80px; cursor:pointer" onclick="lihatProfilOrang('${lawan.id}')"><h3 style="cursor:pointer; color:var(--accent)" onclick="lihatProfilOrang('${lawan.id}')">${lawan.nama}</h3><button class="btn" onclick="bukaChat('${lawan.id}')">Chat</button> <button class="btn btn-batal" onclick="batalTeman('${lawan.id}')">Hapus</button></div>` })
 }
 async function uploadKeStorage(file, bucket, path) {
   const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: true });
@@ -1129,375 +346,163 @@ window.cariTeman = async function(){
   const { data: allTeman, error } = await supabase.from('friendships').select('*, requester:users!requester_id(id,nama,foto), addressee:users!addressee_id(id,nama,foto)').eq('status','accepted').or(`requester_id.eq.${userLogin.id},addressee_id.eq.${userLogin.id}`);
   if(error) { console.log("Error cari teman:", error); return; }
   const container = document.getElementById('daftarTeman'); container.innerHTML = '';
-  const hasil = allTeman.filter(f => { const lawan = f.requester_id === userLogin.id? f.addressee : f.requester; return lawan.nama.toLowerCase().includes(keyword); });
+  const hasil = allTeman.filter(f => { const lawan = f.requester_id === userLogin.id ? f.addressee : f.requester; return lawan.nama.toLowerCase().includes(keyword); });
   if(hasil.length === 0){ container.innerHTML = '<p>Teman tidak ditemukan</p>'; return; }
-  hasil.forEach(f => { const lawan = f.requester_id === userLogin.id? f.addressee : f.requester; container.innerHTML += `<div class="card"><img src="${lawan.foto||'https://ui-avatars.com/api/?name='+lawan.nama}" class="profil-foto" style="width:80px;height:80px; cursor:pointer" onclick="lihatProfilOrang('${lawan.id}')"><h3 style="cursor:pointer; color:var(--accent)" onclick="lihatProfilOrang('${lawan.id}')">${lawan.nama}</h3><button class="btn" onclick="bukaChat('${lawan.id}')">💬 CHAT</button> <button class="btn btn-batal" onclick="batalTeman('${lawan.id}')">Hapus</button></div>` })
+  hasil.forEach(f => { const lawan = f.requester_id === userLogin.id ? f.addressee : f.requester; container.innerHTML += `<div class="card"><img src="${lawan.foto||'https://ui-avatars.com/api/?name='+lawan.nama}" class="profil-foto" style="width:80px;height:80px; cursor:pointer" onclick="lihatProfilOrang('${lawan.id}')"><h3 style="cursor:pointer; color:var(--accent)" onclick="lihatProfilOrang('${lawan.id}')">${lawan.nama}</h3><button class="btn" onclick="bukaChat('${lawan.id}')">💬 CHAT</button> <button class="btn btn-batal" onclick="batalTeman('${lawan.id}')">Hapus</button></div>` })
 }
 
 window.daftarUser = async function(event) {
   const btn = event.target; btn.disabled = true; btn.innerText = "MENDAFTAR...";
-  const nama = document.getElementById('daftarNama').value; 
-  const email = document.getElementById('daftarEmail').value; 
+  const nama = document.getElementById('daftarNama').value;
+  const email = document.getElementById('daftarEmail').value;
   const pass = document.getElementById('daftarPass').value;
   const setujuTOS = document.getElementById('setujuTOS').checked;
   const setujuPrivasi = document.getElementById('setujuPrivasi').checked;
-  
-  if(!nama ||!email ||!pass) { 
-    alert("Isi semua dulu"); 
-    btn.disabled = false; btn.innerText = "DAFTAR"; 
-    return; 
-  }
-  if(!setujuTOS || !setujuPrivasi) {
-    alert("Kamu harus setuju Syarat & Ketentuan dan Kebijakan Privasi dulu");
-    btn.disabled = false; btn.innerText = "DAFTAR";
-    return;
-  }
-
+  if(!nama || !email || !pass) { alert("Isi semua dulu"); btn.disabled = false; btn.innerText = "DAFTAR"; return; }
+  if(!setujuTOS || !setujuPrivasi) { alert("Kamu harus setuju Syarat & Ketentuan dan Kebijakan Privasi dulu"); btn.disabled = false; btn.innerText = "DAFTAR"; return; }
   const { data, error } = await supabase.auth.signUp({ email: email, password: pass });
-  if(error) { 
-    alert('Gagal Daftar Auth: ' + error.message); 
-    btn.disabled = false; btn.innerText = "DAFTAR"; 
-    return; 
-  }
-
-  const { error: insertError } = await supabase.from('users').insert({ 
-    id: data.user.id, 
-    nama: nama, 
-    email: email, 
-    role: 'user',
-    setuju_tos: true, // <-- simpan ke DB
-    setuju_privasi: true // <-- simpan ke DB
-  });
-
+  if(error) { alert('Gagal Daftar Auth: ' + error.message); btn.disabled = false; btn.innerText = "DAFTAR"; return; }
+  const { error: insertError } = await supabase.from('users').insert({ id: data.user.id, nama: nama, email: email, role: 'user', setuju_tos: true, setuju_privasi: true });
   btn.disabled = false; btn.innerText = "DAFTAR";
-
-  if(insertError) {
-    alert('Gagal simpan ke users: ' + insertError.message);
-    return;
-  }
-  
-  alert('Daftar berhasil! Cek email untuk verifikasi');
-  closeModal('daftar');
+  if(insertError) { alert('Gagal simpan ke users: ' + insertError.message); return; }
+  alert('Daftar berhasil! Cek email untuk verifikasi'); closeModal('daftar');
 }
 
 function updateUI(isLogin) {
-  const menuBtn = document.getElementById('menuBtn'); 
-  if(isLogin){ 
-    menuBtn.innerHTML = `<button class="btn-sm btn-batal" onclick="logout()">LOGOUT</button>`;
-  } else { 
-    menuBtn.innerHTML = `<button class="btn-sm btn-login" onclick="openModal('login')">LOGIN</button><button class="btn-sm btn-daftar" onclick="openModal('daftar')">DAFTAR</button>`;
-    showPage('homePage');
-  } 
+  const menuBtn = document.getElementById('menuBtn');
+  if(isLogin){ menuBtn.innerHTML = `<button class="btn-sm btn-batal" onclick="logout()">LOGOUT</button>`; }
+  else { menuBtn.innerHTML = `<button class="btn-sm btn-login" onclick="openModal('login')">LOGIN</button><button class="btn-sm btn-daftar" onclick="openModal('daftar')">DAFTAR</button>`; window.showPage && window.showPage('homePage'); }
 }
-window.loginUser = async function() { 
-  const emailEl = document.getElementById('loginEmail');
-  const passEl = document.getElementById('loginPass');
-  
-  const email = emailEl.value.trim().toLowerCase();
-  const pass = passEl.value;
-
+window.loginUser = async function() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
   if (!email || !pass) return alert('Isi email dan password');
-
   try {
-    // 1. Login Auth
-    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ 
-      email, 
-      password: pass 
-    }); 
+    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ email, password: pass });
     if (authError) throw authError;
-
-    // 2. Ambil data profile
-    const { data: userData, error: userError } = await supabase
-      .from('users')
-      .select('*')
-      .eq('id', authData.user.id)
-      .single(); 
-
+    const { data: userData, error: userError } = await supabase.from('users').select('*').eq('id', authData.user.id).single();
     if (userError) throw userError;
     if (!userData) throw new Error('Data user tidak ditemukan di tabel users');
-
-    // 3. Simpan session - TANPA SALDO
-    userLogin = userData; 
+    userLogin = userData; window.userLogin = userData;
     localStorage.setItem('bitera_user', JSON.stringify(userData));
     localStorage.setItem('ainun_user', JSON.stringify(userData));
-    updateUI(true); 
-    loadMyProfile();
-    closeModal('login');
-
-  } catch (err) {
-    console.error(err);
-    alert('Gagal login: ' + err.message);
-  }
+    updateUI(true); loadMyProfile(); closeModal('login');
+  } catch (err) { console.error(err); alert('Gagal login: ' + err.message); }
 }
 window.lupaPassword = async function(){
   const email = document.getElementById('loginEmail').value.trim();
   if(!email) return alert("Isi email dulu di kolom email");
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: 'https://myainun.vercel.app/'
-  });
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: 'https://myainun.vercel.app/' });
   if(error) return alert(error.message);
-  alert("Link reset udah dikirim. Cek spam, link cuma aktif 1 jam & cuma bisa dipakai sekali!");
-  closeModal('login');
+  alert("Link reset udah dikirim. Cek spam, link cuma aktif 1 jam & cuma bisa dipakai sekali!"); closeModal('login');
 }
-
-window.logout = async function() { 
+window.logout = async function() {
   await supabase.auth.signOut();
-  userLogin = null;
-  saldoSekarang = 0;
-  saldoBerseri = 0;
-  updateUI(false);
-  showPage('homePage');
+  userLogin = null; window.userLogin = null;
+  saldoSekarang = 0; saldoBerseri = 0;
+  localStorage.removeItem('ainun_user'); localStorage.removeItem('bitera_user');
+  updateUI(false); window.showPage && window.showPage('homePage');
 }
-window.previewGambarJob = function(e){
-  fileGambarJob = e.target.files[0];
-  if(fileGambarJob){
-    document.getElementById('namaFileJob').innerText = "✅ " + fileGambarJob.name;
-  } else {
-    document.getElementById('namaFileJob').innerText = "";
-  }
-}
-
-window.openGambarFull = function(src){
-  document.getElementById('gambarFull').src = src;
-  openModal('gambarFullModal');
-}
-// INI YANG HILANG - TANGANI LINK BIASA, SHORTS, YOUTU.BE
+window.openGambarFull = function(src){ document.getElementById('gambarFull').src = src; openModal('gambarFullModal'); }
 window.getYoutubeEmbed = function(url){
   if(!url) return null;
   try{
     let videoId = null;
-    // https://www.youtube.com/watch?v=Z5fhE-uciY8&list=...
-    if(url.includes('watch?v=')){
-      videoId = url.split('v=')[1].split('&')[0];
-    }
-    // https://youtu.be/Z5fhE-uciY8
-    else if(url.includes('youtu.be/')){
-      videoId = url.split('youtu.be/')[1].split('?')[0].split('&')[0];
-    }
-    // https://www.youtube.com/shorts/Z5fhE-uciY8
-    else if(url.includes('/shorts/')){
-      videoId = url.split('/shorts/')[1].split('?')[0].split('&')[0];
-    }
+    if(url.includes('watch?v=')) videoId = url.split('v=')[1].split('&')[0];
+    else if(url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1].split('?')[0].split('&')[0];
+    else if(url.includes('/shorts/')) videoId = url.split('/shorts/')[1].split('?')[0].split('&')[0];
     if(!videoId || videoId.length < 5) return null;
     return `https://www.youtube.com/embed/${videoId}`;
   }catch(e){ return null; }
 }
-
 window.simpanVideo = async function(){
   if(!userLogin) return alert("Login dulu");
   const judul = document.getElementById('judulVideo').value.trim();
   const link = document.getElementById('linkVideo').value.trim();
-  if(!judul ||!link) return alert("Isi judul dan link dulu");
-
+  if(!judul || !link) return alert("Isi judul dan link dulu");
   const embedLink = getYoutubeEmbed(link);
   if(!embedLink) return alert("Link youtube tidak valid. Pakai format youtube.com/watch?v=xxx atau youtube.com/shorts/xxx atau youtu.be/xxx");
-
-  const { error } = await supabase.from('videos').insert({
-    user_id: userLogin.id,
-    judul: judul,
-    link: embedLink
-  });
+  const { error } = await supabase.from('videos').insert({ user_id: userLogin.id, judul: judul, link: embedLink });
   if(error) return alert('Gagal simpan: ' + error.message);
-
-  alert('Video berhasil ditambahkan!');
-  closeModal('uploadVideo');
-  document.getElementById('judulVideo').value = '';
-  document.getElementById('linkVideo').value = '';
-  loadVideos();
+  alert('Video berhasil ditambahkan!'); closeModal('uploadVideo');
+  document.getElementById('judulVideo').value = ''; document.getElementById('linkVideo').value = ''; loadVideos();
 }
 window.cariVideo = async function(){
   const keyword = document.getElementById('cariVideoInput').value.toLowerCase();
   if(!keyword) return loadVideos();
   const { data } = await supabase.from('videos').select('*, users:users!user_id(id, nama, foto)').order('created_at', {ascending:false});
-  const hasil = data.filter(v => 
-    v.judul.toLowerCase().includes(keyword) || 
-    v.users.nama.toLowerCase().includes(keyword)
-  );
+  const hasil = data.filter(v => v.judul.toLowerCase().includes(keyword) || v.users.nama.toLowerCase().includes(keyword));
   tampilkanVideo(hasil);
 }
-
 let daftarVideoReel = [];
 let reelIndex = 0;
-
 function tampilkanVideo(data){
-  const container = document.getElementById('daftarVideo');
-  container.innerHTML = '';
+  const container = document.getElementById('daftarVideo'); container.innerHTML = '';
   if(!data || data.length === 0) return container.innerHTML = '<p>Video tidak ditemukan</p>';
-
-  daftarVideoReel = data; // simpen buat reel
-
+  daftarVideoReel = data;
   data.forEach((v,i)=>{
     const isOwner = userLogin && v.user_id === userLogin.id;
-    container.innerHTML += `<div class="card" style="cursor:pointer" onclick="bukaReel(${i})">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px">
-        <div style="display:flex; align-items:center; gap:10px">
-          <img src="${v.users.foto||'https://ui-avatars.com/api/?name='+v.users.nama}" style="width:32px;height:32px;border-radius:50%">
-          <b style="font-size:14px; color:var(--accent)">${v.users.nama}</b>
-        </div>
-        ${isOwner? `<button class="btn btn-batal btn-sm" style="padding:6px 10px; font-size:12px" onclick="event.stopPropagation(); hapusVideo('${v.id}')">🗑️ HAPUS</button>` : ''}
-      </div>
-      <h3 style="font-size:14px">${v.judul}</h3>
-      <div style="position:relative">
-        <img src="https://img.youtube.com/vi/${getYoutubeId(v.link)}/hqdefault.jpg" style="width:100%; height:180px; object-fit:cover; border-radius:10px">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:60px;height:60px;background:rgba(255,0,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px">▶</div></div>
-      </div>
-    </div>`
+    container.innerHTML += `<div class="card" style="cursor:pointer" onclick="bukaReel(${i})"><div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px"><div style="display:flex; align-items:center; gap:10px"><img src="${v.users.foto||'https://ui-avatars.com/api/?name='+v.users.nama}" style="width:32px;height:32px;border-radius:50%"><b style="font-size:14px; color:var(--accent)">${v.users.nama}</b></div>${isOwner? `<button class="btn btn-batal btn-sm" style="padding:6px 10px; font-size:12px" onclick="event.stopPropagation(); hapusVideo('${v.id}')">🗑️ HAPUS</button>` : ''}</div><h3 style="font-size:14px">${v.judul}</h3><div style="position:relative"><img src="https://img.youtube.com/vi/${getYoutubeId(v.link)}/hqdefault.jpg" style="width:100%; height:180px; object-fit:cover; border-radius:10px"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:60px;height:60px;background:rgba(255,0,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px">▶</div></div></div></div>`
   })
 }
-
-function getYoutubeId(embedUrl){
-  // embedUrl = https://www.youtube.com/embed/VIDEOID
-  try{ return embedUrl.split('/embed/')[1].split('?')[0]; }catch(e){ return ''; }
-}
+function getYoutubeId(embedUrl){ try{ return embedUrl.split('/embed/')[1].split('?')[0]; }catch(e){ return ''; } }
 window.hapusVideo = async function(idVideo){
   if(!userLogin) return alert("Login dulu");
   if(!confirm("Yakin mau hapus video ini? Gak bisa dibalikin lagi loh.")) return;
-
   const { error } = await supabase.from('videos').delete().eq('id', idVideo).eq('user_id', userLogin.id);
-  
   if(error) return alert("Gagal hapus: " + error.message);
-  
-  alert("Video berhasil dihapus");
-  loadVideos(); // refresh list
+  alert("Video berhasil dihapus"); loadVideos();
 }
-
-// Ganti fungsi loadVideos lama kamu jadi ini
 async function loadVideos(){
   const { data, error } = await supabase.from('videos').select('*, users:users!user_id(id, nama, foto)').order('created_at', {ascending:false});
-  if(error){ console.log(error); return; }
-  tampilkanVideo(data);
+  if(error){ console.log(error); return; } tampilkanVideo(data);
 }
-
 window.bukaReel = function(index){
-  reelIndex = index;
-  let v = daftarVideoReel[reelIndex];
-  if(!v) return;
+  reelIndex = index; let v = daftarVideoReel[reelIndex]; if(!v) return;
   document.getElementById('reelIframe').src = v.link + '?autoplay=1';
   document.getElementById('reelInfo').innerHTML = `<b>${escapeHtml(v.judul)}</b><br>${escapeHtml(v.users.nama)} - ${reelIndex+1}/${daftarVideoReel.length}`;
-  document.getElementById('videoReelModal').style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-  setupSwipe();
+  document.getElementById('videoReelModal').style.display = 'flex'; document.body.style.overflow = 'hidden'; setupSwipe();
 }
-window.tutupReel = function(){
-  document.getElementById('videoReelModal').style.display = 'none';
-  document.getElementById('reelIframe').src = '';
-  document.body.style.overflow = '';
-}
-window.nextReel = function(){
-  if(reelIndex < daftarVideoReel.length-1){ reelIndex++; bukaReel(reelIndex); }
-}
-window.prevReel = function(){
-  if(reelIndex > 0){ reelIndex--; bukaReel(reelIndex); }
-}
+window.tutupReel = function(){ document.getElementById('videoReelModal').style.display = 'none'; document.getElementById('reelIframe').src = ''; document.body.style.overflow = ''; }
+window.nextReel = function(){ if(reelIndex < daftarVideoReel.length-1){ reelIndex++; bukaReel(reelIndex); } }
+window.prevReel = function(){ if(reelIndex > 0){ reelIndex--; bukaReel(reelIndex); } }
 function setupSwipe(){
-  const area = document.getElementById('reelSwipeArea');
-  let startY = 0;
+  const area = document.getElementById('reelSwipeArea'); let startY = 0;
   area.ontouchstart = e => startY = e.touches[0].clientY;
-  area.ontouchend = e => {
-    let endY = e.changedTouches[0].clientY;
-    let diff = startY - endY;
-    if(Math.abs(diff) > 50){
-      if(diff > 0) nextReel(); // swipe up = next
-      else prevReel(); // swipe down = prev
-    }
-  }
-  // buat laptop pakai scroll wheel
-  area.onwheel = e => {
-    if(e.deltaY > 0) nextReel(); else prevReel();
-  }
+  area.ontouchend = e => { let endY = e.changedTouches[0].clientY; let diff = startY - endY; if(Math.abs(diff) > 50){ if(diff > 0) nextReel(); else prevReel(); } }
+  area.onwheel = e => { if(e.deltaY > 0) nextReel(); else prevReel(); }
 }
-
-
-async function loadMyProfile() { 
+async function loadMyProfile() {
   if (!userLogin?.id) return;
-
   try {
-    const { data, error } = await supabase
-      .from('users')
-      .select('*')
-      .eq('id', userLogin.id)
-      .single(); 
-
-    if (error) throw error;
-    if (!data) return;
-
-    // helper biar gak error kalau ID tidak ada di HTML
-    const setText = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.innerText = val;
-    };
-    const setValue = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.value = val;
-    };
-    const setSrc = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.src = val;
-    };
-
+    const { data, error } = await supabase.from('users').select('*').eq('id', userLogin.id).single();
+    if (error) throw error; if (!data) return;
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+    const setValue = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+    const setSrc = (id, val) => { const el = document.getElementById(id); if (el) el.src = val; };
     const nama = data.nama || 'Tanpa Nama';
-    const rating = data.jumlah_rating > 0 ? (data.total_rating / data.jumlah_rating).toFixed(1) : '0.0';
-
-    // --- TAMPILAN PROFIL ---
-    setText('myNama', nama);
-    setText('mySkill', data.skill || '-');
-    setText('myBio', data.bio || '-');
-    setText('myTgl', data.tanggal_lahir || '-');
-    setText('mySekolah', data.sekolah || '-');
-    setText('myYoutube', data.youtube || '-');
-
+    setText('myNama', nama); setText('mySkill', data.skill || '-'); setText('myBio', data.bio || '-'); setText('myTgl', data.tanggal_lahir || '-'); setText('mySekolah', data.sekolah || '-'); setText('myYoutube', data.youtube || '-');
     setSrc('myFoto', data.foto || `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=4A7C8A&color=FFF`);
-setSrc('myCover', data.cover || 'default-cover.jpg');
-
-    // --- FORM EDIT ---
-    setValue('editNama', data.nama || '');
-    setValue('editSkill', data.skill || '');
-    setValue('editBio', data.bio || '');
-    setValue('editTgl', data.tanggal_lahir || '');
-    setValue('editSekolah', data.sekolah || '');
-    setValue('editYoutube', data.youtube || '');
-
-    // load teman
-    if (typeof loadTemanDiProfil === 'function') {
-      loadTemanDiProfil();
-  loadHistoryTopupUser();
-  loadHistoryWithdrawUser();
-  loadHistoryJobUser('posted');
-    }
-
-  } catch (err) {
-    console.error("Error load profil:", err.message);
-    // alert(err.message); // aktifin kalau mau debug di HP
-  }
+    setSrc('myCover', data.cover || 'default-cover.jpg');
+    setValue('editNama', data.nama || ''); setValue('editSkill', data.skill || ''); setValue('editBio', data.bio || ''); setValue('editTgl', data.tanggal_lahir || ''); setValue('editSekolah', data.sekolah || ''); setValue('editYoutube', data.youtube || '');
+    if (typeof loadTemanDiProfil === 'function') loadTemanDiProfil();
+  } catch (err) { console.error("Error load profil:", err.message); }
 }
-
-
-async function loadTemanDiProfil(){ 
-  const { data } = await supabase.from('friendships').select('*, requester:users!requester_id(id,nama,foto), addressee:users!addressee_id(id,nama,foto)').eq('status','accepted').or(`requester_id.eq.${userLogin.id},addressee_id.eq.${userLogin.id}`); 
-  const container = document.getElementById('daftarTemanProfil'); container.innerHTML = ''; 
-  let jumlah = 0; 
-  if(data && data.length > 0){ 
-    data.forEach(f => { 
-      const lawan = f.requester_id === userLogin.id? f.addressee : f.requester; 
-      jumlah++; 
-      container.innerHTML += `<div class="teman-item"><img src="${lawan.foto||'https://ui-avatars.com/api/?name='+lawan.nama}" onclick="lihatProfilOrang('${lawan.id}')"><p style="cursor:pointer; color:var(--accent)" onclick="lihatProfilOrang('${lawan.id}')">${lawan.nama}</p></div>` 
-    }) 
-  } else { container.innerHTML = '<p>Belum ada teman</p>' }
-  document.getElementById('myJumlahTeman').innerText = `${jumlah} Teman`;
-  document.getElementById('myJumlahTeman2').innerText = jumlah;
+async function loadTemanDiProfil(){
+  const { data } = await supabase.from('friendships').select('*, requester:users!requester_id(id,nama,foto), addressee:users!addressee_id(id,nama,foto)').eq('status','accepted').or(`requester_id.eq.${userLogin.id},addressee_id.eq.${userLogin.id}`);
+  const container = document.getElementById('daftarTemanProfil'); if(!container) return; container.innerHTML = '';
+  let jumlah = 0;
+  if(data && data.length > 0){ data.forEach(f => { const lawan = f.requester_id === userLogin.id ? f.addressee : f.requester; jumlah++; container.innerHTML += `<div class="teman-item"><img src="${lawan.foto||'https://ui-avatars.com/api/?name='+lawan.nama}" onclick="lihatProfilOrang('${lawan.id}')"><p style="cursor:pointer; color:var(--accent)" onclick="lihatProfilOrang('${lawan.id}')">${lawan.nama}</p></div>` }) } else { container.innerHTML = '<p>Belum ada teman</p>' }
+  document.getElementById('myJumlahTeman').innerText = `${jumlah} Teman`; document.getElementById('myJumlahTeman2').innerText = jumlah;
 }
-  // === DAFTAR SEMUA GAME - EDIT DISINI AJA BUAT 1000 GAME ===
 const DAFTAR_GAME = [
-  // GAME LAMA  
-     { nama: 'my ainun werewolf', desc: 'werewolf game', icon: '🐺', link: 'werewolf.html' },
+  { nama: 'my ainun werewolf', desc: 'werewolf game', icon: '🐺', link: 'werewolf.html' },
   { nama: 'game SAINS 1-10', desc: 'sains', icon: '📝', link: 'game.html' },
   { nama: 'Runut Fokus', desc: 'memory', icon: '🔢', link: '/aritmatika.html' },
   { nama: 'Imajinasi Lucu', desc: 'what do you see', icon: '🎨', link: '/imajinasi.html' },
   { nama: 'find the spot', desc: 'find the spot', icon: '💚', link: 'find.html' },
   { nama: 'drawing game', desc: 'drawing', icon: '✏️', link: 'drawinggame.html' },
   { nama: 'labirin game', desc: 'labirin game', icon: '🧩', link: 'labiringame.html' },
-
-  // GAME BARU - TINGGAL UPLOAD FILENYA
   { nama: 'game keyboard', desc: 'keyboard speed', icon: '⌨️', link: 'keyboard.html' },
   { nama: 'game color', desc: 'looking the color', icon: '🎨', link: 'color.html' },
   { nama: 'game square', desc: 'build the square', icon: '🟦', link: 'square.html' },
@@ -1515,135 +520,46 @@ const DAFTAR_GAME = [
   { nama: '学中文 - Learn Chinese', desc: 'LEARN CHINESE', icon: '🇨🇳', link: 'learnchinese.html' },
   { nama: 'myAinun Mart', desc: 'LEARN LANGUAGES', icon: '🛒', link: 'myainunmart.html' },
   { nama: 'myAinun Guess Word', desc: 'Guess Word', icon: '', link: 'guessword.html' },
-   { nama: 'myAinun  ' , desc: 'Maybe GAME', icon: '🔮', link: 'maybe.html' },
-{ nama: 'myAinun CHESS ' , desc: 'CHESS GAME', icon: '♟️', link: 'chess.html' },
-{ nama: 'myAinun GO ' , desc: 'Ainun GO GAME', icon: '⚫', link: 'go.html' },
-{ nama: 'myAinun Bowling' , desc: 'bowling GAME', icon: '🎳', link: 'bowling.html' },
+  { nama: 'myAinun  ' , desc: 'Maybe GAME', icon: '🔮', link: 'maybe.html' },
+  { nama: 'myAinun CHESS ' , desc: 'CHESS GAME', icon: '♟️', link: 'chess.html' },
+  { nama: 'myAinun GO ' , desc: 'Ainun GO GAME', icon: '⚫', link: 'go.html' },
+  { nama: 'myAinun Bowling' , desc: 'bowling GAME', icon: '🎳', link: 'bowling.html' },
   { nama: 'WHATS YOUR LL', desc: 'LOVE LANGUAGE', icon: '💑', link: 'myainunwyll.html' },
-{ nama: 'My Ainun COUPLE CARDS', desc: 'QUESTION FOR COUPLE', icon: '🃏', link: 'cc.html' },
-{ nama: 'My Ainun COMPATIBLE COUPLE', desc: 'ARE WE MATCH', icon: '🃏', link: 'com.html' },
-
+  { nama: 'My Ainun COUPLE CARDS', desc: 'QUESTION FOR COUPLE', icon: '🃏', link: 'cc.html' },
+  { nama: 'My Ainun COMPATIBLE COUPLE', desc: 'ARE WE MATCH', icon: '🃏', link: 'com.html' },
 ];
-   
-
-
 function renderGameList(list = DAFTAR_GAME){
-  const c = document.getElementById('gridGameList');
-  const j = document.getElementById('jumlahGame');
-  if(!c) return;
-  if(j) j.innerText = list.length;
-  c.innerHTML = '';
-  list.forEach(g=>{
-    c.innerHTML += `
-      <div onclick="location.href='${g.link}'" style="padding:14px;border:2px solid #000;border-radius:16px;cursor:pointer;background:#fff;display:flex;gap:10px;align-items:center">
-        <span style="font-size:24px">${g.icon}</span>
-        <div><b style="font-size:13px">${g.nama}</b><br><small style="font-size:11px;opacity:0.7">${g.desc}</small></div>
-      </div>`;
-  });
+  const c = document.getElementById('gridGameList'); const j = document.getElementById('jumlahGame'); if(!c) return; if(j) j.innerText = list.length; c.innerHTML = '';
+  list.forEach(g=>{ c.innerHTML += `<div onclick="location.href='${g.link}'" style="padding:14px;border:2px solid #000;border-radius:16px;cursor:pointer;background:#fff;display:flex;gap:10px;align-items:center"><span style="font-size:24px">${g.icon}</span><div><b style="font-size:13px">${g.nama}</b><br><small style="font-size:11px;opacity:0.7">${g.desc}</small></div></div>`; });
 }
-function filterGameList(){
-  const k = document.getElementById('cariGameInput').value.toLowerCase();
-  if(!k) return renderGameList();
-  renderGameList(DAFTAR_GAME.filter(g=> g.nama.toLowerCase().includes(k) || g.desc.toLowerCase().includes(k)));
-}
-window.bukaGame = function(){
-  const p = document.getElementById('popupGame');
-  if(p){ p.style.display='block'; document.body.style.overflow='hidden'; renderGameList(); }
-}
-window.tutupGame = function(){
-  const p = document.getElementById('popupGame');
-  if(p){ p.style.display='none'; document.body.style.overflow=''; }
-}
-
-
+function filterGameList(){ const k = document.getElementById('cariGameInput').value.toLowerCase(); if(!k) return renderGameList(); renderGameList(DAFTAR_GAME.filter(g=> g.nama.toLowerCase().includes(k) || g.desc.toLowerCase().includes(k))); }
+window.bukaGame = function(){ const p = document.getElementById('popupGame'); if(p){ p.style.display='block'; document.body.style.overflow='hidden'; renderGameList(); } }
+window.tutupGame = function(){ const p = document.getElementById('popupGame'); if(p){ p.style.display='none'; document.body.style.overflow=''; } }
+function escapeHtml(str){ if(!str) return ''; return str.replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+window.escapeHtml = escapeHtml;
 window.lihatProfilOrang = async function(idOrang){
   if(!userLogin) return alert('Login dulu');
-  if(userLogin.id === idOrang) return showPage('myProfilePage'); 
-  
-  const {data} = await supabase.from('users').select('*').eq('id', idOrang).single();
-  if(!data) return alert("Profil tidak ditemukan");
-
-  // 1. HAPUS DULU KALO UDAH ADA BIAR GA DOBEL
-  let profilOrangPage = document.getElementById('profilOrangPage');
-  if(profilOrangPage) profilOrangPage.remove(); 
-
-  // 2. BIKIN BARU DARI NOL
-  profilOrangPage = document.createElement('div');
-  profilOrangPage.id = 'profilOrangPage';
-  profilOrangPage.className = 'container';
-  profilOrangPage.style.display = 'none';
-  
-  const rating = data.jumlah_rating > 0? (data.total_rating/data.jumlah_rating).toFixed(1) : 0;
-  
-  profilOrangPage.innerHTML = `
-      <button class="btn btn-batal" onclick="showPage('penyediaPage')">⬅️ KEMBALI</button>
-      <div class="profil-header">
-    <img src="${data.cover||'default-cover.jpg'}" class="profil-cover">
-        <div class="profil-info">
-          <img src="${data.foto||'https://ui-avatars.com/api/?name='+data.nama}" class="profil-foto">
-          <div><h2>${data.nama}</h2><p style="color:gray">📍 Status: <span style="color:#27AE60; font-weight:bold">Aktif</span></p></div>
-        </div>
-        <div class="profil-detail">
-          <div class="profil-detail-item"><b>📅 Tanggal Lahir:</b> <span>${data.tanggal_lahir||'-'}</span></div>
-          <div class="profil-detail-item"><b>🎓 Sekolah/Kampus:</b> <span>${data.sekolah||'-'}</span></div>
-          <div class="profil-detail-item"><b>🛠️ Skill:</b> <span>${data.skill||'-'}</span></div>
-          <div class="profil-detail-item"><b>📝 Bio:</b> <span>${data.bio||'-'}</span></div>
-          <div class="profil-detail-item"><b>📺 Youtube:</b> <span>${data.youtube||'-'}</span></div>
-         
-        </div>
-      </div>
-      <div class="card">
-        <button class="btn" style="width:100%; margin-bottom:10px" onclick="bukaChat('${data.id}')">💬 CHAT</button>
-        <button class="btn btn-sukses" style="width:100%" onclick="kirimRequest('${data.id}')">+ TAMBAH TEMAN</button>
-      </div>
-    `;
+  if(userLogin.id === idOrang) return window.showPage('myProfilePage');
+  const {data} = await supabase.from('users').select('*').eq('id', idOrang).single(); if(!data) return alert("Profil tidak ditemukan");
+  let profilOrangPage = document.getElementById('profilOrangPage'); if(profilOrangPage) profilOrangPage.remove();
+  profilOrangPage = document.createElement('div'); profilOrangPage.id = 'profilOrangPage'; profilOrangPage.className = 'container'; profilOrangPage.style.display = 'none';
+  profilOrangPage.innerHTML = `<button class="btn btn-batal" onclick="showPage('homePage')">⬅️ KEMBALI</button><div class="profil-header"><img src="${data.cover||'default-cover.jpg'}" class="profil-cover"><div class="profil-info"><img src="${data.foto||'https://ui-avatars.com/api/?name='+data.nama}" class="profil-foto"><div><h2>${data.nama}</h2><p style="color:gray">📍 Status: <span style="color:#27AE60; font-weight:bold">Aktif</span></p></div></div><div class="profil-detail"><div class="profil-detail-item"><b>📅 Tanggal Lahir:</b> <span>${data.tanggal_lahir||'-'}</span></div><div class="profil-detail-item"><b>🎓 Sekolah/Kampus:</b> <span>${data.sekolah||'-'}</span></div><div class="profil-detail-item"><b>🛠️ Skill:</b> <span>${data.skill||'-'}</span></div><div class="profil-detail-item"><b>📝 Bio:</b> <span>${data.bio||'-'}</span></div><div class="profil-detail-item"><b>📺 Youtube:</b> <span>${data.youtube||'-'}</span></div></div></div><div class="card"><button class="btn" style="width:100%; margin-bottom:10px" onclick="bukaChat('${data.id}')">💬 CHAT</button><button class="btn btn-sukses" style="width:100%" onclick="kirimRequest('${data.id}')">+ TAMBAH TEMAN</button></div>`;
   document.querySelector('.main').appendChild(profilOrangPage);
-
-  // 3. LOAD VIDEO TERPISAH - UKURAN MEDIUM
   const { data: videosOrang } = await supabase.from('videos').select('*').eq('user_id', idOrang).order('created_at', {ascending:false});
-  
   let htmlVideo = `<div class="card"><h3>📹 Video dari ${data.nama}</h3><div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:20px">`;
-  
-  if(videosOrang && videosOrang.length > 0){
-    videosOrang.forEach(v=>{
-      htmlVideo += `<div class="card" style="padding:15px">
-        <h4 style="font-size:15px; margin:10px 0 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${v.judul}</h4>
-        <iframe src="${v.link}" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="width:100%; height:180px; border-radius:10px"></iframe>
-      </div>`
-    })
-  } else {
-    htmlVideo += `<p>Belum ada video</p>`
-  }
-  
-  htmlVideo += `</div></div>`;
-  
-  profilOrangPage.innerHTML += htmlVideo; 
-
-  showPage('profilOrangPage');
+  if(videosOrang && videosOrang.length > 0){ videosOrang.forEach(v=>{ htmlVideo += `<div class="card" style="padding:15px"><h4 style="font-size:15px; margin:10px 0 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${v.judul}</h4><iframe src="${v.link}" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="width:100%; height:180px; border-radius:10px"></iframe></div>` }) } else { htmlVideo += `<p>Belum ada video</p>` }
+  htmlVideo += `</div></div>`; profilOrangPage.innerHTML += htmlVideo; window.showPage('profilOrangPage');
 }
 window.showPage = async function(pageId, el){
   const clickedEl = el;
   document.querySelectorAll('.btn-menu').forEach(i=>i.classList.remove('active'));
   if(clickedEl) clickedEl.classList.add('active');
-
-  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage','beliTiketPage'];
-  allPages.forEach(id=>{
-    const page = document.getElementById(id);
-    if(page) page.style.display='none';
-  }); 
-  
+  document.querySelectorAll('[id$="Page"]').forEach(page=>{ page.style.setProperty('display','none','important'); });
   const targetPage = document.getElementById(pageId);
-  if(!targetPage){
-    console.error("Page tidak ketemu:", pageId);
-    return;
-  }
-  targetPage.style.display='block';
+  if(!targetPage){ console.error("Page tidak ketemu:", pageId); return; }
+  targetPage.style.setProperty('display','block','important');
   window.scrollTo(0,0);
-
   try{
-    if(pageId==='katalogPage'){ loadKatalog(); loadPoinSaya(); loadPenukaranSaya(); }
-    if(pageId==='lihatJobPage'){ loadSemuaJob(); loadLamaranMasuk(); loadLamaranSaya(); }
-    if(pageId==='postJobPage') loadJobSaya();
     if(pageId==='homePage') renderHomeGameList();
     if(pageId==='feedPage') loadFeed('semua');
     if(pageId==='groupsPage') loadGroups();
@@ -1651,213 +567,69 @@ window.showPage = async function(pageId, el){
     if(pageId==='myProfilePage'){ loadMyProfile(); loadTemanDiProfil(); }
     if(pageId==='videosPage') loadVideos();
     if(pageId==='chatPage') loadDaftarChat();
-  }catch(err){
-    console.error("Gagal load page", pageId, err);
-  }
+    if(pageId==='postJobPage') loadJobSaya();
+    if(pageId==='lihatJobPage'){ loadSemuaJob(); loadLamaranMasuk(); loadLamaranSaya(); }
+    if(pageId==='katalogPage'){ loadKatalog(); loadPoinSaya(); loadPenukaranSaya(); }
+  }catch(err){ console.error("Gagal load page", pageId, err); }
 }
 window.saveProfile = async function(event){
   if(!userLogin) return alert("Login dulu");
-  
   const btn = event.target; btn.disabled = true; btn.innerText = "MENYIMPAN...";
-  const updateData = {
-    nama: document.getElementById('editNama').value || '',
-    skill: document.getElementById('editSkill').value || '',
-    bio: document.getElementById('editBio').value || '',
-    tanggal_lahir: document.getElementById('editTgl').value || null, // date boleh null
-    sekolah: document.getElementById('editSekolah').value || '',
-    youtube: document.getElementById('editYoutube').value || ''
-  }
+  const updateData = { nama: document.getElementById('editNama').value || '', skill: document.getElementById('editSkill').value || '', bio: document.getElementById('editBio').value || '', tanggal_lahir: document.getElementById('editTgl').value || null, sekolah: document.getElementById('editSekolah').value || '', youtube: document.getElementById('editYoutube').value || '' }
   const { error } = await supabase.from('users').update(updateData).eq('id', userLogin.id)
   btn.disabled = false; btn.innerText = "SIMPAN";
   if(error) return alert('Gagal simpan: ' + error.message);
   closeModal('editProfile'); loadMyProfile(); alert('Profil berhasil disimpan!');
 }
-
-// TARUH DI ATAS GLOBAL
 window.bukaChat = async function(lawanId) {
   if(!userLogin) return alert('Login dulu');
   if(userLogin.id === lawanId) return alert('Ga bisa chat sama diri sendiri');
-
   lawanChatAktif = lawanId;
-
   document.querySelectorAll('.chat-item').forEach(i=>i.classList.remove('active'));
   document.getElementById(`chat-${lawanId}`)?.classList.add('active');
   document.getElementById(`chat-${lawanId}`)?.querySelector('.badge-baru')?.remove();
-
   const { data: users } = await supabase.from('users').select('nama,foto').eq('id', lawanId).maybeSingle();
   if(!users) return alert('User tidak ditemukan');
-
-  // pakai encodeURIComponent biar nama gak jebolin url avatar
   document.getElementById('chatHeader').innerHTML = `<img src="${users.foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(users.nama)}" style="width:35px;height:35px;border-radius:50%;vertical-align:middle;margin-right:10px"> ${escapeHtml(users.nama)}`;
-
   let { data: conv } = await supabase.from('conversations').select('id').or(`and(user1_id.eq.${userLogin.id},user2_id.eq.${lawanId}),and(user1_id.eq.${lawanId},user2_id.eq.${userLogin.id})`).maybeSingle();
-  if(!conv){
-    const { data: newConv } = await supabase.from('conversations').insert({ user1_id: userLogin.id, user2_id: lawanId }).select().single();
-    conv = newConv;
-  }
-
-  convAktif = conv.id;
-  showPage('chatPage');
-  await loadPesan();
-  subscribeRealtime(conv.id);
-  await tandaiSudahDibaca();
+  if(!conv){ const { data: newConv } = await supabase.from('conversations').insert({ user1_id: userLogin.id, user2_id: lawanId }).select().single(); conv = newConv; }
+  convAktif = conv.id; window.showPage('chatPage'); await loadPesan(); subscribeRealtime(conv.id); await tandaiSudahDibaca();
 }
-
 async function loadDaftarChat() {
   if(!userLogin) return;
   const { data } = await supabase.from('friendships').select('*, requester:users!requester_id(id,nama,foto), addressee:users!addressee_id(id,nama,foto)').eq('status','accepted').or(`requester_id.eq.${userLogin.id},addressee_id.eq.${userLogin.id}`);
-  const list = document.getElementById('listChatTeman');
-  if(!list) return;
-  list.innerHTML = '';
+  const list = document.getElementById('listChatTeman'); if(!list) return; list.innerHTML = '';
   if(!data || data.length === 0){ list.innerHTML = '<p>Belum ada teman</p>'; return; }
-  data.forEach(f => {
-    const lawan = f.requester_id === userLogin.id ? f.addressee : f.requester;
-    if(!lawan) return;
-    const item = document.createElement('div');
-    item.className = 'chat-item';
-    item.id = `chat-${lawan.id}`;
-    item.onclick = () => bukaChat(lawan.id);
-    item.innerHTML = `<img src="${lawan.foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(lawan.nama)}"><div><b>${escapeHtml(lawan.nama)}</b></div>`;
-    list.appendChild(item);
+  data.forEach(f => { const lawan = f.requester_id === userLogin.id ? f.addressee : f.requester; if(!lawan) return; const item = document.createElement('div'); item.className = 'chat-item'; item.id = `chat-${lawan.id}`; item.onclick = () => bukaChat(lawan.id); item.innerHTML = `<img src="${lawan.foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(lawan.nama)}"><div><b>${escapeHtml(lawan.nama)}</b></div>`; list.appendChild(item); });
+}
+async function tandaiSudahDibaca(){ if(!convAktif) return; await supabase.from('messages').update({is_read: true, read_at: new Date()}).eq('conversation_id', convAktif).neq('sender_id', userLogin.id).eq('is_read', false); }
+function subscribeRealtime(conversation_id){
+  if(channelRealtime){ supabase.removeChannel(channelRealtime); channelRealtime = null; }
+  channelRealtime = supabase.channel('chat-room-' + conversation_id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversation_id}` }, (payload) => { const newMsg = payload.new; if(newMsg.conversation_id === convAktif){ renderPesan(newMsg); document.getElementById('isiChat').scrollTop = document.getElementById('isiChat').scrollHeight; if(newMsg.sender_id!== userLogin.id) tandaiSudahDibaca(); } }).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversation_id}` }, () => { loadPesan(); }).subscribe();
+  if(!channelNotifGlobal){ channelNotifGlobal = supabase.channel('notif-global-' + userLogin.id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (payload) => { const newMsg = payload.new; if(newMsg.conversation_id!== convAktif && newMsg.sender_id!== userLogin.id){ tampilkanNotifikasi(newMsg); playSound(); updateBadgeChatSender(newMsg.sender_id); } }).subscribe(); }
+}
+function updateBadgeChatSender(senderId){ const chatItem = document.getElementById(`chat-${senderId}`); if(!chatItem) return; let badge = chatItem.querySelector('.badge-baru'); if(!badge){ badge = document.createElement('span'); badge.className = 'badge-baru'; badge.innerText = '1'; chatItem.appendChild(badge); } else { badge.innerText = parseInt(badge.innerText) + 1; } }
+function tampilkanNotifikasi(msg){ const notif = document.createElement('div'); notif.className = 'notif-baru'; notif.textContent = `Pesan baru: ${msg.content.substring(0,30)}...`; notif.onclick = () => bukaChat(msg.sender_id); document.body.appendChild(notif); setTimeout(()=> notif.remove(), 4000); }
+function playSound(){ new Audio('https://cdn.pixabay.com/download/audio/2022/03/24/audio_d1718f69ab.mp3').play().catch(()=>{}); }
+async function compressImageFeed(file, maxWidth = 720){
+  return new Promise((resolve, reject) => {
+    const img = new Image(); const reader = new FileReader();
+    reader.onload = e => { img.src = e.target.result; }; reader.onerror = reject;
+    img.onload = () => { let w = img.width, h = img.height; if(w > maxWidth){ h = h * (maxWidth / w); w = maxWidth; } if(h > 1280){ w = w * (1280 / h); h = 1280; } const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h; const ctx = canvas.getContext('2d'); ctx.fillStyle = '#FFF'; ctx.fillRect(0,0,w,h); ctx.drawImage(img, 0, 0, w, h); canvas.toBlob(b => resolve(b), 'image/jpeg', 0.7); };
+    reader.readAsDataURL(file);
   });
 }
-// === TAMBAHAN HELPER TANGGAL ===
-
-
-async function tandaiSudahDibaca(){
-  if(!convAktif) return;
-  await supabase.from('messages').update({is_read: true, read_at: new Date()}).eq('conversation_id', convAktif).neq('sender_id', userLogin.id).eq('is_read', false);
-}
-
-function subscribeRealtime(conversation_id){
-  // FIX BOCOR 1: hapus channel chat lama
-  if(channelRealtime){
-    supabase.removeChannel(channelRealtime);
-    channelRealtime = null;
-  }
-
-  channelRealtime = supabase.channel('chat-room-' + conversation_id)
-   .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversation_id}` }, (payload) => {
-        const newMsg = payload.new;
-        if(newMsg.conversation_id === convAktif){
-          renderPesan(newMsg);
-          document.getElementById('isiChat').scrollTop = document.getElementById('isiChat').scrollHeight;
-          if(newMsg.sender_id!== userLogin.id) tandaiSudahDibaca();
-        }
-    })
-   .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversation_id}` }, () => {
-        loadPesan();
-    })
-   .subscribe();
-
-  // FIX BOCOR 2: notif global cukup sekali aja, jangan tiap buka chat
-  if(!channelNotifGlobal){
-    channelNotifGlobal = supabase.channel('notif-global-' + userLogin.id)
-     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (payload) => {
-        const newMsg = payload.new;
-        if(newMsg.conversation_id!== convAktif && newMsg.sender_id!== userLogin.id){
-          tampilkanNotifikasi(newMsg);
-          playSound();
-          updateBadgeChat(newMsg.sender_id);
-        }
-      })
-     .subscribe();
-  }
-}
-
-// --- HELPER ---
-function escapeHtml(str){
-  if(!str) return '';
-  return str.replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-}
-function updateBadgeChat(senderId){
-  const chatItem = document.getElementById(`chat-${senderId}`);
-  if(!chatItem) return;
-  let badge = chatItem.querySelector('.badge-baru');
-  if(!badge){
-    badge = document.createElement('span');
-    badge.className = 'badge-baru';
-    badge.innerText = '1';
-    chatItem.appendChild(badge);
-  } else {
-    badge.innerText = parseInt(badge.innerText) + 1;
-  }
-}
-function tampilkanNotifikasi(msg){
-  const notif = document.createElement('div');
-  notif.className = 'notif-baru';
-  notif.textContent = `Pesan baru: ${msg.content.substring(0,30)}...`;
-  notif.onclick = () => bukaChat(msg.sender_id);
-  document.body.appendChild(notif);
-  setTimeout(()=> notif.remove(), 4000);
-}
-function playSound(){
-  new Audio('https://cdn.pixabay.com/download/audio/2022/03/24/audio_d1718f69ab.mp3').play().catch(()=>{});
-}
-
-
-let fileFeed = null;
-let isPostingFeed = false;
-
-
 window.previewFeed = function(e){
   fileFeed = e.target.files[0];
   if(!fileFeed) return;
-  // batasi 10MB sebelum kompres
-  if(fileFeed.size > 10*1024*1024) {
-    alert("Foto kegedean, max 10MB");
-    e.target.value = '';
-    return;
-  }
+  if(fileFeed.size > 10*1024*1024) { alert("Foto kegedean, max 10MB"); e.target.value = ''; return; }
   document.getElementById('namaFileFeed').innerText = "✅ " + fileFeed.name + " (" + (fileFeed.size/1024).toFixed(0) + "KB) - akan dikompres ke ~100KB";
   const reader = new FileReader();
   reader.onload = ev => {
     const imgEl = document.getElementById('previewFeedImg');
-    imgEl.src = ev.target.result;
-    imgEl.style.display = 'block';
-    imgEl.style.width = '100%';
-    imgEl.style.height = 'auto';
-    imgEl.style.maxHeight = '85vh';
-    imgEl.style.objectFit = 'contain';
-    imgEl.style.background = '#f2f2f2';
+    imgEl.src = ev.target.result; imgEl.style.display = 'block'; imgEl.style.width = '100%'; imgEl.style.height = 'auto'; imgEl.style.maxHeight = '85vh'; imgEl.style.objectFit = 'contain'; imgEl.style.background = '#f2f2f2';
   }
   reader.readAsDataURL(fileFeed);
-}
-
-
-// KOMPRES 720px - ukuran HP kayak JOB
-async function compressImageFeed(file, maxWidth = 720){
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const reader = new FileReader();
-    reader.onload = e => { img.src = e.target.result; };
-    reader.onerror = reject;
-    img.onload = () => {
-      let w = img.width, h = img.height;
-      if(w > maxWidth){ h = h * (maxWidth / w); w = maxWidth; }
-      if(h > 1280){ w = w * (1280 / h); h = 1280; }
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FFF'; ctx.fillRect(0,0,w,h);
-      ctx.drawImage(img, 0, 0, w, h);
-      canvas.toBlob(b => resolve(b), 'image/jpeg', 0.7);
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-window.previewFeed = function(e){
-  fileFeed = e.target.files[0];
-  if(!fileFeed) return;
-  document.getElementById('namaFileFeed').innerText = "✅ " + fileFeed.name;
-  const r = new FileReader();
-  r.onload = ev => {
-    const el = document.getElementById('previewFeedImg');
-    el.src = ev.target.result;
-    el.style.display = 'block';
-  };
-  r.readAsDataURL(fileFeed);
 }
 
 window.kirimFeed = async function(){
@@ -1865,13 +637,11 @@ window.kirimFeed = async function(){
   if(!userLogin) return alert("Login dulu");
   const isi = document.getElementById('feedIsi').value.trim();
   const visibilitas = document.getElementById('feedVisibilitas').value;
-  if(!isi &&!fileFeed) return alert("Tulis sesuatu atau upload gambar");
-
+  if(!isi && !fileFeed) return alert("Tulis sesuatu atau upload gambar");
   isPostingFeed = true;
-  const btn = document.getElementById('btnKirimFeed'); // <-- aku kasih ID biar gampang
-  const txtAwal = btn? btn.innerHTML : '';
+  const btn = document.getElementById('btnKirimFeed');
+  const txtAwal = btn ? btn.innerHTML : '';
   if(btn){ btn.innerHTML = '⏳ MENGKOMPRES...'; btn.disabled = true; }
-
   try{
     let urlGambar = null;
     if(fileFeed){
@@ -1882,117 +652,62 @@ window.kirimFeed = async function(){
       const { data } = await supabase.storage.from('postingan').getPublicUrl(path);
       urlGambar = data.publicUrl;
     }
-    const { error } = await supabase.from('postingan').insert({
-      user_id: userLogin.id,
-      isi: isi,
-      gambar_url: urlGambar,
-      visibilitas: visibilitas
-    });
+    const { error } = await supabase.from('postingan').insert({ user_id: userLogin.id, isi: isi, gambar_url: urlGambar, visibilitas: visibilitas });
     if(error) throw error;
-
     document.getElementById('feedIsi').value='';
     document.getElementById('inputGambarFeed').value='';
     document.getElementById('previewFeedImg').style.display='none';
     document.getElementById('namaFileFeed').innerText='';
-    fileFeed = null;
-    loadFeed('semua');
-  }catch(err){
-    alert("Gagal: "+err.message);
-  }finally{
-    isPostingFeed = false;
-    if(btn){ btn.innerHTML = txtAwal || '🚀 POSTING KE FEED'; btn.disabled = false; }
-  }
+    fileFeed = null; loadFeed('semua');
+  }catch(err){ alert("Gagal: "+err.message); }
+  finally{ isPostingFeed = false; if(btn){ btn.innerHTML = txtAwal || '🚀 POSTING KE FEED'; btn.disabled = false; } }
 }
 
 async function loadFeed(filter='semua', btnEl){
-  if(btnEl){
-    btnEl.parentElement.querySelectorAll('.btn-sm').forEach(b=>b.classList.remove('active'));
-    btnEl.classList.add('active');
-  }
-  const container = document.getElementById('daftarFeed');
+  if(btnEl){ btnEl.parentElement.querySelectorAll('.btn-sm').forEach(b=>b.classList.remove('active')); btnEl.classList.add('active'); }
+  const container = document.getElementById('daftarFeed'); if(!container) return;
   container.innerHTML = '<div class="card">⏳</div><div class="card">⏳</div><div class="card">⏳</div>';
-
   try{
-    // jalanin 2 query pertama barengan
     let temanIds = [];
     let temanPromise = supabase.from('friendships').select('requester_id, addressee_id').eq('status','accepted').or(`requester_id.eq.${userLogin?.id||''},addressee_id.eq.${userLogin?.id||''}`);
     let postPromise = supabase.from('postingan').select('*, users!postingan_user_id_fkey(id,nama,foto)').order('created_at',{ascending:false}).limit(20);
-
     const [temanRes, postRes] = await Promise.all([temanPromise, postPromise]);
-    
     if(temanRes.data) temanIds = temanRes.data.map(f => f.requester_id === userLogin?.id ? f.addressee_id : f.requester_id);
     let data = postRes.data || [];
-
-    if(!data.length){
-      container.innerHTML = '<p class="card">Belum ada postingan</p>'; return;
-    }
-
-    // filter cepet
-  let hasil = data.filter(p=>{
-  if(p.user_id === userLogin?.id) return true; // punya sendiri boleh
-  if(!userLogin) return false; // kalau belum login, gak boleh liat apa-apa
-  if(!temanIds.includes(p.user_id)) return false; // BUKAN TEMAN = GAK BOLEH LIAT
-  
-  if(filter==='public') return p.visibilitas==='public';
-  if(filter==='privat') return false;
-  if(filter==='teman') return true;
-  return p.visibilitas==='public' || p.visibilitas==='teman';
-});
-    if(!hasil.length){
-      container.innerHTML = '<p class="card">postingan feed hanya terlihat jika berteman</p>'; return;
-    }
-
-    // ambil like & komen barengan juga, bukan satu-satu
+    if(!data.length){ container.innerHTML = '<p class="card">Belum ada postingan</p>'; return; }
+    let hasil = data.filter(p=>{
+      if(p.user_id === userLogin?.id) return true;
+      if(!userLogin) return false;
+      if(!temanIds.includes(p.user_id)) return false;
+      if(filter==='public') return p.visibilitas==='public';
+      if(filter==='privat') return false;
+      if(filter==='teman') return true;
+      return p.visibilitas==='public' || p.visibilitas==='teman';
+    });
+    if(!hasil.length){ container.innerHTML = '<p class="card">postingan feed hanya terlihat jika berteman</p>'; return; }
     const ids = hasil.map(p=>p.id);
     const [likesRes, komenRes] = await Promise.all([
       supabase.from('feed_likes').select('post_id, user_id').in('post_id', ids),
       supabase.from('feed_komentar').select('*, users!feed_komentar_user_id_fkey(nama,foto)').in('post_id', ids).order('created_at',{ascending:true}).limit(100)
     ]);
-
-    const allLikes = likesRes.data || [];
-    const allKomen = komenRes.data || [];
-
-    // render (pakai yang lama lu, gak usah ganti)
+    const allLikes = likesRes.data || []; const allKomen = komenRes.data || [];
     container.innerHTML = '';
     hasil.forEach(p=>{
       const likes = allLikes.filter(l=>l.post_id===p.id);
       const komens = allKomen.filter(k=>k.post_id===p.id);
       const sudahLike = userLogin ? likes.some(l=>l.user_id===userLogin.id) : false;
       let badge = p.visibilitas==='public'?'🌍 Umum':p.visibilitas==='teman'?'👥 Teman':'🔒 Privat';
-      let canDelete = userLogin && p.user_id===userLogin.id? `<button class="btn btn-batal btn-sm" onclick="hapusFeed('${p.id}')">Hapus</button>` : '';
-      container.innerHTML += `
-        <div class="card">
-          <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px">
-            <img src="${p.users?.foto || 'https://ui-avatars.com/api/?name='+encodeURIComponent(p.users?.nama||'User')}" style="width:40px;height:40px;border-radius:50%" onclick="lihatProfilOrang('${p.users?.id}')">
-            <div><b style="color:var(--accent)" onclick="lihatProfilOrang('${p.users?.id}')">${escapeHtml(p.users?.nama||'User')}</b><br><small style="color:gray">${new Date(p.created_at).toLocaleString('id-ID')} • ${badge}</small></div>
-            <div style="margin-left:auto">${canDelete}</div>
-          </div>
-          <p style="white-space:pre-wrap; margin-bottom:10px">${escapeHtml(p.isi)}</p>
-          ${p.gambar_url? `<div style="display:flex;justify-content:center"><img src="${p.gambar_url}" class="gambar-feed" onclick="openGambarFull('${p.gambar_url}')"></div>` : ''}
-         <div class="feed-action">
-  <span id="likeBtn-${p.id}" class="btn btn-sm btn-like ${sudahLike?'active':''}" style="cursor:pointer" onclick="toggleLike('${p.id}')">❤️ ${likes.length}</span>
-  <span class="btn btn-sm" style="cursor:pointer" onclick="document.getElementById('komenWrap-${p.id}').style.display='block'; document.getElementById('inputKomen-${p.id}').focus()">💬 ${komens.length}</span>
-  ${canDelete? `<span style="cursor:pointer;margin-left:auto;opacity:0.6" onclick="hapusFeed('${p.id}')">🗑️</span>` : ''}
-</div>
-          <div id="komenWrap-${p.id}" class="komen-box" style="${komens.length>0?'':'display:none'}">
-            <div id="listKomen-${p.id}">${komens.map(k=>`<div class="komen-item"><img src="${k.users?.foto||''}" style="width:28px;height:28px;border-radius:50%"><div><b>${escapeHtml(k.users?.nama||'User')}</b> ${escapeHtml(k.isi)}</div></div>`).join('')}</div>
-            <div class="komen-input-wrap"><input id="inputKomen-${p.id}" class="input" style="margin:0" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') kirimKomen('${p.id}')"><button class="btn btn-sm" onclick="kirimKomen('${p.id}')">Kirim</button></div>
-          </div>
-        </div>`;
+      let canDelete = userLogin && p.user_id===userLogin.id ? `<button class="btn btn-batal btn-sm" onclick="hapusFeed('${p.id}')">Hapus</button>` : '';
+      container.innerHTML += `<div class="card"><div style="display:flex; gap:10px; align-items:center; margin-bottom:10px"><img src="${p.users?.foto || 'https://ui-avatars.com/api/?name='+encodeURIComponent(p.users?.nama||'User')}" style="width:40px;height:40px;border-radius:50%" onclick="lihatProfilOrang('${p.users?.id}')"><div><b style="color:var(--accent)" onclick="lihatProfilOrang('${p.users?.id}')">${escapeHtml(p.users?.nama||'User')}</b><br><small style="color:gray">${new Date(p.created_at).toLocaleString('id-ID')} • ${badge}</small></div><div style="margin-left:auto">${canDelete}</div></div><p style="white-space:pre-wrap; margin-bottom:10px">${escapeHtml(p.isi)}</p>${p.gambar_url? `<div style="display:flex;justify-content:center"><img src="${p.gambar_url}" class="gambar-feed" onclick="openGambarFull('${p.gambar_url}')"></div>` : ''}<div class="feed-action"><span id="likeBtn-${p.id}" class="btn btn-sm btn-like ${sudahLike?'active':''}" style="cursor:pointer" onclick="toggleLike('${p.id}')">❤️ ${likes.length}</span><span class="btn btn-sm" style="cursor:pointer" onclick="document.getElementById('komenWrap-${p.id}').style.display='block'; document.getElementById('inputKomen-${p.id}').focus()">💬 ${komens.length}</span>${canDelete? `<span style="cursor:pointer;margin-left:auto;opacity:0.6" onclick="hapusFeed('${p.id}')">🗑️</span>` : ''}</div><div id="komenWrap-${p.id}" class="komen-box" style="${komens.length>0?'':'display:none'}"><div id="listKomen-${p.id}">${komens.map(k=>`<div class="komen-item"><img src="${k.users?.foto||''}" style="width:28px;height:28px;border-radius:50%"><div><b>${escapeHtml(k.users?.nama||'User')}</b> ${escapeHtml(k.isi)}</div></div>`).join('')}</div><div class="komen-input-wrap"><input id="inputKomen-${p.id}" class="input" style="margin:0" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') kirimKomen('${p.id}')"><button class="btn btn-sm" onclick="kirimKomen('${p.id}')">Kirim</button></div></div></div>`;
     });
-
-  }catch(err){
-    container.innerHTML = 'Gagal: '+err.message;
-  }
+  }catch(err){ container.innerHTML = 'Gagal: '+err.message; }
 }
-    
-    // ... lanjutkan code likes & komentar yang lama ...
-// FUNGSI LIKE
+window.loadFeed = loadFeed;
+
 window.toggleLike = async function(postId){
   if(!userLogin) return alert("Login dulu");
   const btn = document.getElementById(`likeBtn-${postId}`);
   const sudahLike = btn.classList.contains('active');
-
   if(sudahLike){
     const { error } = await supabase.from('feed_likes').delete().eq('post_id', postId).eq('user_id', userLogin.id);
     if(!error){ btn.classList.remove('active'); btn.innerText = `❤️ ${parseInt(btn.innerText.match(/\d+/)||0)-1} Like`; }
@@ -2001,13 +716,10 @@ window.toggleLike = async function(postId){
     if(!error){ btn.classList.add('active'); btn.innerText = `❤️ ${parseInt(btn.innerText.match(/\d+/)||0)+1} Like`; }
   }
 }
-
-// FUNGSI KOMEN
 window.kirimKomen = async function(postId){
   if(!userLogin) return alert("Login dulu");
   const input = document.getElementById(`inputKomen-${postId}`);
-  const isi = input.value.trim();
-  if(!isi) return;
+  const isi = input.value.trim(); if(!isi) return;
   const { data, error } = await supabase.from('feed_komentar').insert({ post_id: postId, user_id: userLogin.id, isi }).select('*, users!feed_komentar_user_id_fkey(nama,foto)').single();
   if(error) return alert(error.message);
   input.value = '';
@@ -2015,17 +727,12 @@ window.kirimKomen = async function(postId){
   document.getElementById(`komenWrap-${postId}`).style.display='block';
   list.innerHTML += `<div class="komen-item"><img src="${data.users?.foto||''}" style="width:28px;height:28px;border-radius:50%"><div><b>${escapeHtml(data.users?.nama||'User')}</b> ${escapeHtml(data.isi)}</div></div>`;
 }
-
 window.hapusKomen = async function(komenId, postId){
   if(!confirm("Hapus komen?")) return;
   const { error } = await supabase.from('feed_komentar').delete().eq('id', komenId);
   if(!error) loadFeed('semua');
 }
 
-
-
-// ===== GRUP FIX FINAL - GLOBAL =====
-// ===== GRUP FIX FINAL - 5 GRUP + POST WORK =====// ===== GRUP FIX FINAL - EDITAN LUI =====
 window.grupAktif = window.grupAktif || null;
 window.grupFile = null;
 window.GRUP_HARDCODE = [
@@ -2035,16 +742,11 @@ window.GRUP_HARDCODE = [
   {id:'ekonomi', nama:'GRUP EKONOMI', slug:'ekonomi', deskripsi:'Publik ekonomi & bisnis', tipe:'public', icon:'💰'},
   {id:'kinestetik', nama:'GRUP KINESTETIK', slug:'kinestetik', deskripsi:'Publik olahraga & gerak', tipe:'public', icon:'🏃'},
 ];
-
 window.loadGroups = async function(){
   try{
-    const c = document.getElementById('listGroups');
-    if(!c) return;
-    c.innerHTML = '';
+    const c = document.getElementById('listGroups'); if(!c) return; c.innerHTML = '';
     let myGroups = JSON.parse(localStorage.getItem('my_groups')||'[]');
     let allMembers = JSON.parse(localStorage.getItem('all_group_members')||'{}');
-    let myReqs = JSON.parse(localStorage.getItem('my_group_requests')||'[]');
-    
     window.GRUP_HARDCODE.forEach(g=>{
       let isMember = myGroups.includes(g.id);
       let jml = (allMembers[g.id]?.length||0);
@@ -2057,141 +759,54 @@ window.loadGroups = async function(){
     if(!window.grupAktif){ window.grupAktif='entertain'; bukaGrup('entertain'); }
   }catch(e){ console.error(e); }
 };
-
-
 window.bukaGrup = async function(id){
   window.grupAktif = id;
-  let g = window.GRUP_HARDCODE.find(x=>x.id===id);
-  if(!g) return;
-
+  let g = window.GRUP_HARDCODE.find(x=>x.id===id); if(!g) return;
   let myGroups = JSON.parse(localStorage.getItem('my_groups')||'[]');
   let isMember = myGroups.includes(id);
-  if(userLogin &&!isMember){
-    try{
-      const { data: mem } = await supabase.from('group_members').select('id').eq('group_id',id).eq('user_id',userLogin.id).maybeSingle();
-      if(mem){ isMember=true; myGroups.push(id); localStorage.setItem('my_groups', JSON.stringify(myGroups)); }
-    }catch(e){}
-  }
-
-  const header = document.getElementById('groupHeader');
-  const form = document.getElementById('groupPostForm');
-  const list = document.getElementById('daftarPostGrup');
-  if(!header ||!list) return;
-
+  if(userLogin && !isMember){ try{ const { data: mem } = await supabase.from('group_members').select('id').eq('group_id',id).eq('user_id',userLogin.id).maybeSingle(); if(mem){ isMember=true; myGroups.push(id); localStorage.setItem('my_groups', JSON.stringify(myGroups)); } }catch(e){} }
+  const header = document.getElementById('groupHeader'); const form = document.getElementById('groupPostForm'); const list = document.getElementById('daftarPostGrup'); if(!header || !list) return;
   header.style.display='block';
-
   if(!userLogin){
     if(form) form.style.display='none';
     header.innerHTML=`<h3>${g.icon} ${g.nama} ${g.tipe==='private'?'🔒':''}</h3><p>${g.deskripsi}</p><p style="color:red; font-weight:bold; margin-top:10px">🔒 LOGIN DULU untuk gabung & liat postingan grup ini</p>`;
     list.innerHTML=`<div class="card" style="text-align:center; padding:40px; border:2px dashed gray"><h2>🔒 POSTINGAN TERKUNCI</h2><p>Login dulu baru bisa liat</p><button class="btn" onclick="openModal('login')">LOGIN DULU</button></div>`;
-    // panggil loadGroups di akhir, bukan di awal
-    setTimeout(()=>loadGroups(),100);
-    return;
+    setTimeout(()=>loadGroups(),100); return;
   }
-
   if(!isMember){
     if(form) form.style.display='none';
     header.innerHTML=`<h3>${g.icon} ${g.nama}</h3><p>${g.deskripsi}</p><p style="color:orange; font-weight:bold">⛔ Belum anggota ${g.nama}</p><div id="boxAnggotaGrup">Loading...</div>`;
     list.innerHTML=`<div class="card" style="text-align:center; padding:40px; border:2px dashed orange"><h2>👀 POSTINGAN DISEMBUNYIKAN</h2><p>Hanya anggota bisa liat</p>${g.tipe==='private'? `<button class="btn" style="background:#FF9800" onclick="requestJoinGifted('${g.id}')">🔒 REQUEST JOIN</button>` : `<button class="btn" onclick="joinGrupPublik('${g.id}')">➕ GABUNG SEKARANG</button>`}</div>`;
-    // load anggota
-    try{
-      const { data: members } = await supabase.from('group_members').select('*, users!group_members_user_id_fkey(id,nama,foto)').eq('group_id',id).limit(12);
-      let box = document.getElementById('boxAnggotaGrup');
-      if(box) box.innerHTML = members?.length? `<b>👥 ${members.length} anggota:</b><div class="teman-grid">${members.map(m=>`<div class="teman-item" onclick="lihatProfilOrang('${m.users?.id}')"><img src="${m.users?.foto||''}" style="width:40px;height:40px;border-radius:10px"><p style="font-size:10px">${m.users?.nama?.split(' ')[0]}</p></div>`).join('')}</div>` : 'Belum ada anggota';
-    }catch(e){}
-    setTimeout(()=>loadGroups(),100);
-    return;
+    try{ const { data: members } = await supabase.from('group_members').select('*, users!group_members_user_id_fkey(id,nama,foto)').eq('group_id',id).limit(12); let box = document.getElementById('boxAnggotaGrup'); if(box) box.innerHTML = members?.length? `<b>👥 ${members.length} anggota:</b><div class="teman-grid">${members.map(m=>`<div class="teman-item" onclick="lihatProfilOrang('${m.users?.id}')"><img src="${m.users?.foto||''}" style="width:45px;height:45px"><p style="font-size:10px">${m.users?.nama?.split(' ')[0]}</p></div>`).join('')}</div>` : 'Belum ada anggota'; }catch(e){}
+    setTimeout(()=>loadGroups(),100); return;
   }
-
-  // UDAH MEMBER
   header.innerHTML=`<h3>${g.icon} ${g.nama} - ✅ Kamu Anggota</h3><p>${g.deskripsi}</p><div id="boxAnggotaGrup">Loading anggota...</div><button class="btn btn-batal btn-sm" style="margin-top:8px" onclick="keluarGrup('${id}')">Keluar Grup</button>`;
   if(form){ form.style.display='block'; let ne=document.getElementById('namaGrupAktif'); if(ne) ne.innerText=g.nama; }
-
-  try{
-    const { data: members } = await supabase.from('group_members').select('*, users!group_members_user_id_fkey(id,nama,foto)').eq('group_id',id).limit(12);
-    let box = document.getElementById('boxAnggotaGrup');
-    if(box) box.innerHTML = members?.length? `<b>👥 Anggota (${members.length}):</b><div class="teman-grid">${members.map(m=>`<div class="teman-item" onclick="lihatProfilOrang('${m.users?.id}')"><img src="${m.users?.foto||''}" style="width:45px;height:45px"><p style="font-size:10px">${m.users?.nama?.split(' ')[0]}</p></div>`).join('')}</div>` : 'Baru kamu di grup ini';
-  }catch(e){}
-
-  loadPostGrup(id);
-  setTimeout(()=>loadGroups(),100);
+  try{ const { data: members } = await supabase.from('group_members').select('*, users!group_members_user_id_fkey(id,nama,foto)').eq('group_id',id).limit(12); let box = document.getElementById('boxAnggotaGrup'); if(box) box.innerHTML = members?.length? `<b>👥 Anggota (${members.length}):</b><div class="teman-grid">${members.map(m=>`<div class="teman-item" onclick="lihatProfilOrang('${m.users?.id}')"><img src="${m.users?.foto||''}" style="width:45px;height:45px"><p style="font-size:10px">${m.users?.nama?.split(' ')[0]}</p></div>`).join('')}</div>` : 'Baru kamu di grup ini'; }catch(e){}
+  loadPostGrup(id); setTimeout(()=>loadGroups(),100);
 }
-
 window.loadPostGrup = async function(groupId){
-  const c = document.getElementById('daftarPostGrup');
-  if(!c) return;
+  const c = document.getElementById('daftarPostGrup'); if(!c) return;
   c.innerHTML = '<div class="card">⏳ Loading postingan...</div>';
-
   try{
-    const { data: posts, error } = await supabase
-     .from('group_posts')
-     .select('*, users!group_posts_user_id_fkey(id,nama,foto)')
-     .eq('group_id', groupId)
-     .order('created_at', {ascending:false})
-     .limit(30);
+    const { data: posts, error } = await supabase.from('group_posts').select('*, users!group_posts_user_id_fkey(id,nama,foto)').eq('group_id', groupId).order('created_at', {ascending:false}).limit(30);
     if(error) throw error;
-    if(!posts || posts.length===0){
-      c.innerHTML = '<div class="card" style="text-align:center;padding:30px">Belum ada postingan</div>';
-      return;
-    }
-
+    if(!posts || posts.length===0){ c.innerHTML = '<div class="card" style="text-align:center;padding:30px">Belum ada postingan</div>'; return; }
     const ids = posts.map(p=>p.id);
     const { data: allLikes } = await supabase.from('group_post_likes').select('post_id,user_id').in('post_id', ids);
     const { data: allKomens } = await supabase.from('group_post_comments').select('*, users!group_post_comments_user_id_fkey(nama,foto)').in('post_id', ids).order('created_at',{ascending:true});
-
     c.innerHTML = '';
     posts.forEach(p=>{
       let media = '';
-      if(p.gambar_url){
-        media = `<img src="${p.gambar_url}" style="width:100%;border-radius:12px;margin-top:10px;max-height:400px;object-fit:contain;background:#f2f2f2;cursor:pointer" onclick="openGambarFull('${p.gambar_url}')">`;
-      }
-      if(p.youtube_url){
-        let emb = getYoutubeEmbed(p.youtube_url);
-        if(emb) media = `<iframe src="${emb}?origin=https://myainun.vercel.app" style="width:100%;height:220px;border-radius:12px;margin-top:10px" frameborder="0" allowfullscreen></iframe>`;
-      }
-
+      if(p.gambar_url) media = `<img src="${p.gambar_url}" style="width:100%;border-radius:12px;margin-top:10px;max-height:400px;object-fit:contain;background:#f2f2f2;cursor:pointer" onclick="openGambarFull('${p.gambar_url}')">`;
+      if(p.youtube_url){ let emb = getYoutubeEmbed(p.youtube_url); if(emb) media = `<iframe src="${emb}?origin=https://myainun.vercel.app" style="width:100%;height:220px;border-radius:12px;margin-top:10px" frameborder="0" allowfullscreen></iframe>`; }
       let likePost = allLikes?.filter(l=>l.post_id===p.id) || [];
       let komenPost = allKomens?.filter(k=>k.post_id===p.id) || [];
-      let sudahLike = userLogin? likePost.some(l=>l.user_id===userLogin.id) : false;
+      let sudahLike = userLogin ? likePost.some(l=>l.user_id===userLogin.id) : false;
       let canDeleteGrup = userLogin && (p.user_id === userLogin.id);
-
-      c.innerHTML += `
-        <div class="card">
-          <div style="display:flex;gap:10px;align-items:center">
-            <img src="${p.users?.foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(p.users?.nama||'User')}" style="width:36px;height:36px;border-radius:50%">
-            <div>
-              <b>${escapeHtml(p.users?.nama||'User')}</b><br>
-              <small style="color:gray">${new Date(p.created_at).toLocaleString('id-ID')}</small>
-            </div>
-            <div style="margin-left:auto">
-              ${canDeleteGrup? `<button class="btn btn-batal btn-sm" style="padding:5px 10px;font-size:11px" onclick="hapusPostGrup('${p.id}','${p.gambar_url||''}')">🗑️ HAPUS</button>` : ''}
-            </div>
-          </div>
-          <p style="margin-top:12px;white-space:pre-wrap">${escapeHtml(p.isi||'')}</p>
-          ${media}
-          <div class="feed-action" style="display:flex;gap:10px;margin-top:12px;border-top:1px solid #eee;padding-top:10px">
-            <button id="likeGrupBtn-${p.id}" class="btn btn-sm btn-like ${sudahLike?'active':''}" onclick="toggleLikeGrup('${p.id}')" style="${sudahLike?'background:#ff4757;color:white':''}">❤️ ${likePost.length} Like</button>
-            <button class="btn btn-sm" onclick="document.getElementById('komenWrapGrup-${p.id}').style.display='block';document.getElementById('inputKomenGrup-${p.id}').focus()">💬 ${komenPost.length} Komen</button>
-          </div>
-          <div id="komenWrapGrup-${p.id}" class="komen-box" style="margin-top:10px;background:#f8f8f8;border-radius:10px;padding:10px;${komenPost.length>0?'':'display:none'}">
-            <div id="listKomenGrup-${p.id}">
-              ${komenPost.map(k=>`
-                <div class="komen-item" style="display:flex;gap:8px;margin-bottom:8px;font-size:13px">
-                  <img src="${k.users?.foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(k.users?.nama||'User')}" style="width:28px;height:28px;border-radius:50%">
-                  <div><b>${escapeHtml(k.users?.nama||'User')}</b> ${escapeHtml(k.isi)} <br><small style="color:gray">${new Date(k.created_at).toLocaleTimeString('id-ID')}</small></div>
-                </div>`).join('')}
-            </div>
-            <div class="komen-input-wrap" style="display:flex;gap:6px;margin-top:8px">
-              <input id="inputKomenGrup-${p.id}" class="input" style="margin:0" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') kirimKomenGrup('${p.id}')">
-              <button class="btn btn-sm" onclick="kirimKomenGrup('${p.id}')">Kirim</button>
-            </div>
-          </div>
-        </div>`;
+      c.innerHTML += `<div class="card"><div style="display:flex;gap:10px;align-items:center"><img src="${p.users?.foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(p.users?.nama||'User')}" style="width:36px;height:36px;border-radius:50%"><div><b>${escapeHtml(p.users?.nama||'User')}</b><br><small style="color:gray">${new Date(p.created_at).toLocaleString('id-ID')}</small></div><div style="margin-left:auto">${canDeleteGrup? `<button class="btn btn-batal btn-sm" style="padding:5px 10px;font-size:11px" onclick="hapusPostGrup('${p.id}','${p.gambar_url||''}')">🗑️ HAPUS</button>` : ''}</div></div><p style="margin-top:12px;white-space:pre-wrap">${escapeHtml(p.isi||'')}</p>${media}<div class="feed-action" style="display:flex;gap:10px;margin-top:12px;border-top:1px solid #eee;padding-top:10px"><button id="likeGrupBtn-${p.id}" class="btn btn-sm btn-like ${sudahLike?'active':''}" onclick="toggleLikeGrup('${p.id}')" style="${sudahLike?'background:#ff4757;color:white':''}">❤️ ${likePost.length} Like</button><button class="btn btn-sm" onclick="document.getElementById('komenWrapGrup-${p.id}').style.display='block';document.getElementById('inputKomenGrup-${p.id}').focus()">💬 ${komenPost.length} Komen</button></div><div id="komenWrapGrup-${p.id}" class="komen-box" style="margin-top:10px;background:#f8f8f8;border-radius:10px;padding:10px;${komenPost.length>0?'':'display:none'}"><div id="listKomenGrup-${p.id}">${komenPost.map(k=>`<div class="komen-item" style="display:flex;gap:8px;margin-bottom:8px;font-size:13px"><img src="${k.users?.foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(k.users?.nama||'User')}" style="width:28px;height:28px;border-radius:50%"><div><b>${escapeHtml(k.users?.nama||'User')}</b> ${escapeHtml(k.isi)} <br><small style="color:gray">${new Date(k.created_at).toLocaleTimeString('id-ID')}</small></div></div>`).join('')}</div><div class="komen-input-wrap" style="display:flex;gap:6px;margin-top:8px"><input id="inputKomenGrup-${p.id}" class="input" style="margin:0" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') kirimKomenGrup('${p.id}')"><button class="btn btn-sm" onclick="kirimKomenGrup('${p.id}')">Kirim</button></div></div></div>`;
     });
-  }catch(err){
-    console.log(err.message);
-    c.innerHTML = '<div class="card">Gagal load: '+err.message+'</div>';
-  }
+  }catch(err){ console.log(err.message); c.innerHTML = '<div class="card">Gagal load: '+err.message+'</div>'; }
 }
 window.joinGrupPublik = async function(id){
   if(!userLogin) return alert('Login dulu'); try{ await supabase.from('group_members').insert({group_id:id, user_id:userLogin.id}); }catch(e){}
@@ -2222,38 +837,23 @@ window.kirimPostGrup = async function(){
   }catch(e){ console.log(e.message); }
   document.getElementById('grupIsi').value=''; document.getElementById('grupYoutube').value=''; let pv=document.getElementById('previewGrupImg'); if(pv) pv.style.display='none'; window.grupFile=null; let gi=document.getElementById('grupGambar'); if(gi) gi.value=''; loadPostGrup(window.grupAktif); loadGroups();
 }
-
 window.hapusPostGrup = async function(postId, gambarUrl){
   if(!userLogin) return alert("Login dulu");
   if(!confirm("Yakin hapus postingan grup ini? Gak bisa balik lagi.")) return;
-
   try{
-    // 1. hapus file gambar dari storage kalau ada
-    if(gambarUrl && gambarUrl.includes('postingan')){
-      let path = gambarUrl.split('/postingan/')[1];
-      if(path) await supabase.storage.from('postingan').remove([path]);
-    }
-    // 2. hapus like & komen dulu
+    if(gambarUrl && gambarUrl.includes('postingan')){ let path = gambarUrl.split('/postingan/')[1]; if(path) await supabase.storage.from('postingan').remove([path]); }
     await supabase.from('group_post_likes').delete().eq('post_id', postId);
     await supabase.from('group_post_comments').delete().eq('post_id', postId);
-    // 3. hapus post nya
     const { error } = await supabase.from('group_posts').delete().eq('id', postId).eq('user_id', userLogin.id);
     if(error) throw error;
-
-    // hapus juga dari localStorage
-    let posts = JSON.parse(localStorage.getItem('local_group_posts')||'[]').filter(p=>p.id!= postId);
-    localStorage.setItem('local_group_posts', JSON.stringify(posts));
-
-    alert("Postingan grup dihapus");
-    loadPostGrup(window.grupAktif);
-  }catch(e){
-    alert("Gagal hapus: "+e.message);
-  }
+    let posts = JSON.parse(localStorage.getItem('local_group_posts')||'[]').filter(p=>p.id!= postId); localStorage.setItem('local_group_posts', JSON.stringify(posts));
+    alert("Postingan grup dihapus"); loadPostGrup(window.grupAktif);
+  }catch(e){ alert("Gagal hapus: "+e.message); }
 }
 window.toggleLikeGrup = async function(postId){
   if(!userLogin) return alert('Login dulu'); let likes=JSON.parse(localStorage.getItem('local_group_likes')||'[]'); let idx=likes.findIndex(l=>l.post_id===postId&&l.user_id===userLogin.id); let btn=document.getElementById(`likeGrupBtn-${postId}`);
   if(idx>=0){ likes.splice(idx,1); btn.classList.remove('active'); try{ await supabase.from('group_post_likes').delete().eq('post_id',postId).eq('user_id',userLogin.id); }catch(e){} } else { likes.push({post_id:postId, user_id:userLogin.id}); btn.classList.add('active'); try{ await supabase.from('group_post_likes').insert({post_id:postId, user_id:userLogin.id}); }catch(e){} }
-  localStorage.setItem('local_group_likes', JSON.stringify(likes));btn.innerText = `❤️ ${likes.filter(l=>l.post_id===postId).length}`;
+  localStorage.setItem('local_group_likes', JSON.stringify(likes)); btn.innerText = `❤️ ${likes.filter(l=>l.post_id===postId).length}`;
 }
 window.kirimKomenGrup = async function(postId){
   if(!userLogin) return alert('Login dulu'); let input=document.getElementById(`inputKomenGrup-${postId}`); let isi=input.value.trim(); if(!isi) return;
@@ -2264,358 +864,146 @@ window.hapusKomenGrup = function(kId,pId){ if(!confirm('Hapus?')) return; let k=
 
 window.kirimPesan = async function() {
   const input = document.getElementById('inputPesan');
-  if(!input.value.trim() ||!convAktif ||!lawanChatAktif) return;
-  const pesan = input.value.trim();
-  input.value = '';
+  if(!input.value.trim() || !convAktif || !lawanChatAktif) return;
+  const pesan = input.value.trim(); input.value = '';
   const { data: newMsg, error } = await supabase.from('messages').insert({ conversation_id: convAktif, sender_id: userLogin.id, content: pesan, is_read: false }).select().single();
   if(error) return alert('Gagal kirim: ' + error.message);
-  renderPesan(newMsg);
-  document.getElementById('isiChat').scrollTop = document.getElementById('isiChat').scrollHeight;
+  renderPesan(newMsg); document.getElementById('isiChat').scrollTop = document.getElementById('isiChat').scrollHeight;
 }
-
-// pas logout panggil ini
 async function stopAllChatChannel(){
   if(channelRealtime) await supabase.removeChannel(channelRealtime);
   if(channelNotifGlobal) await supabase.removeChannel(channelNotifGlobal);
-  channelRealtime = null;
-  channelNotifGlobal = null;
+  channelRealtime = null; channelNotifGlobal = null;
 }
-
- 
-// HAPUS YANG BUATPOST DOBEL, PAKAI YANG SATU INI AJA YANG UDAH ADA WARNING
-// JANGAN TIMPA LAGI window.buatPost di bawahnya!
-
 window.chatKe = window.bukaChat;
 window.lihatProfil = window.lihatProfilOrang;
 
-// 1 fungsi untuk semua setup login biar gak duplikat
-// 1 fungsi untuk semua setup login biar gak duplikat
 async function handleLoginSession(userId) {
   try {
-    const { data: userData, error } = await supabase
-      .from('users')
-      .select('*')
-      .eq('id', userId)
-      .single();
-
-    if (error) throw error;
-    if (!userData) throw new Error('Data profil tidak ditemukan');
-
-    userLogin = userData;
+    const { data: userData, error } = await supabase.from('users').select('*').eq('id', userId).single();
+    if (error) throw error; if (!userData) throw new Error('Data profil tidak ditemukan');
+    userLogin = userData; window.userLogin = userData;
     localStorage.setItem('ainun_user', JSON.stringify(userData));
-    updateUI(true);
-    loadMyProfile();
-    loadVideos();
-
-  } catch (err) {
-    console.error('Gagal load profil:', err.message);
-  }
+    updateUI(true); loadMyProfile(); loadVideos();
+  } catch (err) { console.error('Gagal load profil:', err.message); }
 }
-
 function handleLogout() {
-  userLogin = null;
-  localStorage.removeItem('ainun_user');
-  localStorage.removeItem('bitera_user'); 
+  userLogin = null; window.userLogin = null;
+  localStorage.removeItem('ainun_user'); localStorage.removeItem('bitera_user');
   updateUI(false);
 }
-
-// --- CEK PERTAMA KALI BUKA WEB ---
 supabase.auth.getSession().then(({ data: { session } }) => {
-  if (session?.user) {
-    handleLoginSession(session.user.id);
-  } else {
-    handleLogout();
-  }
+  if (session?.user) handleLoginSession(session.user.id); else handleLogout();
 });
-
-// --- DENGERIN PERUBAHAN AUTH ---
 supabase.auth.onAuthStateChange((event, session) => {
-  if (event === 'SIGNED_IN' && session?.user) {
-    // Langsung pakai session yang ada, JANGAN getSession() lagi
-    handleLoginSession(session.user.id);
-  } 
-  else if (event === 'SIGNED_OUT') {
-    handleLogout();
-  }
+  if (event === 'SIGNED_IN' && session?.user) handleLoginSession(session.user.id);
+  else if (event === 'SIGNED_OUT') handleLogout();
+  else if (event === 'PASSWORD_RECOVERY') openModal('resetPassModal');
 });
-
-
-// override aman
-
 window.loadVideos = loadVideos;
 window.loadDaftarChat = loadDaftarChat;
 window.loadPermintaan = loadPermintaan;
 window.loadDaftarTeman = loadDaftarTeman;
-
-
-// === FIX FINAL GAME - HAPUS ALL_GAMES, PAKAI DAFTAR_GAME SAJA ===
-window.showPage = async function(pageId, el){
-  const clickedEl = el;
-  document.querySelectorAll('.btn-menu').forEach(i=>i.classList.remove('active'));
-  if(clickedEl) clickedEl.classList.add('active');
-
-  // sembunyikan popup game juga kalau pindah halaman
-  const popupGame = document.getElementById('popupGame');
-  if(popupGame) popupGame.style.display='none';
-  document.body.style.overflow='';
-
-  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage','postJobPage','lihatJobPage','katalogPage'];
-  allPages.forEach(id=>{
-    const page = document.getElementById(id);
-    if(page) page.style.display='none';
-  }); 
-  
-  const targetPage = document.getElementById(pageId);
-  if(!targetPage){
-    console.error("Page tidak ketemu:", pageId);
-    return;
-  }
-  targetPage.style.display='block';
-  window.scrollTo(0,0);
-
-  try{
-    if(pageId==='homePage') renderHomeGameList();
-    if(pageId==='feedPage') loadFeed('semua');
-    if(pageId==='groupsPage') loadGroups();
-    if(pageId==='friendsPage'){ loadPermintaan(); loadDaftarTeman(); loadDaftarChat(); }
-    if(pageId==='myProfilePage'){ loadMyProfile(); loadTemanDiProfil(); }
-    if(pageId==='videosPage') loadVideos();
-    if(pageId==='chatPage') loadDaftarChat();
-  }catch(err){
-    console.error("Gagal load page", pageId, err);
-  }
-}
-
-// === FINAL CHAT + HAPUS V2 - 100% MUNCUL ===
 window.formatTanggalChat = function(tgl){
-  const d = new Date(tgl);
-  const now = new Date();
-  const kemarin = new Date(); kemarin.setDate(now.getDate()-1);
+  const d = new Date(tgl); const now = new Date(); const kemarin = new Date(); kemarin.setDate(now.getDate()-1);
   if(d.toDateString() === now.toDateString()) return "Hari ini";
   if(d.toDateString() === kemarin.toDateString()) return "Kemarin";
   return d.toLocaleDateString('id-ID',{day:'numeric', month:'long', year:'numeric'});
 }
-window.formatJam = function(tgl){
-  return new Date(tgl).toLocaleTimeString('id-ID',{hour:'2-digit', minute:'2-digit'});
-}
-
-
-// === FINAL HAPUS LANGSUNG ICON SAJA ===
-// === FIX CHAT FINAL ANTI ERROR ===
-window.formatTanggalChat = window.formatTanggalChat || function(tgl){
-  const d = new Date(tgl);
-  const now = new Date();
-  const kemarin = new Date(); kemarin.setDate(now.getDate()-1);
-  if(d.toDateString() === now.toDateString()) return "Hari ini";
-  if(d.toDateString() === kemarin.toDateString()) return "Kemarin";
-  return d.toLocaleDateString('id-ID',{day:'numeric', month:'long', year:'numeric'});
-}
-window.formatJam = window.formatJam || function(tgl){
-  return new Date(tgl).toLocaleTimeString('id-ID',{hour:'2-digit', minute:'2-digit'});
-}
-
+window.formatJam = function(tgl){ return new Date(tgl).toLocaleTimeString('id-ID',{hour:'2-digit', minute:'2-digit'}); }
 window.renderPesan = function(m){
-  const isi = document.getElementById('isiChat');
-  if(!isi) return;
+  const isi = document.getElementById('isiChat'); if(!isi) return;
   if(m.is_deleted) return;
   if(m.deleted_by && m.deleted_by.includes(userLogin.id)) return;
-
   const isMe = m.sender_id === userLogin.id;
   const waktu = window.formatJam(m.created_at);
   const centang = isMe ? (m.is_read? '<span style="color:#3b82f6">✓✓</span>' : '<span style="color:#999">✓✓</span>') : '';
-
   const wrap = document.createElement('div');
-  wrap.id = 'msg-'+m.id;
-  wrap.className = `chat-bubble ${isMe? 'chat-me' : 'chat-lawan'}`;
-  wrap.innerHTML = `
-    <div style="white-space:pre-wrap;word-break:break-word">${(m.content||'').replace(/</g,'&lt;')}</div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-      <span onclick="window.hapusPesan('${m.id}')" style="cursor:pointer;font-size:14px;opacity:0.7">🗑️</span>
-      <span style="font-size:10px;color:#666">${waktu} ${centang}</span>
-    </div>
-  `;
+  wrap.id = 'msg-'+m.id; wrap.className = `chat-bubble ${isMe? 'chat-me' : 'chat-lawan'}`;
+  wrap.innerHTML = `<div style="white-space:pre-wrap;word-break:break-word">${(m.content||'').replace(/</g,'&lt;')}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span onclick="window.hapusPesan('${m.id}')" style="cursor:pointer;font-size:14px;opacity:0.7">🗑️</span><span style="font-size:10px;color:#666">${waktu} ${centang}</span></div>`;
   isi.appendChild(wrap);
 }
-
-// wrapper biar realtime yang lama gak error
 function renderPesan(m){ return window.renderPesan(m); }
 
-
-// === HAPUS ANTI GAGAL + LOCAL FALLBACK ===
-window.getDeletedCache = function(){
-  return JSON.parse(localStorage.getItem('deleted_msgs_'+userLogin.id)||'[]');
-}
-window.addDeletedCache = function(msgId){
-  let arr = window.getDeletedCache();
-  if(!arr.includes(msgId)){ arr.push(msgId); localStorage.setItem('deleted_msgs_'+userLogin.id, JSON.stringify(arr)); }
-}
-
+window.getDeletedCache = function(){ return JSON.parse(localStorage.getItem('deleted_msgs_'+userLogin.id)||'[]'); }
+window.addDeletedCache = function(msgId){ let arr = window.getDeletedCache(); if(!arr.includes(msgId)){ arr.push(msgId); localStorage.setItem('deleted_msgs_'+userLogin.id, JSON.stringify(arr)); } }
 window.hapusPesan = async function(msgId){
-  // 1. langsung ilang di UI
   document.getElementById('msg-'+msgId)?.remove();
   window.addDeletedCache(msgId);
-
-  // 2. coba update ke supabase (kalau gagal ya biarin, local cache yang jaga)
   try{
     const { data } = await supabase.from('messages').select('deleted_by').eq('id', msgId).single();
     let arr = data?.deleted_by || [];
     if(!arr.includes(userLogin.id)) arr.push(userLogin.id);
     const { error } = await supabase.from('messages').update({ deleted_by: arr }).eq('id', msgId);
     if(error) console.log('RLS error:', error.message);
-  }catch(e){
-    console.log('fallback is_deleted', e.message);
-    await supabase.from('messages').update({ is_deleted: false }).eq('id', msgId); // trigger aja biar gak error
-  }
-
-  // 3. load ulang dengan filter local
+  }catch(e){ console.log('fallback is_deleted', e.message); await supabase.from('messages').update({ is_deleted: false }).eq('id', msgId); }
   setTimeout(()=> window.loadPesan(), 200);
 }
-
 window.loadPesan = async function() {
   if(!convAktif) return;
   let { data } = await supabase.from('messages').select('*').eq('conversation_id', convAktif).order('created_at');
-  const isi = document.getElementById('isiChat');
-  if(!isi) return;
-  isi.innerHTML = '';
+  const isi = document.getElementById('isiChat'); if(!isi) return; isi.innerHTML = '';
   if(!data) return;
-
   const deletedCache = window.getDeletedCache();
-
-  const filtered = data.filter(m => {
-    if(m.is_deleted) return false;
-    if(m.deleted_by && m.deleted_by.includes(userLogin.id)) return false;
-    if(deletedCache.includes(m.id)) return false; // <-- ini kunci biar tanggal kosong ilang walau DB gagal
-    return true;
-  });
-
-  if(filtered.length === 0){
-    isi.innerHTML = '<p style="text-align:center;color:gray;margin-top:20px">Belum ada pesan</p>';
-    return;
-  }
-
+  const filtered = data.filter(m => { if(m.is_deleted) return false; if(m.deleted_by && m.deleted_by.includes(userLogin.id)) return false; if(deletedCache.includes(m.id)) return false; return true; });
+  if(filtered.length === 0){ isi.innerHTML = '<p style="text-align:center;color:gray;margin-top:20px">Belum ada pesan</p>'; return; }
   let tglTerakhir = '';
   filtered.forEach(m=>{
     const tglStr = new Date(m.created_at).toDateString();
-    if(tglStr !== tglTerakhir){
-      const badge = document.createElement('div');
-      badge.style.cssText = 'text-align:center;margin:15px 0';
-      badge.innerHTML = `<span style="background:#e2f0ff;color:#0a4a7a;font-size:11px;padding:6px 14px;border-radius:20px;font-weight:700;">${window.formatTanggalChat(m.created_at)}</span>`;
-      isi.appendChild(badge);
-      tglTerakhir = tglStr;
-    }
+    if(tglStr !== tglTerakhir){ const badge = document.createElement('div'); badge.style.cssText = 'text-align:center;margin:15px 0'; badge.innerHTML = `<span style="background:#e2f0ff;color:#0a4a7a;font-size:11px;padding:6px 14px;border-radius:20px;font-weight:700;">${window.formatTanggalChat(m.created_at)}</span>`; isi.appendChild(badge); tglTerakhir = tglStr; }
     window.renderPesan(m);
   });
   isi.scrollTop = isi.scrollHeight;
 }
-
-
-// DETEKSI LINK RESET DARI EMAIL
-supabase.auth.onAuthStateChange(async (event, session)=>{
-  if(event === 'PASSWORD_RECOVERY'){
-    openModal('resetPassModal');
-  }
-});
-
 window.hapusFeed = async function(id){
   if(!userLogin) return alert("Login dulu");
   if(!confirm("Yakin hapus postingan ini? Gak bisa balik lagi.")) return;
-  
   try{
-    // 1. hapus like & komen dulu biar gak kena foreign key
     await supabase.from('feed_likes').delete().eq('post_id', id);
     await supabase.from('feed_komentar').delete().eq('post_id', id);
-    
-    // 2. hapus gambar dari storage kalau ada
-    try{
-      const { data: post } = await supabase.from('postingan').select('gambar_url').eq('id', id).single();
-      if(post?.gambar_url && post.gambar_url.includes('/postingan/')){
-        let path = post.gambar_url.split('/postingan/')[1];
-        if(path) await supabase.storage.from('postingan').remove([path]);
-      }
-    }catch(e){}
-    
-    // 3. hapus postingannya - hanya punya sendiri
+    try{ const { data: post } = await supabase.from('postingan').select('gambar_url').eq('id', id).single(); if(post?.gambar_url && post.gambar_url.includes('/postingan/')){ let path = post.gambar_url.split('/postingan/')[1]; if(path) await supabase.storage.from('postingan').remove([path]); } }catch(e){}
     const { error } = await supabase.from('postingan').delete().eq('id', id).eq('user_id', userLogin.id);
     if(error) throw error;
-    
-    alert("Postingan dihapus ✅");
-    loadFeed('semua');
-    
-  }catch(e){
-    alert("Gagal hapus: " + e.message + "\n\nSolusi: jalankan SQL di bawah di Supabase");
-  }
+    alert("Postingan dihapus ✅"); loadFeed('semua');
+  }catch(e){ alert("Gagal hapus: "+e.message); }
 }
-
 window.updatePasswordBaru = async function(){
   const np = document.getElementById('newPass').value;
   if(!np || np.length<6) return alert("Min 6 huruf");
   const { error } = await supabase.auth.updateUser({ password: np });
   if(error) return alert(error.message);
-  alert("Password berhasil diganti, silakan login");
-  closeModal('resetPassModal');
-  await supabase.auth.signOut();
+  alert("Password berhasil diganti, silakan login"); closeModal('resetPassModal'); await supabase.auth.signOut();
 }
 
-});
-
-
-
-// Render koleksi game di halaman utama (berbeda dari popup daftar game).
 function renderHomeGameList(list = DAFTAR_GAME){
-  const grid = document.getElementById('homeGameGrid');
-  const total = document.getElementById('homeJumlahGame');
-  const empty = document.getElementById('homeGameEmpty');
-  if(!grid) return;
-  if(total) total.textContent = list.length;
-  if(empty) empty.style.display = list.length ? 'none' : 'block';
-  grid.innerHTML = list.map((g,i)=>`
-    <button type="button" class="home-game-card" onclick="location.href=${JSON.stringify(g.link)}">
-      <span class="home-game-icon">${g.icon || '🎮'}</span>
-      <strong>${escapeHtml(g.nama || 'Game')}</strong>
-      <small>${escapeHtml(g.desc || 'Mainkan sekarang')}</small>
-      <span class="home-game-arrow">↗</span>
-    </button>
-  `).join('');
+  const grid = document.getElementById('homeGameGrid'); const total = document.getElementById('homeJumlahGame'); const empty = document.getElementById('homeGameEmpty');
+  if(!grid) return; if(total) total.textContent = list.length; if(empty) empty.style.display = list.length ? 'none' : 'block';
+  grid.innerHTML = list.map((g,i)=>`<button type="button" class="home-game-card" onclick="location.href=${JSON.stringify(g.link)}"><span class="home-game-icon">${g.icon || '🎮'}</span><strong>${escapeHtml(g.nama || 'Game')}</strong><small>${escapeHtml(g.desc || 'Mainkan sekarang')}</small><span class="home-game-arrow">↗</span></button>`).join('');
 }
+window.renderHomeGameList = renderHomeGameList;
 function filterHomeGameList(){
-  const input = document.getElementById('homeCariGame');
-  const keyword = (input?.value || '').trim().toLowerCase();
-  const filtered = DAFTAR_GAME.filter(g =>
-    (g.nama || '').toLowerCase().includes(keyword) ||
-    (g.desc || '').toLowerCase().includes(keyword)
-  );
+  const input = document.getElementById('homeCariGame'); const keyword = (input?.value || '').trim().toLowerCase();
+  const filtered = DAFTAR_GAME.filter(g => (g.nama || '').toLowerCase().includes(keyword) || (g.desc || '').toLowerCase().includes(keyword));
   renderHomeGameList(filtered);
 }
+window.filterHomeGameList = filterHomeGameList;
 
+if(document.getElementById('homePage')) { renderHomeGameList(); window.showPage('homePage'); }
 
-// Tampilkan seluruh kartu game langsung saat halaman utama dibuka.
-// Tidak perlu menekan ikon 🎮 untuk memunculkan daftar game.
-if(document.getElementById('homePage')) {
-  renderHomeGameList();
-  showPage('homePage');
-}
 window.beliTiket = async function(nominal, hargaBayar){
   if(!userLogin) return alert("Login dulu buat beli tiket");
   if(!confirm(`Beli tiket senilai Rp${nominal.toLocaleString('id-ID')} dengan harga Rp${hargaBayar.toLocaleString('id-ID')}?`)) return;
   alert(`Kamu pilih Tiket senilai Rp${nominal.toLocaleString('id-ID')} - Harga Rp${hargaBayar.toLocaleString('id-ID')}\n\nTiket akan aktif setelah pembayaran dikonfirmasi admin.`);
 }
 
-
 let fileJobBanner = null;
-
 window.previewJob = function(e){
-  fileJobBanner = e.target.files[0];
-  if(!fileJobBanner) return;
+  fileJobBanner = e.target.files[0]; if(!fileJobBanner) return;
   document.getElementById('namaFileJob2').innerText = "✅ " + fileJobBanner.name;
   const r = new FileReader();
-  r.onload = ev => {
-    const el = document.getElementById('previewJobImg');
-    el.src = ev.target.result;
-    el.style.display = 'block';
-  };
+  r.onload = ev => { const el = document.getElementById('previewJobImg'); el.src = ev.target.result; el.style.display = 'block'; };
   r.readAsDataURL(fileJobBanner);
 }
-
 window.postJob = async function(){
   if(!userLogin) return alert("Login dulu buat posting job");
   const nama = document.getElementById('jobNama').value.trim();
@@ -2623,10 +1011,7 @@ window.postJob = async function(){
   const reward = document.getElementById('jobReward').value;
   const deskripsi = document.getElementById('jobDeskripsi').value.trim();
   if(!nama || !durasi || !deskripsi) return alert("Isi nama job, durasi, dan deskripsi dulu");
-
-  const btn = document.getElementById('btnPostJob');
-  btn.innerText = "⏳ MENGPOSTING..."; btn.disabled = true;
-
+  const btn = document.getElementById('btnPostJob'); btn.innerText = "⏳ MENGPOSTING..."; btn.disabled = true;
   try{
     let urlGambar = null;
     if(fileJobBanner){
@@ -2634,103 +1019,49 @@ window.postJob = async function(){
       const path = `jobs/${userLogin.id}/${Date.now()}.jpg`;
       const { error } = await supabase.storage.from('postingan').upload(path, comp, { contentType: 'image/jpeg' });
       if(error) throw error;
-      const { data } = await supabase.storage.from('postingan').getPublicUrl(path);
-      urlGambar = data.publicUrl;
+      const { data } = await supabase.storage.from('postingan').getPublicUrl(path); urlGambar = data.publicUrl;
     }
-
-    const { error } = await supabase.from('jobs').insert({
-      user_id: userLogin.id,
-      nama_job: nama,
-      durasi_menit: parseInt(durasi),
-      nilai_sesi: parseInt(reward),
-      deskripsi: deskripsi,
-      gambar_url: urlGambar,
-      status: 'aktif'
-    });
+    const { error } = await supabase.from('jobs').insert({ user_id: userLogin.id, nama_job: nama, durasi_menit: parseInt(durasi), nilai_sesi: parseInt(reward), deskripsi: deskripsi, gambar_url: urlGambar, status: 'aktif' });
     if(error) throw error;
-
     alert("Job berhasil diposting! 🎉");
-    document.getElementById('jobNama').value='';
-    document.getElementById('jobDurasi').value='';
-    document.getElementById('jobDeskripsi').value='';
-    document.getElementById('jobGambar').value='';
-    document.getElementById('previewJobImg').style.display='none';
-    document.getElementById('namaFileJob2').innerText='';
-    fileJobBanner = null;
-    loadJobSaya();
-  }catch(err){
-    alert("Gagal posting: " + err.message + "\n\nPastikan tabel 'jobs' sudah dibuat di Supabase.");
-  }finally{
-    btn.innerText = "🚀 POSTING JOB"; btn.disabled = false;
-  }
+    document.getElementById('jobNama').value=''; document.getElementById('jobDurasi').value=''; document.getElementById('jobDeskripsi').value=''; document.getElementById('jobGambar').value=''; document.getElementById('previewJobImg').style.display='none'; document.getElementById('namaFileJob2').innerText=''; fileJobBanner = null; loadJobSaya();
+  }catch(err){ alert("Gagal posting: " + err.message + "\n\nPastikan tabel 'jobs' sudah dibuat di Supabase."); }
+  finally{ btn.innerText = "🚀 POSTING JOB"; btn.disabled = false; }
 }
-
 async function loadJobSaya(){
   if(!userLogin) return;
-  const container = document.getElementById('daftarJobSaya');
-  if(!container) return;
+  const container = document.getElementById('daftarJobSaya'); if(!container) return;
   const { data, error } = await supabase.from('jobs').select('*').eq('user_id', userLogin.id).order('created_at',{ascending:false});
-  if(error || !data || !data.length){
-    container.innerHTML = '<p class="card">Belum ada job. Posting pertama kamu akan muncul di sini.</p>';
-    return;
-  }
+  if(error || !data || !data.length){ container.innerHTML = '<p class="card">Belum ada job. Posting pertama kamu akan muncul di sini.</p>'; return; }
   container.innerHTML = '';
-  data.forEach(j=>{
-    container.innerHTML += `
-      <div class="card">
-        ${j.gambar_url ? `<img src="${j.gambar_url}" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : ''}
-        <h3>${escapeHtml(j.nama_job)}</h3>
-        <p style="font-size:13px;color:gray">⏱️ ${j.durasi_menit} menit • Nilai sesi Rp${parseInt(j.nilai_sesi).toLocaleString('id-ID')}</p>
-        <p style="font-size:14px;margin:10px 0">${escapeHtml(j.deskripsi)}</p>
-        <span style="background:#e8f8ef;color:#18834a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold">${j.status}</span>
-      </div>`;
-  });
+  data.forEach(j=>{ container.innerHTML += `<div class="card">${j.gambar_url ? `<img src="${j.gambar_url}" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : ''}<h3>${escapeHtml(j.nama_job)}</h3><p style="font-size:13px;color:gray">⏱️ ${j.durasi_menit} menit • Nilai sesi Rp${parseInt(j.nilai_sesi).toLocaleString('id-ID')}</p><p style="font-size:14px;margin:10px 0">${escapeHtml(j.deskripsi)}</p><span style="background:#e8f8ef;color:#18834a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold">${j.status}</span></div>`; });
 }
+window.loadJobSaya = loadJobSaya;
 
-let ratingTarget = null; // {penerimaId, jobId, lamaranId}
+let ratingTarget = null;
 let bintangDipilih = 0;
-
 window.loadSemuaJob = async function(){
-  const container = document.getElementById('daftarSemuaJob');
-  if(!container) return;
+  const container = document.getElementById('daftarSemuaJob'); if(!container) return;
   const keyword = document.getElementById('cariJobInput')?.value.toLowerCase() || '';
   const { data, error } = await supabase.from('jobs').select('*, users!jobs_user_id_fkey(nama,foto)').eq('status','aktif').order('created_at',{ascending:false});
-  if(error || !data || !data.length){
-    container.innerHTML = '<p class="card">Belum ada lowongan.</p>'; return;
-  }
+  if(error || !data || !data.length){ container.innerHTML = '<p class="card">Belum ada lowongan.</p>'; return; }
   let hasil = data.filter(j => j.nama_job.toLowerCase().includes(keyword) || j.deskripsi.toLowerCase().includes(keyword));
   container.innerHTML = '';
   hasil.forEach(j=>{
     const punyaSendiri = userLogin && j.user_id === userLogin.id;
-    container.innerHTML += `
-      <div class="card">
-        ${j.gambar_url ? `<img src="${j.gambar_url}" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : ''}
-        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
-          <img src="${j.users?.foto || 'https://ui-avatars.com/api/?name='+encodeURIComponent(j.users?.nama||'User')}" style="width:35px;height:35px;border-radius:50%">
-          <b style="color:var(--accent)">${escapeHtml(j.users?.nama||'User')}</b>
-        </div>
-        <h3>${escapeHtml(j.nama_job)}</h3>
-        <p style="font-size:13px;color:gray">⏱️ ${j.durasi_menit} menit • Nilai sesi Rp${parseInt(j.nilai_sesi).toLocaleString('id-ID')}</p>
-        <p style="font-size:14px;margin:10px 0">${escapeHtml(j.deskripsi)}</p>
-        ${punyaSendiri 
-          ? `<span style="background:#fff3cd;color:#856404;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:bold">Job Kamu</span>`
-          : `<button class="btn" style="width:100%" onclick="lamarJob('${j.id}','${j.user_id}')">LAMAR BUAT VC</button>`}
-      </div>`;
+    container.innerHTML += `<div class="card">${j.gambar_url ? `<img src="${j.gambar_url}" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : ''}<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><img src="${j.users?.foto || 'https://ui-avatars.com/api/?name='+encodeURIComponent(j.users?.nama||'User')}" style="width:35px;height:35px;border-radius:50%"><b style="color:var(--accent)">${escapeHtml(j.users?.nama||'User')}</b></div><h3>${escapeHtml(j.nama_job)}</h3><p style="font-size:13px;color:gray">⏱️ ${j.durasi_menit} menit • Nilai sesi Rp${parseInt(j.nilai_sesi).toLocaleString('id-ID')}</p><p style="font-size:14px;margin:10px 0">${escapeHtml(j.deskripsi)}</p>${punyaSendiri ? `<span style="background:#fff3cd;color:#856404;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:bold">Job Kamu</span>` : `<button class="btn" style="width:100%" onclick="lamarJob('${j.id}','${j.user_id}')">LAMAR BUAT VC</button>`}</div>`;
   });
 }
-
 window.lamarJob = async function(jobId, pemilikId){
   if(!userLogin) return alert("Login dulu buat melamar");
   if(userLogin.id === pemilikId) return alert("Ini job kamu sendiri");
   const { error } = await supabase.from('lamaran_job').insert({ job_id: jobId, pelamar_id: userLogin.id, pemilik_id: pemilikId, status: 'menunggu' });
   if(error) return alert("Gagal melamar: " + error.message);
-  alert("Lamaran terkirim! 🎉 Tunggu pemilik job memulai VC.");
-  loadLamaranSaya();
+  alert("Lamaran terkirim! 🎉 Tunggu pemilik job memulai VC."); loadLamaranSaya();
 }
-
 async function loadLamaranSaya(){
   if(!userLogin) return;
-  const box = document.getElementById('daftarLamaranSaya');
+  const box = document.getElementById('daftarLamaranSaya'); if(!box) return;
   const { data } = await supabase.from('lamaran_job').select('*, jobs!lamaran_job_job_id_fkey(nama_job,durasi_menit,nilai_sesi), pemilik:users!lamaran_job_pemilik_id_fkey(nama)').eq('pelamar_id', userLogin.id).order('created_at',{ascending:false});
   if(!data || !data.length){ box.innerHTML = '<p class="card">Kamu belum melamar job apapun.</p>'; return; }
   box.innerHTML = '';
@@ -2741,10 +1072,10 @@ async function loadLamaranSaya(){
     box.innerHTML += `<div class="card"><h3>${escapeHtml(l.jobs?.nama_job||'Job')}</h3><p style="font-size:13px;color:gray">Pemilik: ${escapeHtml(l.pemilik?.nama||'-')} • Status: <b>${l.status}</b></p>${tombol}</div>`;
   });
 }
-
+window.loadLamaranSaya = loadLamaranSaya;
 async function loadLamaranMasuk(){
   if(!userLogin) return;
-  const box = document.getElementById('daftarLamaranMasuk');
+  const box = document.getElementById('daftarLamaranMasuk'); if(!box) return;
   const { data } = await supabase.from('lamaran_job').select('*, jobs!lamaran_job_job_id_fkey(nama_job), pelamar:users!lamaran_job_pelamar_id_fkey(nama,foto)').eq('pemilik_id', userLogin.id).order('created_at',{ascending:false});
   if(!data || !data.length){ box.innerHTML = '<p class="card">Belum ada lamaran masuk.</p>'; return; }
   box.innerHTML = '';
@@ -2756,27 +1087,21 @@ async function loadLamaranMasuk(){
     box.innerHTML += `<div class="card"><div style="display:flex;gap:10px;align-items:center"><img src="${l.pelamar?.foto||''}" style="width:40px;height:40px;border-radius:50%"><b>${escapeHtml(l.pelamar?.nama||'Pelamar')}</b></div><p style="margin-top:8px">${escapeHtml(l.jobs?.nama_job||'Job')} • Status: <b>${l.status}</b></p>${aksi}</div>`;
   });
 }
-
+window.loadLamaranMasuk = loadLamaranMasuk;
 window.mulaiVC = async function(lamaranId){
-  const link = prompt("Paste link VC kamu (Google Meet / Zoom / Jitsi):");
-  if(!link) return;
+  const link = prompt("Paste link VC kamu (Google Meet / Zoom / Jitsi):"); if(!link) return;
   const { error } = await supabase.from('lamaran_job').update({ status:'vc_mulai', link_vc: link }).eq('id', lamaranId);
   if(error) return alert(error.message);
-  alert("VC dimulai! Pelamar bisa masuk dari Lamaran Saya.");
-  loadLamaranMasuk(); loadLamaranSaya();
+  alert("VC dimulai! Pelamar bisa masuk dari Lamaran Saya."); loadLamaranMasuk(); loadLamaranSaya();
 }
-
 window.selesaiVC = async function(lamaranId){
   if(!confirm("Yakin VC sudah selesai? Poin Katalog akan diberikan ke kamu.")) return;
   const { error } = await supabase.from('lamaran_job').update({ status:'selesai' }).eq('id', lamaranId);
   if(error) return alert(error.message);
-  alert("VC selesai! 🎉");
-  loadLamaranMasuk(); loadLamaranSaya();
+  alert("VC selesai! 🎉"); loadLamaranMasuk(); loadLamaranSaya();
 }
-
 window.bukaRating = function(penerimaId, jobId, lamaranId){
-  ratingTarget = { penerimaId, jobId, lamaranId };
-  bintangDipilih = 0;
+  ratingTarget = { penerimaId, jobId, lamaranId }; bintangDipilih = 0;
   document.querySelectorAll('#bintangRating span').forEach(s=>s.innerText='☆');
   openModal('ratingModal');
 }
@@ -2789,96 +1114,58 @@ window.kirimRating = async function(){
   const komentar = document.getElementById('ratingKomentar').value.trim();
   const { error } = await supabase.from('rating_job').insert({ job_id: ratingTarget.jobId, pemberi_id: userLogin.id, penerima_id: ratingTarget.penerimaId, bintang: bintangDipilih, komentar: komentar });
   if(error) return alert(error.message);
-  alert("Rating terkirim! ⭐ Terima kasih");
-  closeModal('ratingModal');
-  loadLamaranSaya();
+  alert("Rating terkirim! ⭐ Terima kasih"); closeModal('ratingModal'); loadLamaranSaya();
 }
 
 window.loadKatalog = async function(){
-  const container = document.getElementById('daftarKatalog');
-  if(!container) return;
+  const container = document.getElementById('daftarKatalog'); if(!container) return;
   const keyword = document.getElementById('cariKatalogInput')?.value.toLowerCase() || '';
   const { data, error } = await supabase.from('katalog').select('*').order('poin_harga',{ascending:true});
-  if(error || !data || !data.length){
-    container.innerHTML = '<p class="card">Katalog masih kosong.</p>'; return;
-  }
+  if(error || !data || !data.length){ container.innerHTML = '<p class="card">Katalog masih kosong.</p>'; return; }
   let hasil = data.filter(k => k.nama_barang.toLowerCase().includes(keyword));
   container.innerHTML = '';
   hasil.forEach(k=>{
     const habis = k.stok <= 0;
-    container.innerHTML += `
-      <div class="card" style="text-align:center">
-        ${k.gambar_url ? `<img src="${k.gambar_url}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : '<div style="font-size:50px">🎁</div>'}
-        <h3>${escapeHtml(k.nama_barang)}</h3>
-        <p style="font-size:13px;color:gray">${escapeHtml(k.deskripsi||'')}</p>
-        <h2 style="color:var(--accent)">${parseInt(k.poin_harga).toLocaleString('id-ID')} Poin</h2>
-        <p style="font-size:12px;color:${habis?'red':'green'};font-weight:bold">Stok: ${k.stok}</p>
-        <button class="btn" style="width:100%" ${habis?'disabled':''} onclick="tukarBarang('${k.id}','${escapeHtml(k.nama_barang)}',${k.poin_harga})">
-          ${habis ? 'STOK HABIS' : 'TUKAR SEKARANG'}
-        </button>
-      </div>`;
+    container.innerHTML += `<div class="card" style="text-align:center">${k.gambar_url ? `<img src="${k.gambar_url}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : '<div style="font-size:50px">🎁</div>'}<h3>${escapeHtml(k.nama_barang)}</h3><p style="font-size:13px;color:gray">${escapeHtml(k.deskripsi||'')}</p><h2 style="color:var(--accent)">${parseInt(k.poin_harga).toLocaleString('id-ID')} Poin</h2><p style="font-size:12px;color:${habis?'red':'green'};font-weight:bold">Stok: ${k.stok}</p><button class="btn" style="width:100%" ${habis?'disabled':''} onclick="tukarBarang('${k.id}','${escapeHtml(k.nama_barang)}',${k.poin_harga})">${habis ? 'STOK HABIS' : 'TUKAR SEKARANG'}</button></div>`;
   });
 }
-
 window.loadPoinSaya = async function(){
   if(!userLogin) return;
-  const el = document.getElementById('poinSaya');
-  if(!el) return;
+  const el = document.getElementById('poinSaya'); if(!el) return;
   const { data } = await supabase.from('poin_katalog').select('total_poin').eq('user_id', userLogin.id).single();
   el.innerText = data ? parseInt(data.total_poin).toLocaleString('id-ID') : '0';
 }
-
 window.tukarBarang = async function(katalogId, namaBarang, poinHarga){
   if(!userLogin) return alert("Login dulu buat tukar hadiah");
   const alamat = prompt(`Tukar "${namaBarang}" seharga ${poinHarga.toLocaleString('id-ID')} Poin?\n\nMasukkan alamat pengiriman kamu:\n(Ongkir ditanggung kamu ya)`);
   if(!alamat) return;
-
-  // Cek poin cukup atau nggak
   const { data: poinData } = await supabase.from('poin_katalog').select('total_poin').eq('user_id', userLogin.id).single();
   const poinSekarang = poinData ? parseInt(poinData.total_poin) : 0;
   if(poinSekarang < poinHarga) return alert(`Poin kamu belum cukup.\nPoin kamu: ${poinSekarang.toLocaleString('id-ID')}\nButuh: ${poinHarga.toLocaleString('id-ID')} Poin`);
-
   if(!confirm(`Yakin tukar ${namaBarang}?\nPoin akan berkurang ${poinHarga.toLocaleString('id-ID')}.\nOngkir ditanggung kamu.`)) return;
-
   try{
-    // 1. Kurangi poin
     const poinBaru = poinSekarang - poinHarga;
     const { error: e1 } = await supabase.from('poin_katalog').upsert({ user_id: userLogin.id, total_poin: poinBaru });
     if(e1) throw e1;
-
-    // 2. Kurangi stok
     const { data: katalog } = await supabase.from('katalog').select('stok').eq('id', katalogId).single();
     await supabase.from('katalog').update({ stok: Math.max(0, (katalog?.stok||0)-1) }).eq('id', katalogId);
-
-    // 3. Catat penukaran
-    const { error: e2 } = await supabase.from('penukaran_katalog').insert({
-      user_id: userLogin.id,
-      katalog_id: katalogId,
-      poin_dipakai: poinHarga,
-      alamat: alamat,
-      status: 'menunggu_kirim'
-    });
+    const { error: e2 } = await supabase.from('penukaran_katalog').insert({ user_id: userLogin.id, katalog_id: katalogId, poin_dipakai: poinHarga, alamat: alamat, status: 'menunggu_kirim' });
     if(e2) throw e2;
-
     alert("Penukaran berhasil! 🎉\nAdmin akan hubungi kamu soal ongkir ya.");
     loadPoinSaya(); loadKatalog(); loadPenukaranSaya();
-  }catch(err){
-    alert("Gagal tukar: " + err.message);
-  }
+  }catch(err){ alert("Gagal tukar: " + err.message); }
 }
-
 async function loadPenukaranSaya(){
   if(!userLogin) return;
-  const box = document.getElementById('daftarPenukaranSaya');
-  if(!box) return;
+  const box = document.getElementById('daftarPenukaranSaya'); if(!box) return;
   const { data } = await supabase.from('penukaran_katalog').select('*, katalog!penukaran_katalog_katalog_id_fkey(nama_barang,gambar_url)').eq('user_id', userLogin.id).order('created_at',{ascending:false});
   if(!data || !data.length){ box.innerHTML = '<p class="card">Belum ada penukaran.</p>'; return; }
   box.innerHTML = '';
-  data.forEach(p=>{
-    box.innerHTML += `<div class="card"><h3>${escapeHtml(p.katalog?.nama_barang||'Hadiah')}</h3><p style="font-size:13px;color:gray">${parseInt(p.poin_dipakai).toLocaleString('id-ID')} Poin • ${new Date(p.created_at).toLocaleDateString('id-ID')}</p><p style="font-size:13px">📍 ${escapeHtml(p.alamat)}</p><span style="background:#e8f8ef;color:#18834a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold">${p.status}</span></div>`;
-  });
+  data.forEach(p=>{ box.innerHTML += `<div class="card"><h3>${escapeHtml(p.katalog?.nama_barang||'Hadiah')}</h3><p style="font-size:13px;color:gray">${parseInt(p.poin_dipakai).toLocaleString('id-ID')} Poin • ${new Date(p.created_at).toLocaleDateString('id-ID')}</p><p style="font-size:13px">📍 ${escapeHtml(p.alamat)}</p><span style="background:#e8f8ef;color:#18834a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold">${p.status}</span></div>`; });
 }
+window.loadPenukaranSaya = loadPenukaranSaya;
 
+});
 </script>
 </body>
 </html>
