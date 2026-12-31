@@ -1621,40 +1621,6 @@ window.lihatProfilOrang = async function(idOrang){
 
   showPage('profilOrangPage');
 }
-window.showPage = async function(pageId, el){
-  const clickedEl = el;
-  document.querySelectorAll('.btn-menu').forEach(i=>i.classList.remove('active'));
-  if(clickedEl) clickedEl.classList.add('active');
-
-  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage','beliTiketPage'];
-  allPages.forEach(id=>{
-    const page = document.getElementById(id);
-    if(page) page.style.display='none';
-  }); 
-  
-  const targetPage = document.getElementById(pageId);
-  if(!targetPage){
-    console.error("Page tidak ketemu:", pageId);
-    return;
-  }
-  targetPage.style.display='block';
-  window.scrollTo(0,0);
-
-  try{
-    if(pageId==='katalogPage'){ loadKatalog(); loadPoinSaya(); loadPenukaranSaya(); }
-    if(pageId==='lihatJobPage'){ loadSemuaJob(); loadLamaranMasuk(); loadLamaranSaya(); }
-    if(pageId==='postJobPage') loadJobSaya();
-    if(pageId==='homePage') renderHomeGameList();
-    if(pageId==='feedPage') loadFeed('semua');
-    if(pageId==='groupsPage') loadGroups();
-    if(pageId==='friendsPage'){ loadPermintaan(); loadDaftarTeman(); loadDaftarChat(); }
-    if(pageId==='myProfilePage'){ loadMyProfile(); loadTemanDiProfil(); }
-    if(pageId==='videosPage') loadVideos();
-    if(pageId==='chatPage') loadDaftarChat();
-  }catch(err){
-    console.error("Gagal load page", pageId, err);
-  }
-}
 window.saveProfile = async function(event){
   if(!userLogin) return alert("Login dulu");
   
@@ -2354,33 +2320,33 @@ window.showPage = async function(pageId, el){
   document.querySelectorAll('.btn-menu').forEach(i=>i.classList.remove('active'));
   if(clickedEl) clickedEl.classList.add('active');
 
-  // sembunyikan popup game juga kalau pindah halaman
   const popupGame = document.getElementById('popupGame');
-  if(popupGame) popupGame.style.display='none';
-  document.body.style.overflow='';
+  if(popupGame) popupGame.style.display = 'none';
+  document.body.style.overflow = '';
 
-  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage','postJobPage','lihatJobPage','katalogPage'];
+  // SEMUA halaman disembunyiin, termasuk beliTiketPage
+  const allPages = ['homePage','feedPage','groupsPage','videosPage','friendsPage','myProfilePage','chatPage','beliTiketPage','postJobPage','lihatJobPage','katalogPage','profilOrangPage'];
   allPages.forEach(id=>{
     const page = document.getElementById(id);
-    if(page) page.style.display='none';
-  }); 
-  
+    if(page) page.style.display = 'none';
+  });
+
   const targetPage = document.getElementById(pageId);
-  if(!targetPage){
-    console.error("Page tidak ketemu:", pageId);
-    return;
-  }
-  targetPage.style.display='block';
+  if(!targetPage){ console.error("Page tidak ketemu:", pageId); return; }
+  targetPage.style.display = 'block';
   window.scrollTo(0,0);
 
   try{
-    if(pageId==='homePage') renderHomeGameList();
-    if(pageId==='feedPage') loadFeed('semua');
-    if(pageId==='groupsPage') loadGroups();
-    if(pageId==='friendsPage'){ loadPermintaan(); loadDaftarTeman(); loadDaftarChat(); }
-    if(pageId==='myProfilePage'){ loadMyProfile(); loadTemanDiProfil(); }
-    if(pageId==='videosPage') loadVideos();
-    if(pageId==='chatPage') loadDaftarChat();
+    if(pageId==='katalogPage'){ window.loadKatalog?.(); window.loadPoinSaya?.(); loadPenukaranSaya?.(); }
+    if(pageId==='lihatJobPage'){ window.loadSemuaJob?.(); loadLamaranMasuk?.(); loadLamaranSaya?.(); }
+    if(pageId==='postJobPage') loadJobSaya?.();
+    if(pageId==='homePage') renderHomeGameList?.();
+    if(pageId==='feedPage') loadFeed?.('semua');
+    if(pageId==='groupsPage') loadGroups?.();
+    if(pageId==='friendsPage'){ loadPermintaan?.(); loadDaftarTeman?.(); loadDaftarChat?.(); }
+    if(pageId==='myProfilePage'){ loadMyProfile?.(); loadTemanDiProfil?.(); }
+    if(pageId==='videosPage') loadVideos?.();
+    if(pageId==='chatPage') loadDaftarChat?.();
   }catch(err){
     console.error("Gagal load page", pageId, err);
   }
@@ -2545,20 +2511,15 @@ window.hapusFeed = async function(id){
     alert("Gagal hapus: " + e.message + "\n\nSolusi: jalankan SQL di bawah di Supabase");
   }
 }
-
 window.updatePasswordBaru = async function(){
   const np = document.getElementById('newPass').value;
-  if(!np || np.length<6) return alert("Min 6 huruf");
+  if(!np || np.length < 6) return alert("Min 6 huruf");
   const { error } = await supabase.auth.updateUser({ password: np });
   if(error) return alert(error.message);
   alert("Password berhasil diganti, silakan login");
   closeModal('resetPassModal');
   await supabase.auth.signOut();
 }
-
-});
-
-
 
 // Render koleksi game di halaman utama (berbeda dari popup daftar game).
 function renderHomeGameList(list = DAFTAR_GAME){
@@ -2569,7 +2530,7 @@ function renderHomeGameList(list = DAFTAR_GAME){
   if(total) total.textContent = list.length;
   if(empty) empty.style.display = list.length ? 'none' : 'block';
   grid.innerHTML = list.map((g,i)=>`
-    <button type="button" class="home-game-card" onclick="location.href=${JSON.stringify(g.link)}">
+    <button type="button" class="home-game-card" onclick="location.href='${g.link}'">
       <span class="home-game-icon">${g.icon || '🎮'}</span>
       <strong>${escapeHtml(g.nama || 'Game')}</strong>
       <small>${escapeHtml(g.desc || 'Mainkan sekarang')}</small>
@@ -2587,13 +2548,14 @@ function filterHomeGameList(){
   renderHomeGameList(filtered);
 }
 
-
 // Tampilkan seluruh kartu game langsung saat halaman utama dibuka.
 // Tidak perlu menekan ikon 🎮 untuk memunculkan daftar game.
 if(document.getElementById('homePage')) {
   renderHomeGameList();
-  showPage('homePage');
+  window.showPage('homePage');
 }
+
+}); // <-- penutup DOMContentLoaded DIPINDAH KE SINI, paling bawah
 window.beliTiket = async function(nominal, hargaBayar){
   if(!userLogin) return alert("Login dulu buat beli tiket");
   if(!confirm(`Beli tiket senilai Rp${nominal.toLocaleString('id-ID')} dengan harga Rp${hargaBayar.toLocaleString('id-ID')}?`)) return;
