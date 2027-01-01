@@ -1013,7 +1013,22 @@ footer{background:#fff!important;border-top:1px solid var(--border)!important;co
 </div>
   
 </div>
-<footer>myainun.vercel.app 2026</footer>
+
+<div class="modal" id="modalBayar">
+  <div class="modal-content" style="text-align:center">
+    <h2>💳 Aktivasi Paket Akses</h2>
+    <p id="infoPaketBayar" style="font-size:14px;color:#666"></p>
+    <img id="qrBayar" src="qr-ovo.png" style="width:220px;height:220px;object-fit:contain;margin:15px auto;display:block;border:2px solid #eee;border-radius:12px">
+    <h3 id="nominalBayar" style="color:var(--accent);margin:5px 0"></h3>
+    <p style="font-size:12px;color:#888">Transfer **persis** sampai 3 digit terakhir, jangan dibulatkan. Biar gampang dicek admin.</p>
+    <input type="file" id="inputBukti" accept="image/*" class="input">
+    <img id="previewBukti" style="width:100%;max-height:200px;object-fit:contain;border-radius:10px;display:none;margin-top:10px">
+    <button class="btn" style="width:100%;margin-top:10px" onclick="kirimBuktiTransfer()">SAYA SUDAH TRANSFER</button>
+    <button class="btn btn-batal" style="width:100%" onclick="closeModal('modalBayar')">BATAL</button>
+  </div>
+</div>
+
+<footer>myainun.vercel.app 2027</footer>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2556,10 +2571,72 @@ if(document.getElementById('homePage')) {
 }
 
 }); // <-- penutup DOMContentLoaded DIPINDAH KE SINI, paling bawah
-window.beliTiket = async function(nominal, hargaBayar){
-  if(!userLogin) return alert("Login dulu buat beli tiket");
-  if(!confirm(`Beli tiket senilai Rp${nominal.toLocaleString('id-ID')} dengan harga Rp${hargaBayar.toLocaleString('id-ID')}?`)) return;
-  alert(`Kamu pilih Tiket senilai Rp${nominal.toLocaleString('id-ID')} - Harga Rp${hargaBayar.toLocaleString('id-ID')}\n\nTiket akan aktif setelah pembayaran dikonfirmasi admin.`);
+
+
+
+let pesananAktifId = null;
+
+window.beliTiket = async function(nilai, hargaBayar){
+  if(!userLogin) return alert("Login dulu buat beli Paket Akses");
+  if(!confirm(`Aktivasi Paket Akses senilai Rp${nilai.toLocaleString('id-ID')} dengan harga Rp${hargaBayar.toLocaleString('id-ID')}?`)) return;
+
+  const kodeUnik = Math.floor(Math.random() * 900) + 100;
+  const nominalTransfer = hargaBayar + kodeUnik;
+
+  const { data, error } = await supabase.from('pesanan_akses').insert({
+    user_id: userLogin.id,
+    paket_nilai: nilai,
+    harga_bayar: hargaBayar,
+    kode_unik: kodeUnik,
+    nominal_transfer: nominalTransfer,
+    status: 'menunggu_bukti'
+  }).select().single();
+
+  if(error) return alert("Gagal bikin pesanan: " + error.message);
+
+  pesananAktifId = data.id;
+  document.getElementById('infoPaketBayar').innerHTML = `Paket Akses Rp${nilai.toLocaleString('id-ID')} - Kode Unik <b>${kodeUnik}</b>`;
+  document.getElementById('nominalBayar').innerText = `Rp${nominalTransfer.toLocaleString('id-ID')}`;
+  document.getElementById('previewBukti').style.display = 'none';
+  document.getElementById('inputBukti').value = '';
+  openModal('modalBayar');
+}
+
+document.getElementById('inputBukti')?.addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const el = document.getElementById('previewBukti');
+    el.src = ev.target.result;
+    el.style.display = 'block';
+  };
+  r.readAsDataURL(file);
+});
+
+window.kirimBuktiTransfer = async function(){
+  if(!userLogin) return alert("Login dulu");
+  if(!pesananAktifId) return alert("Pesanan belum dibuat, klik BELI PAKET lagi");
+  const file = document.getElementById('inputBukti').files[0];
+  if(!file) return alert("Upload bukti transfer dulu ya");
+
+  try{
+    const comp = await compressImageFeed(file, 720);
+    const path = `${userLogin.id}/${pesananAktifId}-${Date.now()}.jpg`;
+    const { error: upErr } = await supabase.storage.from('bukti-transfer').upload(path, comp, { contentType: 'image/jpeg' });
+    if(upErr) throw upErr;
+
+    const { error } = await supabase.from('pesanan_akses').update({
+      bukti_url: path,
+      status: 'menunggu_verifikasi'
+    }).eq('id', pesananAktifId);
+
+    if(error) throw error;
+    alert("Bukti terkirim! Tunggu admin verifikasi, kode akses akan muncul di profil kamu.");
+    closeModal('modalBayar');
+  }catch(err){
+    alert("Gagal kirim bukti: " + err.message);
+  }
 }
 
 
